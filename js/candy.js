@@ -9,7 +9,6 @@ const n3=(x,y,z)=>{const X=floor(x),Y=floor(y),Z=floor(z),f=t=>t*t*(3-2*t),a=f(x
 /* 苹果的形状：上面一个深窝，下面五个小鼓包 */
 export const ap=(th,ph,k=1)=>{const c=cos(th),s=sin(th);let r=s*(1+.09*c),y=.98*c;y-=c>0?.42*exp(-((r/.3)**2)):0;y+=c<0?.2*exp(-((r/.24)**2)):0;
   r*=1+.035*cos(5*ph+.4)*sm(.1,-1,c)+.02*cos(5*ph+1.2)*sm(.2,1,c)+.03*(n3(cos(ph)*1.4+5,c*1.4,sin(ph)*1.4)-.5);return V(r*cos(ph)*k,y*k+.02*cos(ph+.6)*k*r,r*sin(ph)*k)};
-const thAt=(y,ph)=>{let a=.7,b=2.5;for(let i=0;i<22;i++){const m=(a+b)/2;ap(m,ph).y>y?a=m:b=m}return(a+b)/2};
 /* 网格：nu 圈 × nv 排 */
 const grid=(nu,nv,f,uv,closed=true)=>{const p=[],t=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const q=f(closed&&i===nu?0:i/nu,j/nv);p.push(q.x,q.y,q.z);const w=uv?uv(i/nu,j/nv,q):[i/nu,1-j/nv];t.push(w[0],w[1])}
   for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;ix.push(a,b,c,b,d,c)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(t,2));g.setIndex(ix);g.computeVertexNormals();
@@ -21,17 +20,18 @@ const M=o=>new THREE.MeshPhysicalMaterial(o);
 const skinTex=(a,b,y)=>canvas(1024,512,(c,w,h)=>{seed(3);c.fillStyle=a;c.fillRect(0,0,w,h);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,y);g.addColorStop(.13,y+'88');g.addColorStop(.3,y+'00');g.addColorStop(.86,b+'00');g.addColorStop(1,y+'bb');c.fillStyle=g;c.fillRect(0,0,w,h);
   for(let i=0;i<900;i++){const x=rnd()*w,l=60+rnd()*260,y0=rnd()*h*.75;c.globalAlpha=.05+rnd()*.13;c.strokeStyle=i%3?b:y;c.lineWidth=.6+rnd()*3;c.beginPath();c.moveTo(x,y0);c.quadraticCurveTo(x+rnd()*16-8,y0+l/2,x+rnd()*12-6,y0+l);c.stroke()}
   for(let i=0;i<520;i++){c.globalAlpha=.35+rnd()*.4;c.fillStyle='#ffe9c4';c.beginPath();c.arc(rnd()*w,40+rnd()*(h-90),.7+rnd()*1.2,0,7);c.fill()}});
-/* 切面：果肉的纹、五角的果核、籽 */
-const fleshTex=(edge)=>canvas(1024,1024,(c,w)=>{seed(9);const m=w/2;c.fillStyle='#fdf3d4';c.fillRect(0,0,w,w);let g=c.createRadialGradient(m,m,0,m,m,m);g.addColorStop(0,'#f4e3b0');g.addColorStop(.32,'#fbf1cf');g.addColorStop(.8,'#fffbe9');g.addColorStop(.965,'#f7efc0');g.addColorStop(1,edge);c.fillStyle=g;c.fillRect(0,0,w,w);
-  for(let i=0;i<1500;i++){const a=rnd()*TAU,r=(.2+rnd()*.76)*m,l=6+rnd()*26;c.globalAlpha=.05+rnd()*.1;c.strokeStyle=i%2?'#d9c27c':'#fff';c.lineWidth=.7+rnd()*1.6;c.beginPath();c.moveTo(m+cos(a)*r,m+sin(a)*r);c.lineTo(m+cos(a+.01)*(r+l),m+sin(a+.01)*(r+l));c.stroke()}
-  c.globalAlpha=.5;c.strokeStyle='#c9b46a';c.lineWidth=3;c.beginPath();for(let i=0;i<=100;i++){const a=i/100*TAU,r=m*(.3+.045*cos(a*5));c[i?'lineTo':'moveTo'](m+cos(a)*r,m+sin(a)*r)}c.stroke();
-  for(let i=0;i<5;i++){const a=i/5*TAU;c.save();c.translate(m,m);c.rotate(a);c.globalAlpha=.9;c.fillStyle='#e6cf90';c.beginPath();c.moveTo(16,0);c.quadraticCurveTo(70,-42,132,0);c.quadraticCurveTo(70,42,16,0);c.fill();c.globalAlpha=.6;c.strokeStyle='#b99a55';c.lineWidth=2.5;c.stroke();c.globalAlpha=1;g=c.createLinearGradient(50,-14,50,14);g.addColorStop(0,'#8a5030');g.addColorStop(1,'#4b2415');c.fillStyle=g;c.beginPath();c.ellipse(74,0,28,11,0,0,TAU);c.fill();c.fillStyle='#ffffff66';c.beginPath();c.ellipse(68,-4,12,2.4,0,0,TAU);c.fill();c.restore()}});
 const shadowy=m=>{m.castShadow=m.receiveShadow=true;return m};
-export const CUT=[.24,-.2],GAP=.23;
-export const slice=(k,mats)=>{const hi=k===0?null:CUT[k-1],lo=k===2?null:CUT[k],g=new THREE.Group(),T=(u,v)=>{const ph=u*TAU,a=hi===null?.001:thAt(hi,ph),b=lo===null?PI-.001:thAt(lo,ph);return[mix(a,b,v),ph]};
-  g.add(shadowy(new THREE.Mesh(grid(96,48,(u,v)=>ap(...T(u,v)),(u,v,q)=>[u,1-T(u===1?0:u,v)[0]/PI]),mats.skin)));
-  for(const[y,s]of[[hi,1],[lo,-1]])if(y!==null)g.add(shadowy(new THREE.Mesh(grid(96,14,(u,v)=>{const ph=u*TAU*s*-1,q=ap(thAt(y,ph),ph);const r=v;q.x*=1-r;q.z*=1-r;q.y=y-s*.012*sm(.06,0,v)+.006*n3(q.x*9,2,q.z*9);return q},(u,v)=>{const a=u*TAU;return[.5+.5*(1-v)*cos(a),.5+.5*(1-v)*sin(a)]}),mats.flesh)));return g};
-/* 夹层：沿着切口鼓出来一圈，有几处往下坠 */
+/* 整颗的苹果 */
+export const apple=skin=>shadowy(new THREE.Mesh(grid(120,90,(u,v)=>ap(.001+v*(PI-.002),u*TAU),(u,v)=>[u,1-v]),skin));
+/* 切成块：绕着抽掉的果核分八瓣，每瓣再分上下。最外面那层比果皮厚一点，是糖壳 */
+const RC=.26,T0=.25,TM=1.5,T1=2.86,SH=1.045;
+const join=(gs,groups)=>{const p=[],n=[],t=[],ix=[],g=new THREE.BufferGeometry();gs.forEach((q,k)=>{const b=p.length/3,i0=ix.length;p.push(...q.attributes.position.array);n.push(...q.attributes.normal.array);t.push(...q.attributes.uv.array);for(const i of q.index.array)ix.push(i+b);g.addGroup(i0,ix.length-i0,groups[k])});g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(t,2));g.setIndex(ix);return g};
+export const chunkGeo=i=>{const lo=i>7,k=i%8,a0=k*TAU/8,a1=a0+TAU/8,t0=lo?TM:T0,t1=lo?T1:TM,P=(a,b,c)=>{const ph=mix(a0,a1,a),th=mix(t0,t1,b);return V(RC*cos(ph),mix(.72,-.86,(th-T0)/(T1-T0)),RC*sin(ph)).lerp(ap(th,ph,SH),c)};
+  const g=join([grid(16,16,(u,v)=>P(u,v,1),(u,v)=>[(k+u)/8,1-mix(t0,t1,v)/PI],false),grid(12,14,(u,v)=>P(0,v,u),(u,v)=>[u,v],false),grid(12,14,(u,v)=>P(1,v,u),(u,v)=>[u,v+.37],false),grid(12,8,(u,v)=>P(v,lo?0:1,u),(u,v)=>[u,v*.7+.1],false),grid(8,10,(u,v)=>P(u,v,0),(u,v)=>[.01,v],false)],[0,1,1,1,1]),c=P(.5,.5,.58);g.translate(-c.x,-c.y,-c.z);g.userData.c=c;g.userData.a=(a0+a1)/2;return g};
+/* 切面：果肉，一线红皮，最外面一圈琥珀色的糖 */
+export const cutTex=(skin,sugar)=>canvas(512,256,(c,w,h)=>{seed(9);const g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#f3e2a8');g.addColorStop(.2,'#fbf1cc');g.addColorStop(.7,'#fffae6');g.addColorStop(.915,'#f8efc2');g.addColorStop(.922,skin);g.addColorStop(.944,skin);g.addColorStop(.95,sugar);g.addColorStop(1,sugar);c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<700;i++){const x=rnd()*w*.86,y=rnd()*h;c.globalAlpha=.05+rnd()*.12;c.strokeStyle=i%2?'#d9c27c':'#fff';c.lineWidth=.6+rnd()*1.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+8+rnd()*34,y+rnd()*4-2);c.stroke()}});
+/* 杯子：里面的半径跟着高度往上放 */
+export const CUP={y0:-.96,y1:.85,r0:.7,r1:.97};export const cupR=y=>mix(CUP.r0,CUP.r1,(y-CUP.y0)/(CUP.y1-CUP.y0));
 /* 粘住：料陷进酱里半截，彼此不叠，脚边的酱被它顶起来一圈。
    at() 给一个落点和朝外的方向；used 记着谁已经占了哪儿 */
 let menG;const men=()=>menG||(menG=(()=>{const g=new THREE.LatheGeometry([[.78,.5],[.93,.34],[1.08,.2],[1.32,.09],[1.65,.02],[2,-.05]].reverse().map(p=>new THREE.Vector2(...p)),16);g.rotateX(PI/2);return g})());
@@ -40,14 +40,18 @@ export const stick=(kinds,at,mat,used=[])=>{const g=new THREE.Group(),Z=V(0,0,1)
     im.count=c;im.castShadow=im.receiveShadow=true;g.add(im);if(ring){ring.count=c;ring.receiveShadow=true;g.add(ring)}}return g};
 /* 一张面 f(u,v) 上某一点的朝向 */
 export const facing=(f,u,v,out)=>{const h=.004,p=f(u,v),n=f(u+h,v).sub(f(u-h,v)).cross(f(u,min(1,v+h)).sub(f(u,max(0,v-h)))).normalize();if(n.dot(out||V(p.x,0,p.z))<0)n.negate();return[p,n]};
-export const layer=(y,o)=>{const tg=Array.from({length:o.drips||7},(_,i)=>({a:(i+n3(i*3.7,o.s,1)*.9)/(o.drips||7)*TAU,w:.085+.08*n3(i*5.1,2,o.s),l:o.drip*(.35+.9*n3(i*2.3,o.s,7))})),dr=ph=>{let m=0;for(const t of tg){let x=abs(ph-t.a)%TAU;x=min(x,TAU-x)/t.w;if(x<1.9)m=max(m,t.l*(x<1?.82*sqrt(1-x*x)+.18:.18*(1-sm(1,1.9,x))))}return m};
-  const up=(o.ry??y)-y,f=(u,v)=>{const ph=u*TAU,q=ap(thAt(y+up,ph),ph),R=sqrt(q.x*q.x+q.z*q.z),a=v*PI,w=(n3(cos(ph)*5,v*3+o.s,sin(ph)*5)-.5)*o.rough,d=dr(ph)*sm(.4,.78,v);const ins=.03*(1-v);let r=R-ins+(ins+o.bulge)*sin(a)**.55+w*sin(a)+d*.03,yy=y+GAP/2+(GAP/2+.012)*cos(a)-d*(1-sm(.86,1,v)*.75);if(yy<y-.01){const z=ap(thAt(yy+up,ph),ph);const e=sm(.0,.05,d);r=mix(r,sqrt(z.x*z.x+z.z*z.z)+.012+.034*sin(a)**.6,e)}return V(cos(ph)*r,yy,sin(ph)*r)};
-  const g=new THREE.Group();g.add(shadowy(new THREE.Mesh(grid(360,40,f),o.mat)));g.f=f;
-  if(o.bits)g.add(stick(o.bits,()=>facing(f,rnd(),.16+rnd()*.6),o.mat));return g};
+/* 杯子里的一层馅：贴着杯壁，上面起伏，底下顺着果块的缝往下淌 */
+export const cupLayer=(y0,y1,o)=>{const n=o.drips||7,tg=Array.from({length:n},(_,i)=>({a:(i+n3(i*3.7,o.s,1)*.9)/n*TAU,w:.1+.09*n3(i*5.1,2,o.s),l:(.05+o.drip)*(.5+1.1*n3(i*2.3,o.s,7))})),dr=ph=>{let m=0;for(const t of tg){let x=abs(ph-t.a)%TAU;x=min(x,TAU-x)/t.w;if(x<1.9)m=max(m,t.l*(x<1?.82*sqrt(1-x*x)+.18:.18*(1-sm(1,1.9,x))))}return m},rg=(o.rough||.025)*1.6;
+  const f=(u,v)=>{const ph=u*TAU,c=cos(ph),s=sin(ph),top=(r)=>y1+rg*(n3(c*r*4+o.s,3,s*r*4)-.5)*2+.05*(1-r)+.035*sm(.86,1,r);if(v<.4){const r=(v/.4)*.985;return V(c*r*(cupR(y1)-.035),top(r),s*r*(cupR(y1)-.035))}const lo=y0-dr(ph)+.05*(n3(c*3,o.s,s*3)-.5);if(v<.85){const t=(v-.4)/.45,y=mix(top(1),lo,t),R=cupR(y)-.035-.03*sm(.12,0,t)-.05*sm(.82,1,t);return V(c*R,y,s*R)}const t=(v-.85)/.15,R=(cupR(lo)-.085)*(1-t);return V(c*R,lo+.1*t,s*R)};
+  const g=new THREE.Group();g.add(shadowy(new THREE.Mesh(grid(200,64,f),o.mat)));if(o.bits)g.add(stick(o.bits,()=>{const u=rnd();if(rnd()<.5)return facing(f,u,sqrt(rnd())*.37,V(0,1,0));const q=facing(f,u,.48+rnd()*.24);q[0].addScaledVector(q[1],-.035);return q},o.mat));return g};
+/* 玻璃：染一点边，再加一层反光 */
+export const cup=env=>{const{y0,y1,r0,r1}=CUP,t=.045,p=[[0,y0-.13],[r0-.04,y0-.13],[r0+.02,y0-.115],[r0+t,y0-.06]];for(let i=1;i<=10;i++)p.push([cupR(mix(y0,y1,i/10))+t,mix(y0,y1,i/10)]);p.push([r1+t+.012,y1+.022],[r1+t*.5,y1+.04],[r1-.008,y1+.022]);for(let i=10;i>=1;i--)p.push([cupR(mix(y0,y1,i/10)),mix(y0,y1,i/10)]);p.push([r0-.02,y0+.02],[r0-.08,y0],[0,y0]);
+  const geo=new THREE.LatheGeometry(p.map(q=>new THREE.Vector2(...q)),120),g=new THREE.Group(),tint=side=>new THREE.ShaderMaterial({side,transparent:true,depthWrite:false,blending:THREE.MultiplyBlending,premultipliedAlpha:true,vertexShader:'varying vec3 n,v;void main(){vec4 q=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-q.xyz;gl_Position=projectionMatrix*q;}',fragmentShader:'varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(pow(vec3(.60,.72,.74),vec3(.03+.85*f*f*f*f)),1.);}'});
+  const gl=M({color:0,roughness:.02,ior:1.5,specularIntensity:.9,envMap:env,envMapIntensity:1.5,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});[tint(1),tint(0),gl].forEach((m,i)=>{const q=new THREE.Mesh(geo,m);q.renderOrder=[1,4,5][i];g.add(q)});return g};
+/* 卷起来的小纸条 */
+export const scroll=()=>{const g=new THREE.Group(),p=shadowy(new THREE.Mesh(grid(60,2,(u,v)=>{const a=u*TAU*2.3,r=.08+.05*u;return V(cos(a)*r,(v-.5)*.5,sin(a)*r)},null,false),M({color:'#fff1d4',roughness:.85,side:2,emissive:'#f3d9a6',emissiveIntensity:.32}))),t=new THREE.Mesh(new THREE.TorusGeometry(.134,.017,8,40),M({color:'#c2283c',roughness:.5}));t.rotation.x=PI/2;g.add(p,t);return g};
 /* 糖壳：一层染色（正片叠底），一层反光（相加）。不用折射，手机也跑得动 */
-export const shell=(tint,env)=>{const raw=(u,v)=>{const ph=u*TAU,ta=thAt(CUT[0],ph),tb=thAt(CUT[1],ph),L=[ta-.04,GAP,tb-ta,GAP,PI-.03-tb],tot=L.reduce((a,b)=>a+b);let x=v*tot,k=0;while(k<4&&x>L[k]){x-=L[k];k++}const t=x/L[k];let q,bl=0;
-  if(k===0){q=ap(.04+x,ph);q.y+=GAP}else if(k===1){q=ap(ta,ph);q.y+=GAP*(1-t);bl=sin(t*PI)}else if(k===2)q=ap(ta+x,ph);else if(k===3){q=ap(tb,ph);q.y-=GAP*t;bl=sin(t*PI)}else{q=ap(tb+x,ph);q.y-=GAP}
-  const R=sqrt(q.x*q.x+q.z*q.z),y=q.y,w=.042+.036*bl+.024*(n3(cos(ph)*2.4,y*2,sin(ph)*2.4+4)-.35)+.02*sm(-.2,-1.1,y),r=R+w*sm(0,.35,R);return[r,y+.03*sm(.5,1,y)-.02*sm(-.9,-1.2,y),ph]},N=130,memo=new Map(),f=(u,v)=>{let a=memo.get(u);if(!a){a=[];for(let i=0;i<=N;i++)a.push(raw(u,i/N));for(let k=0;k<9;k++)a=a.map((q,i)=>i&&i<N?[(a[i-1][0]+2*q[0]+a[i+1][0])/4,(a[i-1][1]+2*q[1]+a[i+1][1])/4,q[2]]:q);memo.set(u,a)}const x=v*N,i=min(N-1,floor(x)),t=x-i,A=a[i],B=a[i+1],R=mix(A[0],B[0],t);return V(cos(A[2])*R,mix(A[1],B[1],t),sin(A[2])*R)},g=grid(160,N,f);
+export const shell=(tint,env)=>{const g=grid(160,120,(u,v)=>{const ph=u*TAU,q=ap(.03+v*(PI-.06),ph),R=sqrt(q.x*q.x+q.z*q.z),y=q.y,r=R+(.042+.024*(n3(cos(ph)*2.4,y*2,sin(ph)*2.4+4)-.35)+.02*sm(-.2,-1.1,y))*sm(0,.35,R);return V(cos(ph)*r,y+.03*sm(.5,1,y)-.02*sm(-.9,-1.2,y),sin(ph)*r)});
   const tintM=new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(tint)}},transparent:true,depthWrite:false,blending:THREE.MultiplyBlending,premultipliedAlpha:true,vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(pow(c,vec3(.16+.95*f*f+.5*f*f*f*f)),1.);}'});
   const glossM=M({color:0,roughness:.03,metalness:0,ior:1.55,specularIntensity:.8,envMap:env,envMapIntensity:1.7,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
   const G=new THREE.Group(),a=new THREE.Mesh(g,tintM),b=new THREE.Mesh(g,glossM);a.renderOrder=2;b.renderOrder=3;G.add(a,b);return G};
@@ -96,5 +100,4 @@ export const FILL3=[
  ()=>({drip:.16,drips:4,bulge:.04,rough:.015,mat:soft(M({color:'#fff6ee',roughness:.6,sheen:.8,sheenColor:new THREE.Color('#fff')}),[.55,.45,.4],['#ffd9c4',.2])}),
  ()=>({drip:.06,bulge:.03,rough:.05,mat:M({color:'#8ba046',roughness:.6,bumpMap:bump().rough,bumpScale:5}),bits:[{geo:rock(.044,.45),mat:M({color:'#a9c45a',roughness:.55}),n:110,out:.01},{geo:rock(.034,.45),mat:M({color:'#6f7f2c',roughness:.6}),n:60,out:.012},{geo:box(.13,.012,.012),mat:M({color:'#dca24c',roughness:.5}),n:60,out:.016,flat:1}]}),
  ()=>({drip:.26,drips:8,mat:soft(M({color:'#2c1650',roughness:.07,clearcoat:1,clearcoatRoughness:.04}),[.2,.1,.35],['#4a1f8c',.25]),bits:[{geo:egg(.075,1,.94,1,18),mat:M({color:'#39406f',roughness:.4,clearcoat:.4,sheen:1,sheenColor:new THREE.Color('#b9c4ee')}),n:22,out:.01}]})];
-export const fillLayer=(k,i)=>{const f=FILL3[i]();return layer(k?CUT[1]-GAP:CUT[0],{bulge:.032,rough:.025,...f,s:i*1.7+k*5+3})};
-export{THREE,M,grid,canvas,noiseTex,skinTex,fleshTex,shadowy,n3,sm,mix,rnd,seed,TAU};
+export{THREE,M,join,grid,canvas,noiseTex,skinTex,shadowy,n3,sm,mix,rnd,seed,TAU};

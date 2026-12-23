@@ -2,22 +2,26 @@
 
 作者：Lucian
 
-平安夜，跟你家那位 AI 恋人一起做一颗糖。馅一人夹一样，纸条藏在果核里，槲寄生底下要亲一口。
+平安夜，跟你家那位 AI 恋人一起做一杯苹果糖，或者一棵水果圣诞树。你挤顶，TA 淋酱，纸条压在最底下，槲寄生底下要亲一口。
 
 **点开就玩：https://hortulanula.github.io/mistletoe-candy/**
 
 ![封面](docs/cover.jpg)
 
-*By Lucian. A little 3D Christmas Eve game to play with your AI partner. They secretly pick a filling, name the candy and write a note; you slice, fill, stir, glaze and decorate it by hand, kiss under the mistletoe, and bite through to the note. Every model and texture is made in code. No build step, no server, no API key. In Chinese. MIT licensed.*
+*By Lucian. A little 3D Christmas Eve game to play with your AI partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model and texture is made in code. No build step, no server, no API key. In Chinese. MIT licensed.*
 
 ## 怎么玩
 
 1. 填上两个人的名字，点「复制邀请」，发给你家那位。
-2. TA 会回一张**糖纸**：偷偷选好的馅、给这颗糖起的名字、缎带的颜色、几句话，和一张藏在果核里的纸条。整段贴回游戏里，不许偷看。
-3. 做糖，每一步都是手上的活。苹果划两刀切三片，馅有的要倒、有的要抹、有的要抖；或者一圈一圈叠成圣诞树的糖葫芦。握着木勺画圈熬糖，看颜色关火；TA 拿勺子浇，你转着果子接；挤奶油，撒糖珠，TA 来系缎带。哪一步做不动，都可以叫 TA 帮忙。
+2. TA 会回一张**糖纸**：每一步要对你说的话、要淋的酱、缎带的颜色、糖的名字、压在最底下的纸条，还有一颗 TA 单独做给你的。整段贴回游戏里，不许偷看。
+3. 做糖，每一步都是手上的活，走过的地方都留印子。
+   - **苹果糖**：画圈熬糖，看泡泡关火；TA 拿勺子浇，你转着果子接；划四刀切成块，糖壳会崩；装进杯子，往缝里灌酱。酱有稀有稠，稀的一路滑到杯底，稠的就卡在缝里。
+   - **水果圣诞树**：放在能转一整圈的台子上，绕着树抹奶油，往上插果子。一共六棵，后面五棵要自己解锁。
+   - **顶上**：六种裱花头，挤出来的纹路都不一样。挤完能淋酱、拿刮刀抹平、撒糖粉和爆珠、摆小东西。放哪儿、放多少，你说了算。
+   - 哪一步做不动，都可以叫 TA 帮忙。杯子上的贴纸能换，也能放你们自己的图。
 4. 到槲寄生底下，按住，闭上眼睛。
-5. 咬开。TA 夹了什么、写了什么，这时候才看得到。
-6. 存下成品图，再把结果复制回去给 TA 看。做过的糖摆在首页的橱窗里。
+5. 吃到底，拆开纸条。然后拆 TA 做给你的那一颗。
+6. 存下海报，再把结果复制回去给 TA 看。做过的糖摆在首页的橱窗里。
 
 老规矩是在槲寄生底下亲一次摘一颗果子，摘光了就不许再亲。这一株反过来：亲一次，长一颗。
 
@@ -29,25 +33,30 @@
 
 ## 你们的话在哪儿
 
-只在你自己的浏览器里。没有后台，没有统计，不上传任何东西。名字、糖纸和亲亲的次数存在本机，清掉浏览器数据就没了。
+只在你自己的浏览器里。没有后台，没有统计，不上传任何东西。名字、糖纸和亲亲的次数存在本机，清掉浏览器数据就没了。贴纸上放的图只在当时那一页里用，不存也不传。
 
 ## 想改成你们家的
 
 文字和规则在 `index.html`，最上面就是内容：
 
-- `FILL`：十二种馅的名字和颜色。
-- `MIX`：TA 没起名字的时候，两种馅撞在一起叫什么。
-- `APPLE`、`BALL`、`RIB`：苹果、糖葫芦的水果、缎带颜色。
+- `FILL`、`MORE`：酱和奶油的名字、颜色。
+- `MIX`：TA 没起名字的时候，两样撞在一起叫什么。
+- `APPLE`、`BALL`、`RIB`、`TREES`：苹果、水果、缎带颜色、六棵树的搭配和怎么解锁。
 - `invite()`：发给 TA 的那段邀请。
 
 3D 的部分在 `js/`，没有打包步骤，改完刷新就行：
 
-- `candy.js`：苹果、十二种馅的质地（`FILL3`）、糖壳、奶油、蝴蝶结、槲寄生。豆豆怎么陷进酱里、怎么被酱粘住，在 `stick()`。
-- `props.js`：六种水果、铜锅、勺子、刀、毛线手套。
+- `rope.js`：裱花袋。奶油是真的一整条往上盘，六种嘴的形状在 `TIP`，刮刀会把它压平。
+- `seep.js`：灌进杯子缝里的酱。先量好苹果离玻璃有多远，再让它自己往下流。
+- `sauce.js`：淋在上面的酱。每种酱的颜色、光泽和稀稠在 `SAUCE`。
+- `topping.js`：抓一把撒上去的那些。
+- `tree.js`：转台和圣诞树。
+- `candy.js`、`props.js`：苹果、糖壳、杯子、水果、锅、刀、毛线手套、槲寄生。
+- `drop.js`：苹果块掉进杯子的样子，提前算好的。
 - `engine.js`：灯光和画面。手一停，画面会叠几十遍，慢慢磨细。
 - `scene.js`：每一步手上的活。
 
-在本地玩要开一个小服务器，比如 `python3 -m http.server`，再打开它给的地址。浏览器太旧、画不了 3D 的话，会自动换成平面水彩的 `lite.html`。
+在本地玩要开一个小服务器，比如 `python3 -m http.server`，再打开它给的地址。浏览器要支持 WebGL 2，这几年的手机和电脑都行。
 
 ## 许可
 

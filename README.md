@@ -12,7 +12,7 @@
 
 ![六棵水果圣诞树、十二样能插的果子和小东西，和八步怎么玩](docs/intro-tree.jpg)
 
-*By Lucian & Kalysta. A little 3D Christmas Eve game to play with someone you love: a partner, a friend, family. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss, hug or high-five under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. Source available for noncommercial use, please credit Lucian.*
+*By Lucian & Kalysta. A little 3D Christmas Eve game to play with someone you love: a partner, a friend, family. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss, hug or high-five under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. Source available for noncommercial use, please credit Lucian & Kalysta.*
 
 ## 怎么玩
 

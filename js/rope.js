@@ -18,7 +18,9 @@ export const rope=()=>{const n=NS*NR,P=new Float32Array(n*3),Q=new Float32Array(
   /* 放一圈：c 圆心，t 往前的方向，up 朝外的方向 */
   const px=new Float32Array(NS),py=new Float32Array(NS);
   const ring=(c,t,up,r,l,join)=>{if(m>=NR)return;const sd=V().crossVectors(t,up).normalize(),u2=V().crossVectors(sd,t).normalize(),T=TIP[O.tip];for(let i=0;i<NS;i++){const f=i/NS*TAU,q=T.f(f,l),k=1+.02*(K.n3(cos(f)*3+l*7,l*5,sin(f)*3)-.5);px[i]=q[0]*k*T.r;py[i]=q[1]*k*T.r}
-    for(let i=0;i<NS;i++){const e=(i+1)%NS,w=(i+NS-1)%NS,x=py[e]-py[w],y=px[w]-px[e],q=hypot(x,y)||1,a=(m*NS+i)*3;for(let j=0;j<3;j++){const A=sd.getComponent(j),B=u2.getComponent(j);P[a+j]=c.getComponent(j)+(A*px[i]+B*py[i])*r;Q[a+j]=(A*x+B*y)/q;CO[a+j]=col[j]}AG[(m*NS+i)*2]=gl;AG[(m*NS+i)*2+1]=1}
+    for(let i=0;i<NS;i++){const e=(i+1)%NS,w=(i+NS-1)%NS,x=py[e]-py[w],y=px[w]-px[e],q=hypot(x,y)||1,a=(m*NS+i)*3;for(let j=0;j<3;j++){const A=sd.getComponent(j),B=u2.getComponent(j);P[a+j]=c.getComponent(j)+(A*px[i]+B*py[i])*r;Q[a+j]=(A*x+B*y)/q;CO[a+j]=col[j]}AG[(m*NS+i)*2]=gl;AG[(m*NS+i)*2+1]=1;
+      /* 软的：底下空着就往下塌，一直贴到东西上；碰到玻璃就停 */
+      if(O.under&&r>.02){if(Q[a+1]<-.1){const g=P[a+1]-O.under(P[a],P[a+2])+.04;if(g>0)P[a+1]-=min(g,.42)*min(1,(-Q[a+1]-.1)*2)}const w=O.wall(P[a+1]),q=hypot(P[a],P[a+2]);if(q>w){P[a]*=w/q;P[a+2]*=w/q}}}
     if(join)for(let i=0;i<NS;i++){const a=(m-1)*NS+i,b=(m-1)*NS+(i+1)%NS;ix[ni++]=a;ix[ni++]=a+NS;ix[ni++]=b;ix[ni++]=b;ix[ni++]=a+NS;ix[ni++]=b+NS}m++};
   const O={mesh,vol,get n(){return m},get full(){return m>NR-30},fresh:true,tip:0,
   begin(){st=null},
@@ -39,11 +41,15 @@ export const rope=()=>{const n=NS*NR,P=new Float32Array(n*3),Q=new Float32Array(
   verts(f){for(let i=0;i<m*NS;i++)f(P[i*3],P[i*3+1],P[i*3+2])},
   clear(){m=ni=0;vol.fill(0);st=null;O.mv=true;O.fresh=true},total:()=>vol.reduce((a,b)=>a+b,0)};return O};
 /* 杯口上越堆越高的那一堆：记着每一处现在多高，下一圈才知道坐在哪儿 */
-export const mound=(y0,R=1.06)=>{const N=54,T=new Float32Array(N*N).fill(y0),d=2*R/(N-1),q=[];const M={y(x,z){const i=cl(round((x+R)/d),0,N-1),j=cl(round((z+R)/d),0,N-1);return T[j*N+i]},
+export const mound=(y0,R=1.06)=>{const N=54,T=new Float32Array(N*N).fill(y0),d=2*R/(N-1),q=[];let B0=null,B1=null;const U=T.slice(),M={y(x,z,T0=T){const u=cl((x+R)/d,0,N-1.001),v=cl((z+R)/d,0,N-1.001),i=floor(u),j=floor(v),a=u-i,b=v-j,k=j*N+i;return(T0[k]*(1-a)+T0[k+1]*a)*(1-b)+(T0[k+N]*(1-a)+T0[k+N+1]*a)*b},
+  /* 先照着苹果堆的高低垫一遍 */
+  base(f){for(let j=0;j<N;j++)for(let i=0;i<N;i++)T[j*N+i]=f(i*d-R,j*d-R);U.set(T);B1=U.slice();for(let r=0;r<26;r++){const W=T.slice();for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;T[k]=max(B1[k]-.16,(W[k]*2+W[k-1]+W[k+1]+W[k-N]+W[k+N])/6)}}B0=T.slice()},
+  /* 真正的底：奶油往下塌，塌到这儿为止 */
+  floor:(x,z)=>M.y(x,z,U),
   /* 刚挤出来的先不算数，免得自己骑在自己尾巴上 */
-  add(x,y,z,r,l){q.push([x,y,z,r,l]);while(q.length&&l-q[0][4]>r*2.3)M.set(...q.shift())},set(x,y,z,r){const m=floor(r/d)+1,i0=round((x+R)/d),j0=round((z+R)/d);for(let j=max(0,j0-m);j<=min(N-1,j0+m);j++)for(let i=max(0,i0-m);i<=min(N-1,i0+m);i++){const e=hypot(i*d-R-x,j*d-R-z)/r;if(e<1){const h=y+r*.9*sqrt(1-e*e);if(h>T[j*N+i])T[j*N+i]=h}}},
+  add(x,y,z,r,l){q.push([x,y,z,r,l]);while(q.length&&l-q[0][4]>r*2.3)M.set(...q.shift())},set(x,y,z,r){const m=floor(r/d)+1,i0=round((x+R)/d),j0=round((z+R)/d);for(let j=max(0,j0-m);j<=min(N-1,j0+m);j++)for(let i=max(0,i0-m);i<=min(N-1,i0+m);i++){const e=hypot(i*d-R-x,j*d-R-z)/r;if(e<1){const h=y+r*.9*sqrt(1-e*e);if(h>T[j*N+i])T[j*N+i]=h;if(h>U[j*N+i])U[j*N+i]=h}}},
   done(){while(q.length)M.set(...q.shift())},
   /* 圆心该多高：脚下几处取个平均，软的，会陷下去一点 */
-  sit(x,z,r){let a=0;for(const[u,v]of[[0,0],[.55,0],[-.55,0],[0,.55],[0,-.55]])a+=M.y(x+u*r,z+v*r);return a/5+r*.62},clear(){T.fill(y0);q.length=0}};return M};
+  sit(x,z,r){let a=0;for(const[u,v]of[[0,0],[.55,0],[-.55,0],[0,.55],[0,-.55]])a+=M.y(x+u*r,z+v*r);return a/5+r*.55},clear(){if(B0){T.set(B0);U.set(B1)}else{T.fill(y0);U.fill(y0)}q.length=0}};return M};
 /* 自己盘一座：外圈贴着杯口，越往上越收 */
 export const SWIRL={turns:3.5,at:(t,h=1)=>{const a=t*SWIRL.turns/h**.75*TAU+.9,R=.64*(1-t)**.72;return[cos(a)*R,sin(a)*R,.245-.07*t]}};

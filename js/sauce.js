@@ -22,7 +22,11 @@ export const field=(R,lo,lv=null)=>{const CUP=lv!=null,ss=(a,b,x)=>{x=cl((x-a)/(
   wall,
   /* 稀的从缝里漏下去，上面只剩一层膜 */
   thin(){let mv=0;for(let k=0;k<n;k++)if(L[k]>.25&&H[k]>.016){const v=(H[k]-.014)*.035*L[k];H[k]-=v;mv+=v}if(mv>.02){F.dirty=true;return true}return false},
-  re(objs){S.fill(lo);F.sit(objs);for(let k=0;k<n;k++)S[k]=max(S[k],F.raw[k]-.004);F.dirty=true},
+  gr:null,lim:null,OUT:new Uint8Array(n),
+  /* 奶油底下是什么：苹果堆多高先记下来，酱淋出去就落在苹果上，不停在半空 */
+  ground(objs){F.gr=null;S.fill(lo);F.sit(objs);F.gr=F.raw;F.out()},out(){if(F.lim)for(let k=0;k<n;k++)F.OUT[k]=hypot(X(k%N),X(k/N|0))>F.lim(F.raw[k])||F.raw[k]<lo+.01?1:0},
+  solid(x,z){const k=id(x,z);return k<0?lo:H[k]>.01||!F.raw?F.y(x,z):F.OUT[k]?lo:F.raw[k]},
+  re(objs){if(F.gr)S.set(F.gr);else S.fill(lo);F.sit(objs);for(let k=0;k<n;k++)S[k]=max(S[k],F.raw[k]-.004);F.out();F.dirty=true},
   /* 从尖上往下淋：一道一道往外甩，绕一整圈 */
   petal(t){const a=t*TAU+.4,q=(.4+.33*cos(a*7))*min(1,.12+t*9)*(R/1.03);return[cos(a)*q,sin(a)*q]},
   /* 把底下的东西从上往下照一遍，记下每一格的顶 */
@@ -34,7 +38,7 @@ export const field=(R,lo,lv=null)=>{const CUP=lv!=null,ss=(a,b,x)=>{x=cl((x-a)/(
       for(let k=0;k<n;k++)if(IN[k]){const x=X(k%N),z=X(k/N|0),w=.88*ss(.68,1,hypot(x,z)/R);S[k]+=(lv+.07*(K.n3(x*2.4,5,z*2.4)-.5)-S[k])*w}}
     const B=S.slice();for(let r=0;r<(CUP?0:34);r++){const T=B.slice();for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!IN[k])continue;let a=0,w=0;for(const o of[-1,1,-N,N])if(IN[k+o]){a+=T[k+o];w++}B[k]=max(S[k]-.012,(a/w+T[k])/2)}}for(let k=0;k<n;k++)if(IN[k])S[k]=max(S[k]-.02,B[k]);
     for(let r=0;r<3;r++){const T=S.slice();for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;S[k]=(T[k]*2+T[k-1]+T[k+1]+T[k-N]+T[k+N])/6}}F.dirty=true},
-  put(k,h,s,mixc=1){if(h<=0||!IN[k])return;const q=SAUCE[s],o=H[k],w=mixc*h/(o*.12+h);for(let t=0;t<3;t++)c[t][k]=c[t][k]*(1-w)+q[3][t]*w;G[k]=G[k]*(1-w)+q[1]*w;L[k]=L[k]*(1-w)+q[2]*w;H[k]=o+h;vol[s]+=h},
+  put(k,h,s,mixc=1){if(h<=0||!IN[k]||F.OUT[k])return;const q=SAUCE[s],o=H[k],w=mixc*h/(o*.12+h);for(let t=0;t<3;t++)c[t][k]=c[t][k]*(1-w)+q[3][t]*w;G[k]=G[k]*(1-w)+q[1]*w;L[k]=L[k]*(1-w)+q[2]*w;H[k]=o+h;vol[s]+=h},
   /* 花嘴走一步：先看前面有多高，搭上去，再压出八瓣的棱 */
   st:null,begin(){F.st=null;pid++;F.under()},
   /* 底下那层先在心里抹平一遍：奶油是有筋骨的，不会把每个坑都印出来 */
@@ -66,7 +70,7 @@ export const field=(R,lo,lv=null)=>{const CUP=lv!=null,ss=(a,b,x)=>{x=cl((x-a)/(
   squash(dt){const p=F.pr;p.t=min(1,p.t+dt/.55);const e=1-(1-p.t)**3;for(let k=0;k<n;k++){if(!IN[k])continue;H[k]=p.H0[k]+(p.H1[k]-p.H0[k])*e;S[k]=p.S0[k]+(p.S1[k]-p.S0[k])*e;const w=p.H0[k]>.01?e:1;for(let t=0;t<3;t++)c[t][k]=p.c0[t][k]+(p.c1[t][k]-p.c0[t][k])*w}F.pk=e;F.dirty=true;if(p.t>=1)F.pr=null},pk:0,
   /* 稀的往低处淌 */
   wake(s){if(SAUCE[s][2]>.04)F.flow=150},
-  run(){if(F.pr){F.squash(1/60);return true}if(F.flow<=0)return false;F.flow--;let mv=0;for(let r=0;r<2;r++)for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=(r?N-1-j:j)*N+i;if(!IN[k]||H[k]<.02||L[k]<.04)continue;const y=S[k]+H[k];for(const o of[1,-1,N,-N]){const m=k+o;if(!IN[m])continue;const df=y-S[m]-H[m];if(df<.004)continue;const f=min(df*.23,(H[k]-.018)*.24)*L[k]*min(1,H[k]*9);if(f<=0)continue;const w=f/(H[m]+f);for(let t=0;t<3;t++)c[t][m]+=(c[t][k]-c[t][m])*w;G[m]+=(G[k]-G[m])*w;L[m]+=(L[k]-L[m])*w;H[m]+=f;H[k]-=f;mv+=f}}if(mv<.02)F.flow=0;F.dirty=true;return true},
+  run(){if(F.pr){F.squash(1/60);return true}if(F.flow<=0)return false;F.flow--;let mv=0;for(let r=0;r<2;r++)for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=(r?N-1-j:j)*N+i;if(!IN[k]||H[k]<.02||L[k]<.04)continue;const y=S[k]+H[k];for(const o of[1,-1,N,-N]){const m=k+o;if(!IN[m]||F.OUT[m])continue;const df=y-S[m]-H[m];if(df<.004)continue;const f=min(df*.23,(H[k]-.018)*.24)*L[k]*min(1,H[k]*9);if(f<=0)continue;const w=f/(H[m]+f);for(let t=0;t<3;t++)c[t][m]+=(c[t][k]-c[t][m])*w;G[m]+=(G[k]-G[m])*w;L[m]+=(L[k]-L[m])*w;H[m]+=f;H[k]-=f;mv+=f}}if(mv<.02)F.flow=0;F.dirty=true;return true},
   /* 酱里的料：米粒、花瓣、果粒，跟着面走 */
   grain(s,x,z,r,a){const kinds=grains(s);if(!kinds)return;kinds.forEach((k,j)=>{const key=s+'_'+j;let b=bits.find(b=>b.key===key);if(!b){const im=new THREE.InstancedMesh(k.geo,k.mat,230);im.count=0;im.castShadow=im.receiveShadow=true;im.frustumCulled=false;k.geo.computeBoundingBox();const e=k.geo.boundingBox.getSize(V()),q=[e.x,e.y,e.z].sort((a,b)=>a-b);b={key,im,flat:k.flat,th:q[0]/2,rate:k.n/60,a:[]};bits.push(b);g.add(im)}b.acc=(b.acc||0)+a*b.rate;while(b.acc>1&&b.a.length<140){b.acc--;const t=K.rnd()*TAU,q=sqrt(K.rnd())*r*.8,X0=x+cos(t)*q,Z0=z+sin(t)*q;if(hypot(X0,Z0)<R-.05)b.a.push([X0,Z0,K.rnd()*6,K.rnd()*6,.8+K.rnd()*.4])}b.acc=min(b.acc,1.5)})},
   /* 放一样东西上去，压出一个小窝 */

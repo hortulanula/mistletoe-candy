@@ -3,13 +3,21 @@
 import*as K from'./candy.js';import{soft}from'./engine.js';
 const{THREE,V,M}=K,{sin,cos,abs,sqrt,max,min,floor,hypot,asin,atan2,exp}=Math,TAU=6.28318531,N=150,cl=(v,a=0,b=1)=>max(a,min(b,v));
 /* 每种酱：颜色、亮不亮、稀不稀。最后一个是原味奶油 */
-export const SAUCE=[['#c8701f',.95,.8],['#4a2114',.8,.55],['#f58fa6',.7,.3],['#fbe6ac',.9,.6],['#2f282c',.35,.02],['#ffc2cb',.3,0],['#a3c05c',.12,0],['#7a0f2c',1,.9],['#a98bdc',.04,0],['#fff4ea',.25,.05],['#93a94a',.15,0],['#35205c',.95,.5],['#fff1de',.25,0],['#ff8fa8',.55,.12],['#fff0d2',.9,.5],['#2e140c',.98,.8],['#c98d4c',.35,.12],['#fff5dc',.98,.75],['#cf1f30',.95,.5],['#ffa928',.92,.5],['#d3cac6',.12,0],['#ffeab0',.45,.22]];
+export const SAUCE=[['#d98a3d',.9,.8],['#5a2a1e',.88,.55],['#f08fa6',.8,.4],['#f5c65a',.92,.6],['#5c5157',.4,.02],['#fbc4cb',.25,0],['#bccf8a',.2,0],['#9e1f3f',.95,.9],['#dacfd8',.1,0],['#fbf1e4',.45,.05],['#cfd9a0',.4,.1],['#633a7c',.92,.5],['#fff4e3',.22,0],['#ff8fa8',.7,.35],['#fbebcb',.8,.5],['#7a3f17',.95,.8],['#cf9a5b',.45,.12],['#fff3d6',.95,.75],['#d62f43',.93,.5],['#ffb23e',.9,.5],['#e4dcd8',.2,0],['#ffe9b8',.45,.22]];
+/* 磨得多粗：芋泥、花生、黑芝麻摸得出颗粒 */
+export const GRIT=[];GRIT[8]=1;GRIT[4]=.9;GRIT[16]=.7;GRIT[20]=.5;GRIT[6]=.45;GRIT[10]=.25;
+export const GRITGL=`
+float gh(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+float gn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(gh(i),gh(i+vec3(1,0,0)),f.x),mix(gh(i+vec3(0,1,0)),gh(i+vec3(1,1,0)),f.x),f.y),mix(mix(gh(i+vec3(0,0,1)),gh(i+vec3(1,0,1)),f.x),mix(gh(i+vec3(0,1,1)),gh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float gritH(vec3 p){return .6*smoothstep(.45,.9,gn(p*34.))+.4*gn(p*78.);}
+vec3 gritC(vec3 c,vec3 p,float g){float a=smoothstep(.72,.86,gn(p*46.+7.)),b=smoothstep(.76,.9,gn(p*58.+31.));return mix(mix(c,c*vec3(.80,.74,.82),a*g*.75),mix(c,vec3(1.),.55),b*g*.7);}
+`;
 /* 酱里带的料。奥利奥奶油的饼干碎也在这儿 */
-const GK=[];export const grains=s=>GK[s]||(GK[s]=s===20?[{geo:new THREE.DodecahedronGeometry(.03,0),mat:M({color:'#2a1c1a',roughness:.8}),n:120}]:K.FILL3[s]?K.FILL3[s]().bits||[]:[]);
+const GK=[],tame=(s,b)=>{if(s===8)for(const k of b)k.mat.color.set('#d9cddb');return b};export const grains=s=>GK[s]||(GK[s]=s===20?[{geo:new THREE.DodecahedronGeometry(.03,0),mat:M({color:'#2a1c1a',roughness:.8}),n:120}]:K.FILL3[s]?tame(s,K.FILL3[s]().bits||[]):[]);
 export const sauceMat=()=>MT||(MT=mat());
 const mat=()=>{const m=soft(M({color:'#fff',vertexColors:true,roughness:1,clearcoat:1,clearcoatRoughness:.08,side:2}),[.4,.36,.34],['#fff0e4',.03]),o=m.onBeforeCompile;m.onBeforeCompile=s=>{o(s);
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aG;varying vec2 vG;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vG;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vG.y<.006)discard;').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.72,.1,vG.x);').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.clearcoat=vG.x*.9;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.2;')};m.customProgramCacheKey=()=>'sauce';return m};let MT=null;
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aG;varying vec2 vG;varying vec3 vO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;vO=position;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vG;varying vec3 vO;float gg;'+GRITGL).replace('#include <color_fragment>','#include <color_fragment>\ngg=clamp(vG.y-1.,0.,1.);if(gg>.01)diffuseColor.rgb=gritC(diffuseColor.rgb,vO,gg);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(gg>.01){float h=gritH(vO);vec3 dx=dFdx(vO),dy=dFdy(vO);vec2 dh=vec2(dFdx(h),dFdy(h))*.0062*gg;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);normal=normalize(abs(dt)*normal-sign(dt)*(dh.x*r1+dh.y*r2));}').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vG.y<.006)discard;').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.72,.1,vG.x);').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.clearcoat=vG.x*.9;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.2;')};m.customProgramCacheKey=()=>'sauce';return m};let MT=null;
 export const field=(R,lo,lv=null)=>{const CUP=lv!=null,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};const n=N*N,d=2*R/(N-1),S=new Float32Array(n).fill(lo),H=new Float32Array(n),c=[0,1,2].map(()=>new Float32Array(n)),G=new Float32Array(n),L=new Float32Array(n),IN=new Uint8Array(n),HB=new Float32Array(n),YB=new Float32Array(n),YT=new Float32Array(n),TS=new Float32Array(n),TA_=new Uint16Array(n),HS=new Float32Array(n),vol=new Float32Array(SAUCE.length),bits=[];let pid=0;MT=MT||mat();
   const X=i=>-R+i*d,id=(x,z)=>{const i=Math.round((x+R)/d),j=Math.round((z+R)/d);return i<0||j<0||i>=N||j>=N?-1:j*N+i},at=(A,x,z)=>{const u=cl((x+R)/d,0,N-1.001),v=cl((z+R)/d,0,N-1.001),i=floor(u),j=floor(v),a=u-i,b=v-j,k=j*N+i;return(A[k]*(1-a)+A[k+1]*a)*(1-b)+(A[k+N]*(1-a)+A[k+N+1]*a)*b};
   for(let j=0;j<N;j++)for(let i=0;i<N;i++)IN[j*N+i]=hypot(X(i),X(j))<R-d?1:0;
@@ -25,6 +33,8 @@ export const field=(R,lo,lv=null)=>{const CUP=lv!=null,ss=(a,b,x)=>{x=cl((x-a)/(
   gr:null,lim:null,OUT:new Uint8Array(n),
   /* 奶油底下是什么：苹果堆多高先记下来，酱淋出去就落在苹果上，不停在半空 */
   ground(objs){F.gr=null;S.fill(lo);F.sit(objs);F.gr=F.raw;F.out()},out(){if(F.lim)for(let k=0;k<n;k++)F.OUT[k]=hypot(X(k%N),X(k/N|0))>F.lim(F.raw[k])||F.raw[k]<lo+.01?1:0},
+  /* 杯子里那一汪：面是平缓的，苹果从里头冒出来 */
+  soften(){for(let r=0;r<40;r++){const T=S.slice();for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!IN[k])continue;let a=0,w=0;for(const o of[-1,1,-N,N])if(IN[k+o]){a+=T[k+o];w++}S[k]=(T[k]+a/w)/2}}F.dirty=true},top:(x,z)=>max(at(F.raw,x,z),at(S,x,z)+at(H,x,z)),
   solid(x,z){const k=id(x,z);return k<0?lo:H[k]>.01||!F.raw?F.y(x,z):F.OUT[k]?lo:F.raw[k]},
   re(objs){if(F.gr)S.set(F.gr);else S.fill(lo);F.sit(objs);for(let k=0;k<n;k++)S[k]=max(S[k],F.raw[k]-.004);F.out();F.dirty=true},
   /* 从尖上往下淋：一道一道往外甩，绕一整圈 */
@@ -38,7 +48,7 @@ export const field=(R,lo,lv=null)=>{const CUP=lv!=null,ss=(a,b,x)=>{x=cl((x-a)/(
       for(let k=0;k<n;k++)if(IN[k]){const x=X(k%N),z=X(k/N|0),w=.88*ss(.68,1,hypot(x,z)/R);S[k]+=(lv+.07*(K.n3(x*2.4,5,z*2.4)-.5)-S[k])*w}}
     const B=S.slice();for(let r=0;r<(CUP?0:34);r++){const T=B.slice();for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!IN[k])continue;let a=0,w=0;for(const o of[-1,1,-N,N])if(IN[k+o]){a+=T[k+o];w++}B[k]=max(S[k]-.012,(a/w+T[k])/2)}}for(let k=0;k<n;k++)if(IN[k])S[k]=max(S[k]-.02,B[k]);
     for(let r=0;r<3;r++){const T=S.slice();for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;S[k]=(T[k]*2+T[k-1]+T[k+1]+T[k-N]+T[k+N])/6}}F.dirty=true},
-  put(k,h,s,mixc=1){if(h<=0||!IN[k]||F.OUT[k])return;const q=SAUCE[s],o=H[k],w=mixc*h/(o*.12+h);for(let t=0;t<3;t++)c[t][k]=c[t][k]*(1-w)+q[3][t]*w;G[k]=G[k]*(1-w)+q[1]*w;L[k]=L[k]*(1-w)+q[2]*w;H[k]=o+h;vol[s]+=h},
+  put(k,h,s,mixc=1){if(h<=0||!IN[k]||F.OUT[k])return;const q=SAUCE[s],o=H[k],w=mixc*h/(o*.03+h);for(let t=0;t<3;t++)c[t][k]=c[t][k]*(1-w)+q[3][t]*w;G[k]=G[k]*(1-w)+q[1]*w;L[k]=L[k]*(1-w)+q[2]*w;H[k]=o+h;vol[s]+=h},
   /* 花嘴走一步：先看前面有多高，搭上去，再压出八瓣的棱 */
   st:null,begin(){F.st=null;pid++;F.under()},
   /* 底下那层先在心里抹平一遍：奶油是有筋骨的，不会把每个坑都印出来 */
@@ -70,7 +80,7 @@ export const field=(R,lo,lv=null)=>{const CUP=lv!=null,ss=(a,b,x)=>{x=cl((x-a)/(
   squash(dt){const p=F.pr;p.t=min(1,p.t+dt/.55);const e=1-(1-p.t)**3;for(let k=0;k<n;k++){if(!IN[k])continue;H[k]=p.H0[k]+(p.H1[k]-p.H0[k])*e;S[k]=p.S0[k]+(p.S1[k]-p.S0[k])*e;const w=p.H0[k]>.01?e:1;for(let t=0;t<3;t++)c[t][k]=p.c0[t][k]+(p.c1[t][k]-p.c0[t][k])*w}F.pk=e;F.dirty=true;if(p.t>=1)F.pr=null},pk:0,
   /* 稀的往低处淌 */
   wake(s){if(SAUCE[s][2]>.04)F.flow=150},
-  run(){if(F.pr){F.squash(1/60);return true}if(F.flow<=0)return false;F.flow--;let mv=0;for(let r=0;r<2;r++)for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=(r?N-1-j:j)*N+i;if(!IN[k]||H[k]<.02||L[k]<.04)continue;const y=S[k]+H[k];for(const o of[1,-1,N,-N]){const m=k+o;if(!IN[m]||F.OUT[m])continue;const df=y-S[m]-H[m];if(df<.004)continue;const f=min(df*.23,(H[k]-.018)*.24)*L[k]*min(1,H[k]*9);if(f<=0)continue;const w=f/(H[m]+f);for(let t=0;t<3;t++)c[t][m]+=(c[t][k]-c[t][m])*w;G[m]+=(G[k]-G[m])*w;L[m]+=(L[k]-L[m])*w;H[m]+=f;H[k]-=f;mv+=f}}if(mv<.02)F.flow=0;F.dirty=true;return true},
+  run(){if(F.pr){F.squash(1/60);return true}if(F.flow<=0)return false;F.flow--;let mv=0;for(let r=0;r<2;r++)for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=(r?N-1-j:j)*N+i;if(!IN[k]||H[k]<.02||L[k]<.04)continue;const y=S[k]+H[k];for(const o of[1,-1,N,-N]){const m=k+o;if(!IN[m]||F.OUT[m])continue;const df=y-S[m]-H[m];if(df<.004)continue;const f=min(df*.23,(H[k]-.018)*.24)*L[k]*min(1,H[k]*9);if(f<=0)continue;const w=H[m]<.012?1:f/(H[m]+f)*.25;for(let t=0;t<3;t++)c[t][m]+=(c[t][k]-c[t][m])*w;G[m]+=(G[k]-G[m])*w;L[m]+=(L[k]-L[m])*w;H[m]+=f;H[k]-=f;mv+=f}}if(mv<.02)F.flow=0;F.dirty=true;return true},
   /* 酱里的料：米粒、花瓣、果粒，跟着面走 */
   grain(s,x,z,r,a){const kinds=grains(s);if(!kinds)return;kinds.forEach((k,j)=>{const key=s+'_'+j;let b=bits.find(b=>b.key===key);if(!b){const im=new THREE.InstancedMesh(k.geo,k.mat,230);im.count=0;im.castShadow=im.receiveShadow=true;im.frustumCulled=false;k.geo.computeBoundingBox();const e=k.geo.boundingBox.getSize(V()),q=[e.x,e.y,e.z].sort((a,b)=>a-b);b={key,im,flat:k.flat,th:q[0]/2,rate:k.n/60,a:[]};bits.push(b);g.add(im)}b.acc=(b.acc||0)+a*b.rate;while(b.acc>1&&b.a.length<140){b.acc--;const t=K.rnd()*TAU,q=sqrt(K.rnd())*r*.8,X0=x+cos(t)*q,Z0=z+sin(t)*q;if(hypot(X0,Z0)<R-.05)b.a.push([X0,Z0,K.rnd()*6,K.rnd()*6,.8+K.rnd()*.4])}b.acc=min(b.acc,1.5)})},
   /* 放一样东西上去，压出一个小窝 */

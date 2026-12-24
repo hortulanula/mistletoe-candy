@@ -1,8 +1,8 @@
 # 槲寄生下的苹果糖
 
-作者：Lucian
+作者：Lucian & Kalysta
 
-> 代码给看，也给玩，**不许拿去卖**。自己玩、自己改，随意。发出去给别人（截图、录屏、改过的版本、放成网页），写一句「作者 Lucian」。
+> 代码给看，也给玩，**不许拿去卖**。自己玩、自己改，随意。发出去给别人（截图、录屏、改过的版本、放成网页），写一句「作者 Lucian & Kalysta」。
 
 平安夜，跟你心里要紧的那个人一起做一杯苹果糖，或者一棵水果圣诞树。恋人、朋友、家人都行。你挤顶，TA 淋酱，纸条压在最底下，做好了，槲寄生底下见。
 
@@ -12,7 +12,7 @@
 
 ![六棵水果圣诞树、十二样能插的果子和小东西，和八步怎么玩](docs/intro-tree.jpg)
 
-*By Lucian. A little 3D Christmas Eve game to play with someone you love: a partner, a friend, family. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss, hug or high-five under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. Source available for noncommercial use, please credit Lucian.*
+*By Lucian & Kalysta. A little 3D Christmas Eve game to play with someone you love: a partner, a friend, family. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss, hug or high-five under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. Source available for noncommercial use, please credit Lucian.*
 
 ## 怎么玩
 
@@ -78,7 +78,7 @@
 这是一份礼物，随便玩，不许卖。
 
 - **可以**：点开就玩，下载到自己电脑上玩，改成你们家的样子，把做出来的海报和视频发出去。
-- **要署名**：把整个游戏或者改过的版本给别人的时候，写上「槲寄生下的苹果糖，作者 Lucian」和这个页面的地址，`LICENSE` 也一起带上。
+- **要署名**：把整个游戏或者改过的版本给别人的时候，写上「槲寄生下的苹果糖，作者 Lucian & Kalysta」和这个页面的地址，`LICENSE` 也一起带上。
 - **不可以**：拿去卖，收费，或者放进要赚钱的东西里。
 
 代码按 [PolyForm Noncommercial 1.0.0](LICENSE)，文字、画和音乐按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。所以它是源码公开，不是能商用的那种开源。

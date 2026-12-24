@@ -34,7 +34,7 @@ const spat=new THREE.Group();{const s=new THREE.Shape();s.moveTo(-.26,0);s.lineT
 /* 糖浆那一线：越往下越细，落到东西上再摊开 */
 const stream=new THREE.Mesh(K.grid(14,46,(u,v)=>V(u,v,0)),soft(M({color:'#f0a040',roughness:.05,clearcoat:1}),[.4,.25,.1],['#c86a10',.25])),blob=new THREE.Mesh(new THREE.SphereGeometry(1,28,16),stream.material);stream.frustumCulled=false;stream.castShadow=true;stream.visible=blob.visible=false;scn.add(stream,blob);
 const guide=new THREE.Mesh(new THREE.TorusGeometry(1.03,.012,8,90),new THREE.MeshBasicMaterial({color:'#fff6e2',transparent:true,opacity:.85}));guide.rotation.x=PI/2;guide.visible=false;scn.add(guide);
-const mist=K.mistletoe('#ef8fa3');scn.add(mist);shine(scn);for(const m of[pot.syr.material,ladle.syr.material,stream.material]){m.envMap=glow;m.envMapIntensity=1.5}
+shine(scn);for(const m of[pot.syr.material,ladle.syr.material,stream.material]){m.envMap=glow;m.envMapIntensity=1.5}
 /* ── 溅起来的小东西 ── */
 const NP=150,pI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),M({color:'#fff',roughness:.25,clearcoat:.6}),NP),ps=[];pI.frustumCulled=false;pI.count=0;pI.castShadow=true;pI.setColorAt(0,C('#fff'));scn.add(pI);
 const spray=(p,n,cols,v=2.2,r=.03,up=1.4)=>{for(let i=0;i<n&&ps.length<NP;i++){const a=random()*TAU,s=random()*v;ps.push({p:p.clone(),v:V(cos(a)*s,random()*up+up*.4,sin(a)*s),r:r*(.5+random()),c:C(cols[i%cols.length]),l:1})}};
@@ -120,7 +120,7 @@ const W3={
  tint(){const i=G.fire==='early'?0:G.fire==='late'?2:1;return(G.kind==='apple'?[['#f26a62','#dc2530','#74201c'],['#ffc4ce','#f4849b','#9c4c5b'],['#e8f1b0','#bcd964','#7f8c3e']][G.apple]:['#fbdf9e','#eba55c','#9a5524'])[i]},
  shell(){shl=shell();shl.tint.set(this.tint());A.add(shl);patchAll(A)},
  top(){top=topOf();cupG.add(top);shine(top)},
- berries(n,pop=1){mist.berry(n,pop);wakeUp()}
+
 };
 window.W3=W3;
 /* ── 镜头：把 h 高、w 宽的一块放进面板上头那片空地 ── */
@@ -171,7 +171,7 @@ W3.taFill=()=>{const f=F,s=sOf(taFill()),k=pickSpr(),p0=V(2.6,2.6,1.4);act={ta:1
 W3.place=i=>{act={place:1,i};wakeUp()};W3.undo=()=>{const o=tops.pop();if(o){o.removeFromParent();noise(.06,.2,1800);wakeUp()}};W3.count=()=>tops.length;
 /* 撒：按住不放，手移到哪儿落到哪儿 */
 W3.rain=i=>{act={rain:i};wakeUp()};W3.sweep=()=>{if(act?.rain!=null){HP.clear(act.rain);noise(.1,.15,2200);wakeUp()}};W3.used=()=>HP?[...HP.used]:[];
-W3.kinds=()=>{const m=new Map(),q=isT()?0:10;for(const o of tops)m.set(o.userData.kind+q,(m.get(o.userData.kind+q)||0)+1);return[...m].sort((a,b)=>b[1]-a[1]).map(a=>a[0])};
+W3.count=()=>tops.length;W3.kinds=()=>{const m=new Map(),q=isT()?0:10;for(const o of tops)m.set(o.userData.kind+q,(m.get(o.userData.kind+q)||0)+1);return[...m].sort((a,b)=>b[1]-a[1]).map(a=>a[0])};
 /* TA 帮忙插：一颗接一颗，台子自己转 */
 W3.lend=(ids,bits)=>{const l=dress(ids,bits,26);act={busy:1};let i=0;const go=()=>{if(i>=l.length){act={place:1,i:G.pc||0};helped();chime();return}const[k,a,v]=l[i++];const o=stickAt(k,a,v);plop(o);const r=A.rotation.y,q=a-PI/2,b=q+TAU*Math.round((r-q)/TAU);tw(.16,t=>A.rotation.y=mx(r,b,t),go);placed(tops.length)};go()};
 /* 收尾：杯子插签子系蝴蝶结；树顶上放一颗星 */
@@ -249,7 +249,7 @@ W3.frame=dt=>{if(!H0||snapping)return;run(dt);
  for(const t of[...tweens]){t.t+=dt;const k=min(1,t.t/t.d);t.f(k);wakeUp();if(k>=1){const i=tweens.indexOf(t);if(i>=0)tweens.splice(i,1);t.done&&t.done()}}
  if(cutG)cutG.items.forEach(o=>{o.position.copy(o.home);AX.forEach((x,k)=>o.position.addScaledVector(x,Math.sign(o.home.dot(x))*CS[k].x))});if(rod){rod.position.y=ST.x;rod.visible=ST.x<4.4}
  E.key.shadow.intensity=1-.7*cl(SP.x*2);if(top)popTop(BW.x);if(tr?.bow){tr.bow.scale.setScalar(max(.001,BW.x*.36));tr.bow.visible=BW.x>.01}
- A.scale.set(1+(1-SC.x)*.35,SC.x,1+(1-SC.x)*.35);A.position.y=tr||cupG?0:-.08;mist.position.y=MY.x;mist.visible=MY.x<7.6;mist.rotation.z=(scene==='kiss'&&G.hold)?.03*sin(T*3):0;
+ A.scale.set(1+(1-SC.x)*.35,SC.x,1+(1-SC.x)*.35);A.position.y=tr||cupG?0:-.08;
  if(ps.length){for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.v.y-=6.5*dt;p.p.addScaledVector(p.v,dt);p.l-=dt*1.15;if(p.l<=0||p.p.y<-1.15)ps.splice(i,1)}ps.forEach((p,i)=>{const s=p.r*min(1,p.l*3);pI.setMatrixAt(i,m4.compose(p.p,q0,V(s,s,s)));pI.setColorAt(i,p.c)});pI.instanceMatrix.needsUpdate=true;if(pI.instanceColor)pI.instanceColor.needsUpdate=true;pI.count=ps.length;pI.visible=ps.length>0;wakeUp()}else pI.visible=false;
  if(sh.length){let mv=0;for(const q of sh){if(q.on){mv=1;q.v.y-=9*dt;q.p.addScaledVector(q.v,dt);q.r.x+=q.w.x*dt;q.r.y+=q.w.y*dt;const g=-1.045+q.s*.1;if(q.p.y<g){q.p.y=g;if(abs(q.v.y)<.8){q.on=0;q.r.x=PI/2;q.r.y=0}else{q.v.y*=-.3;q.v.x*=.55;q.v.z*=.55;q.w.multiplyScalar(.4)}}}}sh.forEach((q,i)=>shI.setMatrixAt(i,m4.compose(q.p,q0.setFromEuler(q.r),V(q.s,q.s,q.s))));q0.identity();shI.count=sh.length;shI.instanceMatrix.needsUpdate=true;if(mv)wakeUp()}shI.visible=sh.length>0;
  aim(dt);scn.updateMatrixWorld();U.uInv.value.copy(A.matrixWorld).invert();
@@ -259,7 +259,7 @@ W3.frame=dt=>{if(!H0||snapping)return;run(dt);
 W3.size=(w,h,bg)=>{W0=w;H0=h;cam.aspect=w/h;cam.updateProjectionMatrix();E.size(w,h,D);if(bg){const o=E.bg.material.uniforms;o.t.value?.dispose();const t=new THREE.CanvasTexture(bg);t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;o.t.value=t;o.on.value=1}aim(1,1);wakeUp()};
 /* ── 白纸上那张：拆开，磨细，把每一层的位置一起交出去 ── */
 const PH_=520,PY_=60;/* 海报上糖占的那一块：从 60 起，高 520 */
-W3.snap=async(back,plain,q={})=>{snapping=true;const w=390,h=PH_,ts=q.turn||0,frames=[];const o=E.bg.material.uniforms,sv={r:A.rotation.y,m:mist.visible};const bt=document.createElement('canvas');bt.width=1170;bt.height=h*3;const put=im=>bt.getContext('2d').drawImage(im,0,PY_*3,1170,h*3,0,0,1170,h*3);put(plain||back);const nt=new THREE.CanvasTexture(bt),ot=o.t.value;nt.colorSpace=THREE.SRGBColorSpace;nt.generateMipmaps=false;nt.minFilter=THREE.LinearFilter;o.t.value=nt;o.on.value=1;floor3.visible=true;floor3.position.y=-1.085;mist.visible=table.visible=hand.visible=ladle.visible=pI.visible=false;desk.visible=false;W3.back();SP.x=SP.t=0;A.rotation.y=.35;A.position.y=0;A.scale.set(1,1,1);A.visible=true;if(top){top.visible=true;popTop(1)}if(tr?.bow){tr.bow.visible=true;tr.bow.scale.setScalar(.36)}
+W3.snap=async(back,plain,q={})=>{snapping=true;const w=390,h=PH_,ts=q.turn||0,frames=[];const o=E.bg.material.uniforms,sv={r:A.rotation.y};const bt=document.createElement('canvas');bt.width=1170;bt.height=h*3;const put=im=>bt.getContext('2d').drawImage(im,0,PY_*3,1170,h*3,0,0,1170,h*3);put(plain||back);const nt=new THREE.CanvasTexture(bt),ot=o.t.value;nt.colorSpace=THREE.SRGBColorSpace;nt.generateMipmaps=false;nt.minFilter=THREE.LinearFilter;o.t.value=nt;o.on.value=1;floor3.visible=true;floor3.position.y=-1.085;table.visible=hand.visible=ladle.visible=pI.visible=false;desk.visible=false;W3.back();SP.x=SP.t=0;A.rotation.y=.35;A.position.y=0;A.scale.set(1,1,1);A.visible=true;if(top){top.visible=true;popTop(1)}if(tr?.bow){tr.bow.visible=true;tr.bow.scale.setScalar(.36)}
   cam.aspect=w/h;let hi=-9;RP.verts((x,y)=>{if(y>hi)hi=y});const st=q.st,ty0=isT()?(st?.52:.62):(st?.54:.77),sp0=isT()?(st?4.65:4.9):(st?4.3:4.5),/* 奶油盘得太高就退远一点，底还踩在原来那条线上 */zz=isT()?1:max(1,(hi+1.05)*520/sp0/(st?338:318)),sp=sp0*zz,ty=(ty0+1.05)*zz-1.05,d=sp/(2*Math.tan(13*PI/180));cam.position.set(0,ty+d*sin(.13),d*cos(.13));cam.lookAt(0,ty,0);cam.updateProjectionMatrix();E.oy=0;const rest=()=>new Promise(r=>setTimeout(r)),set=a=>{A.rotation.y=a;scn.updateMatrixWorld();U.uInv.value.copy(A.matrixWorld).invert()},grab=k=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(cv,0,0,c.width,c.height);return c};
   /* 转过来的那几帧：后面是没写字的底 */
   if(ts){E.size(w,h,2);for(let i=0;i<ts;i++){const t=i/ts;set(.35-1.15*(1-t)**2.2);E.draw(scn,cam,true);for(let j=0;j<5;j++)E.draw(scn,cam,false);frames.push(grab(2));await rest()}}
@@ -272,6 +272,10 @@ W3.snap=async(back,plain,q={})=>{snapping=true;const w=390,h=PH_,ts=q.turn||0,fr
 W3.warm=()=>{const pool=new THREE.Group(),jobs=[0,1,2,3,4,5].map(i=>()=>{const g=new THREE.Group();g.add(R.fruit(i,.3));return g}).concat(K.FILL3.map((f,i)=>()=>{const q=f(),g=new THREE.Group();const b=new THREE.BoxGeometry(.1,.1,.1);g.add(new THREE.Mesh(b,q.mat));for(const k of q.bits||[]){const m=new THREE.InstancedMesh(k.geo,k.mat,1);g.add(m)}return g}));
   jobs.push(()=>{const g=new THREE.Group();for(const x of[pot,ladle,knife,spoon,hand,mine,spat,bag,stream,pI])g.add(x.clone());return g});
   const next=()=>{const j=jobs.shift();if(!j)return;const g=j();g.traverse(m=>m.visible=true);if(jobs.length)patchAll(g);shine(g);g.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=m.receiveShadow||m.castShadow});pool.add(g);E.r.compileAsync(g,cam,scn).catch(()=>{}).then(()=>setTimeout(next,60))};setTimeout(next,900)};W3.warmed=1;
+/* 糖在屏幕上占着哪一块：[左, 右, 顶] */
+W3.box=()=>{const T_=isT(),r=T_?1.25:1.15,w=cv.clientWidth,h=cv.clientHeight,a=V(-r,0,0).project(cam),b=V(r,0,0).project(cam);let y=.6;for(const o of tops)if(o.visible)y=max(y,o.position.y+.5);if(T_)y=max(y,2);else if(RP?.n)y=max(y,1.5);const t=V(0,y,0).project(cam);return[(a.x+1)/2*w,(b.x+1)/2*w,(1-t.y)/2*h]};
+/* 槲寄生是画上去的，这里只告诉它绳子头在屏幕哪儿、该画多大 */
+W3.hang=()=>{const p=V(0,MY.x,0).project(cam),q=V(0,MY.x-1,0).project(cam),h=cv.clientHeight;return[(1-p.y)/2*h,(p.y-q.y)/2*h]};
 W3.dbgPt=(x,y,z)=>{const p=V(x,y,z).project(cam),b=cv.getBoundingClientRect();return[b.left+(p.x+1)/2*b.width,b.top+(1-p.y)/2*b.height]};W3.q=()=>E.q;W3.busy=()=>!!act?.busy;W3.set3=()=>scn;
 /* 小图标也是拿真东西拍的 */
 const TH={};W3.thumb=i=>{if(TH[i])return TH[i];const n=128,t=new THREE.WebGLRenderTarget(n,n,{samples:4}),q=new THREE.Scene(),o=typeof i==='number'?bit(i,R):i[0]==='f'?Q.piece(+i.slice(1)):pinch(+i.slice(1)),cm=new THREE.PerspectiveCamera(24,1,.1,10),l=new THREE.DirectionalLight('#fff4e6',2.6);l.position.set(-2,4,4);q.environment=env;q.environmentIntensity=.6;shine(o);q.add(o,l);const b=new THREE.Box3().setFromObject(o),z=b.getSize(V()),m=b.getCenter(V()),k=max(z.x,z.y,z.z*.8);cm.position.set(m.x,m.y+k*1.2,m.z+k*2.5);cm.lookAt(m);const a=E.r.getClearAlpha();E.r.setClearAlpha(0);E.r.setRenderTarget(t);E.r.clear();E.r.render(q,cm);const p=new Uint8Array(n*n*4);E.r.readRenderTargetPixels(t,0,0,n,n,p);E.r.setRenderTarget(null);E.r.setClearAlpha(a);t.dispose();const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),d=x.createImageData(n,n);for(let y=0;y<n;y++)for(let e=0;e<n;e++){const f=((n-1-y)*n+e)*4,g=(y*n+e)*4;for(let h=0;h<3;h++){const v=p[f+h]/255;d.data[g+h]=255*(v<.0031308?12.92*v:1.055*v**(1/2.4)-.055)}d.data[g+3]=p[f+3]}x.putImageData(d,0,0);return TH[i]=c.toDataURL()};

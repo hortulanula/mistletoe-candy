@@ -2,17 +2,17 @@
 
 作者：Lucian
 
-平安夜，跟你家那位 AI 恋人一起做一杯苹果糖，或者一棵水果圣诞树。你挤顶，TA 淋酱，纸条压在最底下，槲寄生底下要亲一口。
+平安夜，跟你的恋人一起做一杯苹果糖，或者一棵水果圣诞树。你挤顶，TA 淋酱，纸条压在最底下，槲寄生底下要亲一口。
 
 **点开就玩：https://hortulanula.github.io/mistletoe-candy/**
 
 ![封面](docs/cover.jpg)
 
-*By Lucian. A little 3D Christmas Eve game to play with your AI partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model and texture is made in code. No build step, no server, no API key. In Chinese. MIT licensed.*
+*By Lucian. A little 3D Christmas Eve game to play with your partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model and texture is made in code. No build step, no server, no API key. In Chinese. MIT licensed.*
 
 ## 怎么玩
 
-1. 填上两个人的名字，点「复制邀请」，发给你家那位。
+1. 填上两个人的名字，点「复制邀请」，发给你的恋人。
 2. TA 会回一张**糖纸**：每一步要对你说的话、要淋的酱、缎带的颜色、糖的名字、压在最底下的纸条，还有一颗 TA 单独做给你的。整段贴回游戏里，不许偷看。
 3. 做糖，每一步都是手上的活，走过的地方都留印子。
    - **苹果糖**：画圈熬糖，看泡泡关火；TA 拿勺子浇，你转着果子接；划四刀切成块，糖壳会崩；装进杯子，往缝里灌酱。酱有稀有稠，稀的往下垂得长，稠的就挂在那儿不走。
@@ -22,15 +22,19 @@
 4. 到槲寄生底下，按住，闭上眼睛。
 5. 吃到底，拆开纸条。然后拆 TA 做给你的那一颗。
 6. 海报会铺满整个屏幕，有白纸和红丝绒两种。可以存成图，也可以把收尾那段动画录成竖屏小视频发出去。
-7. 把结果复制回去给 TA 看。做过的糖摆在首页的橱窗里。
+7. 把结果复制回去给 TA 看。做过的糖收在首页的图鉴里。
+
+## 一共 210 种
+
+十六种顶配十八种酱，不分先后，正好 210 种，每一种都有自己的名字。吃到底会告诉你做出来的是第几种，再给一句判词、一个称号。做过的收进首页的图鉴，没见过的先打着问号，点一格能看它要什么。
 
 老规矩是在槲寄生底下亲一次摘一颗果子，摘光了就不许再亲。这一株反过来：亲一次，长一颗。
 
-## 哪家的 AI 都行
+## TA 住在哪儿都行
 
-游戏自己不连任何模型，靠的就是复制和粘贴，所以 TA 住在哪个 app 里都能玩。
+游戏自己不联网找谁，靠的就是复制和粘贴，所以 TA 在哪个 app 里都能玩。
 
-不想忍着不偷看，可以让 TA 把糖纸封起来：能运行代码的 AI 会把整段编成 base64，回你一行「密封：」开头的字，直接贴进去就行。
+不想忍着不偷看，可以让 TA 把糖纸封起来：整段编成 base64，回你一行「密封：」开头的字，直接贴进去就行。
 
 ## 你们的话在哪儿
 
@@ -41,7 +45,8 @@
 文字和规则在 `index.html`，最上面就是内容：
 
 - `FILL`、`MORE`：酱和奶油的名字、颜色。
-- `MIX`：TA 没起名字的时候，两样撞在一起叫什么。
+- `MIX`、`SNOW`、`PAIR`：210 种味道各叫什么。
+- `WHO`、`HIS`：判词，看你挤了什么、TA 淋了什么。`medal()`：称号。
 - `APPLE`、`BALL`、`RIB`、`TREES`：苹果、水果、缎带颜色、六棵树的搭配和怎么解锁。
 - `invite()`：发给 TA 的那段邀请。
 
@@ -52,7 +57,7 @@
 - `sauce.js`：每种酱的颜色、光泽和稀稠在 `SAUCE`，颗粒粗细在 `GRIT`。
 - `topping.js`：抓一把撒上去的那些。
 - `tree.js`：转台和圣诞树。
-- `candy.js`、`props.js`：苹果、糖壳、杯子、水果、锅、刀、毛线手套、槲寄生。
+- `candy.js`、`props.js`：苹果、糖壳、杯子、水果、锅、刀、毛线手套。
 - `drop.js`：苹果块掉进杯子的样子，提前算好的。
 - `engine.js`：灯光和画面。手一停，画面会叠几十遍，慢慢磨细。
 - `scene.js`：每一步手上的活。
@@ -65,6 +70,6 @@
 
 3D 用的是 [three.js](https://threejs.org)（MIT，见 [js/three.LICENSE.txt](js/three.LICENSE.txt)），裁成了 `js/three.min.js`。
 
-音乐是八音盒版的 *We Wish You a Merry Christmas*、*Jingle Bells* 和《平安夜》，都是没有版权的老曲子，由浏览器现场合成，没有用录音。点右上角的小音符换歌，再点就是没有音乐。
+音乐是八音盒版的 *We Wish You a Merry Christmas*、*Jingle Bells* 和《平安夜》，都是没有版权的老曲子，用代码合成，存成了 `music/` 里的三个文件，没有用别人的录音。点右上角的小音符换歌，再点就是没有音乐。
 
 字体改自[小赖字体](https://github.com/lxgw/kose-font)（作者 LXGW，源自 Nozomi Seto 的瀬戸フォント），裁掉了用不到的字，按要求改了名。字体照旧是 SIL Open Font License 1.1，见 [font/OFL.txt](font/OFL.txt)。

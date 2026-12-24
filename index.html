@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>槲寄生下的苹果糖</title>
-<meta name="claude:search" content="平安夜小游戏：和自己家的 AI 恋人一起做一杯苹果糖，或者一棵水果圣诞树。把邀请复制给恋人，贴回对方写的糖纸，然后挑果子、熬糖、裹糖衣、下刀切块、挤奶油、淋酱、撒爆珠，在槲寄生底下亲一口，吃到底拆开纸条。淡淡的水彩画风，窗外下雪。A watercolour Christmas candy apple making game.">
-<meta name="description" content="平安夜，跟你家那位 AI 恋人一起做一颗苹果糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。">
+<meta name="claude:search" content="平安夜小游戏：和自己的恋人一起做一杯苹果糖，或者一棵水果圣诞树。把邀请复制给恋人，贴回对方写的糖纸，然后挑果子、熬糖、裹糖衣、下刀切块、挤奶油、淋酱、撒爆珠，在槲寄生底下亲一口，吃到底拆开纸条。淡淡的水彩画风，窗外下雪。A watercolour Christmas candy apple making game.">
+<meta name="description" content="平安夜，跟你的恋人一起做一颗苹果糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="槲寄生下的苹果糖">
-<meta property="og:description" content="平安夜，跟你家那位一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。">
+<meta property="og:description" content="平安夜，跟你的恋人一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。">
 <meta property="og:url" content="https://hortulanula.github.io/mistletoe-candy/">
 <meta property="og:image" content="https://hortulanula.github.io/mistletoe-candy/docs/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,6 +61,8 @@ textarea{resize:none}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--red)}
 .lid{position:absolute;left:-15%;right:-15%;height:0;background:#f0b3b1;pointer-events:none;z-index:5}
 #lt{top:0;border-radius:0 0 50% 50%/0 0 90px 90px;border-bottom:3px solid #a86058}#lb{bottom:0;border-radius:50% 50% 0 0/90px 90px 0 0}
+.no{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px;color:#a0605a}#panel .no{margin-bottom:4px}.no b{font-weight:400;padding:2px 12px;border-radius:13px;background:#fdeec9;color:#8a4a1c}.who{display:grid;gap:1px}.who dt{font-size:15px;color:#a0605a}.who dd{margin:0 0 6px;font-size:18px}
+.dex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}.dex button{background:none;border:0;padding:2px 0;min-height:64px;border-radius:10px;font-size:13px;line-height:1.25;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px}.dex i{width:36px;height:36px;border-radius:50%;border:1.5px solid #c98a80;flex:none}.dex .un{color:#a88a84}.dex .un i{opacity:.38;border-style:dashed}.dex [aria-pressed=true]{background:#fdecec}#panel .big{font-size:18px;min-height:3.1em}
 #mute{position:absolute;z-index:4;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:46px;min-height:46px;padding:0;display:grid;place-items:center;background:#fffdfbdd;color:var(--ink);border-color:var(--line)}#tune{position:absolute;z-index:4;right:64px;top:calc(16px + env(safe-area-inset-top,0px));max-width:calc(100% - 84px);padding:4px 14px;font-size:16px;color:var(--ink);background:#fffdfbee;border:1.5px solid var(--line);border-radius:16px;opacity:0;transition:opacity .3s;pointer-events:none}#tune.on{opacity:1}#mute .off{display:none}#mute[aria-pressed=false]{color:#b98a83}#mute[aria-pressed=false] .off{display:inline}
 #status:empty{display:none}
 @media(max-height:700px){h1{font-size:35px}#panel{padding-top:15px}#panel>*{margin-bottom:9px}.chips button{min-height:58px}.chips img{width:34px;height:34px}}
@@ -109,7 +111,28 @@ const MIX=`双倍潮汐 深夜码头 海上玫瑰 月亮退潮 黑沙滩 落日�
 绵到心里 软上加软 泥里藏宝 紫气东来
 黏住不放 糯里带脆 蓝眼睛的雪
 咔嚓咔嚓 林间小路
-满山蓝莓`.split('\n').map(l=>l.split(' ')),SNOW='雪落海岸 雪夜热可可 雪里开花 初雪微醺 雪地脚印 莓落雪上 雪压松枝 雪夜围炉 紫云落雪 雪球打滚 松鼠踏雪 蓝夜落雪'.split(' '),ANY='多一勺偏爱 谁也不让 甜到打烊 今晚不分你我 最后一口归你 雪停之前 小声一点 明年还做'.split(' ');
+满山蓝莓`.split('\n').map(l=>l.split(' ')),SNOW='雪落海岸 雪夜热可可 雪里开花 初雪微醺 雪地脚印 莓落雪上 雪压松枝 雪夜围炉 紫云落雪 雪球打滚 松鼠踏雪 蓝夜落雪'.split(' ');
+/* 后来添的那几样跟谁都能配：编号|配谁（空着就是 0 到 11 挨个来）|名字 */
+const PAIR=`12|14 15 16 17 18 19|白上加白 雪地车辙 花生睡在雪里 牛奶浴缸 雪人脸红了 雪后出太阳
+16||海边炒花生 松鼠的金库 花下落花生 花生配酒 两样都香 野餐三明治 茶馆听书 炉边剥花生 泥里刨花生 糍粑赶集 坚果开会 蓝莓吐司
+16|16 14 15 17 18 19|花生成双 白胡子老爷爷 老街糖铺 小时候的味道 课间面包 热带松鼠
+20||沙滩黑石子 熄灯以后 夜礼服 黑猫喝醉了 黑到一块去 熊猫谈恋爱 石子小路 午夜壁炉 灰兔子 熊猫枕头 掰开再说 星星掉渣
+20|14 15 16 17 18 19|斑马线 煤球也甜 松鼠掉进煤堆 泡牛奶那三秒 熊猫的红围巾 半夜出太阳
+21||海上起云 月亮盖被子 荔枝戴雪帽 胡同里的奶酪 芝麻盖棉被 小老鼠的草莓 茶山起雾 红酒配奶酪 紫山盖云 双层云 鼠鼠开心 蓝莓搭月亮
+21|14 15 16 17 18 19|奶白的雾 老虎打盹 老鼠和松鼠 奶上加奶 小红帽 太阳晒被子
+14||浪花碎了 黑白琴键 白玫瑰 白月光下酒 雪盖屋瓦 粉雪 茶园下雪 雪夜温酒 山头白了 雪团子 雪里捡果 蓝莓披白纱
+15||两种焦香 夜色很稠 玫瑰红糖水 奶奶的小火炉 黑到发光 脏脏莓 茶农的午后 冬夜方子 芋圆铺子 珍珠掉进锅 铁锅炒果 蓝黑墨水
+17||咸甜和好 奶油小熊 荔枝泡澡 微醺牛奶 芝麻糊加奶 草莓牛奶 绿山喝奶 温柔一杯 芋头喝奶 白白软软 开心奶昔 牛奶掉进星空
+18||晚霞落海 巧克力火锅 红玫瑰白荔枝 酒窝 芝麻脸红 草莓加倍 圣诞配色 红到底 傍晚的围巾 草莓大福 红绿灯 果篮翻了
+19||海岛日出 日食 夏天没走 满地金 乌云镶金边 早霞 绿荫漏光 落日温酒 黄昏芋田 芒果糯米饭 果园晌午 白天和黑夜`;
+/* 图鉴：十六种顶配十八种酱，不分先后，一共 210 种，每一种一个名字。DEX 是编号的顺序 */
+const pk=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b),NAMES={};
+MIX.forEach((l,i)=>l.forEach((n,j)=>NAMES[pk(i,i+j)]=n));SNOW.forEach((n,i)=>NAMES[pk(12,i)]=n);
+for(const l of PAIR.split('\n')){const[a,b,n]=l.split('|'),B=b?b.split(' '):null;n.split(' ').forEach((v,i)=>NAMES[pk(+a,B?+B[i]:i)]=v)}
+const DEX=[...new Set(CAPS.flatMap(a=>POUR.map(b=>pk(a,b))))];
+/* 判词。前一半看你挤了什么，后一半看 TA 淋了什么 */
+const WHO={12:'不爱拐弯，喜欢就是喜欢',8:'嘴上说随便，心里软得一塌糊涂',5:'一开心，藏都藏不住',21:'慢热，熟了就很黏人',6:'先苦着脸，再偷偷甜',20:'爱闹，掉一桌子渣也不管',1:'要就要最浓的那一口',4:'话不多，后劲很足',9:'被揉两下就没脾气了',10:'壳硬，一掰就开',16:'认准一样，能吃一辈子',11:'爱想心事，想的都是一个人',2:'记得每一个小日子',3:'三分醉，就什么都肯说',0:'爱逗人，逗完又舍不得',7:'看着凶，其实是来取暖的'};
+const HIS={1:'怕你冷，先给你裹一层厚的',0:'在甜里放了一点咸，想骗你多吃一口',18:'心里话太多，全从边上淌下来了',19:'想把夏天也搬来给你',14:'说得很轻，每一句都当真',15:'慢慢熬了很久，才敢端给你',17:'没什么道理，就是想惯着你',11:'夜里也在想你，想得发蓝',7:'就想看你脸红',3:'想把你灌醉，再抱回家',2:'忘了带花，就把花淋上去了',16:'打算跟你过很长很长的日子',8:'想让你整个人陷进来',6:'嘴上淡淡的，早算好了你会喜欢',4:'一声不响，全都记着',5:'见了你就绷不住',9:'黏上了，就不打算松手',10:'被你一笑，就碎了','-1':'造了一味世上没有的，只给你'};
 const TIPN=['圆嘴','星星嘴','细齿嘴','扁嘴','叶子嘴','小圆嘴'];/* 顺序跟 js/rope.js 的 TIP 一样 */
 const APPLE=[['红苹果','#e4525c','#a8283c'],['粉苹果','#f7a3a8','#d4606f'],['青苹果','#bcd67c','#7d9f4c']];
 const BALL=[['青提','#bfdc86','#7ea34f'],['草莓','#ee6570','#b52f42'],['山楂','#d4444f','#8f1f30'],['橘子','#ffba68','#df8232'],['蓝莓','#8291cf','#454f94'],['奇异果','#a9cc6d','#6d9340']];
@@ -132,13 +155,22 @@ G=fresh();
 const me=()=>mem.me||'我',ta=()=>mem.ta||'TA';
 const taFill=()=>{const n=(L().淋酱||'').trim(),i=findSauce(n);return i>=0?{i,n:nameOf(i),c:colOf(i)}:{i:-1,n:[...n].slice(0,10).join('')||'一颗真心',c:'#ff8fa8'}};
 const myFill=()=>({i:G.mine,n:nameOf(G.mine),c:colOf(G.mine)});
-const mixName=()=>{if(L().糖名&&(!demo||G.gift))return[...L().糖名].slice(0,10).join('');const a=G.mine,b=taFill().i;return b<0?'独此一家':a<12&&b<12?MIX[Math.min(a,b)][Math.abs(a-b)]:a===12&&b<12?SNOW[b]:ANY[(a*3+b)%8]};
+const dexName=(a,b)=>b<0?'独此一家':NAMES[pk(a,b)]||'独此一家',dexNo=()=>DEX.indexOf(pk(G.mine,taFill().i))+1;
+/* 称号：看这一颗是怎么做出来的，从最少见的往下找 */
+const medal=()=>{const g=(L().猜顶||'').trim(),n=G.nt|0;return G.gift?ta()+'的独家手笔':!demo&&g&&findSauce(g)===G.mine?'心有灵犀':G.mine===taFill().i?'想到一块去了':G.fire==='late'?'糊了也是焦糖':G.fire==='early'?'等不及就下锅':G.kissed>4?'亲着亲着忘了吃':n>13?'恨不得全摆上':!n&&!G.sprs?'干干净净派':G.more.length>1?'一样都不肯少':G.soak.length>2?'缝里全是酱':G.kind==='tree'?'一圈一圈的耐心':G.gloss>94?'糖衣能照镜子':'火候刚刚好'};
+const mixName=()=>{if(L().糖名&&(!demo||G.gift))return[...L().糖名].slice(0,10).join('');const a=G.mine,b=taFill().i;return dexName(a,b)};
 const ribbon=()=>{for(const k in RIB)if((L().缎带||'').includes(k))return RIB[k];return RIB.红||RIB.粉};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 
-/* ───────── 声音：八音盒和小动静，全是现场合成的 ───────── */
-let ac,song=mem.song??(mem.mute?3:0),mute=song>2;
-const wake=()=>{if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)();play()}catch(e){}if(ac&&ac.state!=='running'&&!document.hidden)ac.resume()};
+/* ───────── 声音：八音盒的曲子和小动静 ───────── */
+/* 曲子是 music/ 里的三个文件，用 <audio> 放：苹果手机开着静音键，现场合成的声音会整个没掉，文件不会 */
+let ac,song=mem.tune??0,mute=song>2;const MUS=['we-wish-you','jingle-bells','silent-night'],bgm=new Audio();bgm.loop=true;bgm.preload='auto';bgm.volume=.8;bgm.t0=0;
+/* 放不出来就把按钮收掉，不摆一个没用的 */
+const noBgm=()=>{$('mute').style.display='none'};bgm.addEventListener('error',noBgm);if(!mute)bgm.src=`music/${MUS[song]}.mp3`;
+const play=()=>{if(mute){bgm.pause();return}const f=`music/${MUS[song]}.mp3`;if(!bgm.src.endsWith(f))bgm.src=f;if(!bgm.t0)bgm.t0=performance.now();bgm.play()?.catch(e=>{if(e.name==='NotSupportedError')noBgm();else if(e.name==='NotAllowedError')bgm.t0=0})};
+const wake=()=>{if(!ac)try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(document.hidden)return;if(ac&&ac.state!=='running')ac.resume().catch(()=>{});if(!mute&&bgm.paused)play()};
+/* 手机上只有抬手那一下才准出声 */
+for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,wake,true);
 const note=(f,t=0,v=.12,d=1.2,type='sine')=>{if(!ac||mute)return;const s=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)};
 const noise=(d,v,f)=>{if(!ac||mute)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start()};
 const chime=()=>[784,988,1319,1568].forEach((f,i)=>note(f,i*.08,.09,1.4));
@@ -157,13 +189,9 @@ const ding=(x,to,f,t,v)=>{for(const[m,a,d]of[[1,1,2.6],[2,.22,1.5],[4,.16,.7],[6
 const score=n=>{const[,,m,up,mel,ch]=SONGS[n],e=[];let b=0;for(const q of mel.split(' ')){const[,p,o,l]=q.match(/(.)(\d):(.+)/);e.push([b,hz(p,+o),.1]);b+=+l}
   ch.split(' ').forEach((c,i)=>{const at=up+i*m;for(let k=0;k<m;k++)if(at+k<b)e.push([at+k,CHORD[c][m===4?[0,1,2,1][k]:k],k?.022:.042])});return{e:e.sort((a,b)=>a[0]-b[0]),len:b+m+1}};
 const room=(x,to)=>{const g=x.createGain(),d=x.createDelay(1),w=x.createGain(),fb=x.createGain(),lp=x.createBiquadFilter();d.delayTime.value=.29;w.gain.value=.26;fb.gain.value=.34;lp.type='lowpass';lp.frequency.value=2600;g.connect(to);g.connect(d);d.connect(lp).connect(fb).connect(d);lp.connect(w).connect(to);return g};
-let band=null;
-const play=()=>{if(band){clearInterval(band.id);const g=band.g;g.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>g.disconnect(),1200);band=null}
-  if(!ac||mute)return;const out=ac.createGain();out.connect(ac.destination);const to=room(ac,out),{e,len}=score(song),beat=SONGS[song][1];let i=0,t0=ac.currentTime+.25;
-  const go=()=>{while(t0+e[i][0]*beat<ac.currentTime+.7){const[b,f,v]=e[i],t=t0+b*beat;if(t>ac.currentTime-.05)ding(ac,to,f,Math.max(t,ac.currentTime),v);if(++i===e.length){i=0;t0+=len*beat}}};go();band={id:setInterval(go,200),g:out}};
 /* 给小视频配的那一小段：正在放哪首就录哪首 */
 const tune=to=>{const r=room(ac,to),t0=ac.currentTime+.08,beat=SONGS[song][1];for(const[b,f,v]of score(song).e){if(b*beat>6.2)break;ding(ac,r,f,t0+b*beat,v*1.5)}};
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm.pause();ac?.suspend()}else if(bgm.t0)wake()});
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 /* ───────── 水彩：每一笔都是现画的 ─────────
@@ -217,7 +245,8 @@ const bowS=col=>sprite('bow'+col,110,110,c=>{const d=mixc(col,'#8a2f45',.2);
   for(const m of[-1,1]){wash(c,p=>{p.moveTo(0,0);p.bezierCurveTo(m*14,-27,m*45,-25,m*43,-2);p.bezierCurveTo(m*43,20,m*14,18,0,0)},col,{a:.75});wash(c,p=>{p.moveTo(m*5,0);p.bezierCurveTo(m*16,-9,m*30,-10,m*31,-2);p.bezierCurveTo(m*30,7,m*16,7,m*5,0)},d,{a:.6,ln:.6});shine(c,m*30,-13,6,2,m*.3,.8)}
   wash(c,p=>p.ellipse(0,0,8,9),d,{a:.75})});
 const bow=(c,s,col,x=0,y=0)=>put(c,bowS(col),x,y,s);
-const berryS=()=>sprite('berry',26,26,c=>{wash(c,p=>p.ellipse(0,0,8.6,8.6),'#f3ecd2',{a:.8,dk:'#a9a27c',ln:.9});shine(c,-3,-3,2.4,1.8,-.5,1);c.fillStyle='#7d6a4c';c.beginPath();c.arc(2,4,1.1,0,7);c.fill()});
+/* 槲寄生的果子是白的，像珍珠。红的那种是冬青 */
+const berryS=()=>sprite('berry',28,28,c=>{const g=c.createRadialGradient(-2.6,-3,.6,0,0,9.4);g.addColorStop(0,'#fff');g.addColorStop(.45,'#fffaf0');g.addColorStop(.8,'#f3e6e2');g.addColorStop(1,'#dccfd8');c.fillStyle=g;c.beginPath();c.arc(0,0,8.8,0,7);c.fill();c.strokeStyle='#b59a9c';c.globalAlpha=.75;c.lineWidth=.8;c.stroke();c.globalAlpha=.9;c.strokeStyle='#ffe3d8';c.lineWidth=1.3;c.beginPath();c.arc(0,0,6.6,.5,1.9);c.stroke();c.globalAlpha=1;shine(c,-3,-3.2,2.5,1.8,-.5,1)});
 const pineLeaf='#8fb58a';
 function gift(c,x,y,w,h,col,rib){wash(c,p=>p.rect(x,y-h,w,h),col,{a:.6,sh:.12});wash(c,p=>p.rect(x+w*.42,y-h,w*.17,h),rib,{a:.7,ln:.7});wash(c,p=>p.rect(x-w*.05,y-h*1.16,w*1.1,h*.22),col,{a:.72});wash(c,p=>p.rect(x+w*.42,y-h*1.16,w*.17,h*.22),rib,{a:.7,ln:.7});bow(c,w/105,rib,x+w*.5,y-h*1.2)}
 function bauble(c,x,y,r,col){wash(c,p=>p.ellipse(x,y,r,r),col,{a:.78,ln:.8});shine(c,x-r*.35,y-r*.35,r*.24,r*.16,-.6);wash(c,p=>p.rect(x-r*.22,y-r*1.28,r*.44,r*.32),'#e9bf6a',{ln:.6})}
@@ -232,17 +261,29 @@ function drawBG(c,w,h){seed(11);c.fillStyle='#fffdfb';c.fillRect(0,0,w,h);const 
   for(let i=0;i<w/52+1;i++)wash(c,p=>p.rect(i*52-6,-10,24,h*.63+10),'#fbd9d8',{a:.3,un:0,ln:0,e:.35,g:.6});
   /* 窗 */
   const x0=mid-104*u,x1=mid+104*u,y0=h*.075,y1=h*.5,sky=p=>{p.moveTo(x0,y1);p.lineTo(x0,y0+70*u);p.bezierCurveTo(x0,y0+8*u,mid-60*u,y0,mid,y0);p.bezierCurveTo(mid+60*u,y0,x1,y0+8*u,x1,y0+70*u);p.lineTo(x1,y1);p.lineTo(x0,y1)};
-  wash(c,sky,'#a4cbf0',{to:'#fbe3ea',a:.85,ln:0});c.save();trace(c,shape(sky,0));c.clip();
-  wash(c,p=>p.ellipse(mid+52*u,y0+66*u,17*u,17*u),'#ffedb8',{a:.8,ln:.7});
-  const hill=(y,q,a,col)=>wash(c,p=>{p.moveTo(x0-9,h);for(let x=x0-9;x<=x1+9;x+=9)p.lineTo(x,y-Math.sin((x-x0)/(x1-x0)*q+a)*13*u);p.lineTo(x1+9,h)},col,{a:.5,ln:.7,la:.45});
-  hill(y1-78*u,5,1,'#c9d6f0');const pine=(x,y,s)=>{for(let i=2;i>=0;i--)wash(c,p=>{p.moveTo(x,y-s*(1.5-i*.36));p.lineTo(x-s*(.24+i*.13),y-s*(.7-i*.34));p.quadraticCurveTo(x,y-s*(.62-i*.34),x+s*(.24+i*.13),y-s*(.7-i*.34));p.lineTo(x,y-s*(1.5-i*.36))},'#9fc3bd',{a:.6,ln:.6,la:.6})};
-  pine(mid-72*u,y1-66*u,40*u);pine(mid-38*u,y1-70*u,30*u);pine(mid+80*u,y1-60*u,42*u);hill(y1-44*u,4,3,'#e6ecfa');
-  const hut=(x,y,s)=>{wash(c,p=>p.rect(x-s*.5,y-s*.6,s,s*.6),'#d9a58f',{a:.6,ln:.8});wash(c,p=>p.rect(x-s*.14,y-s*.42,s*.28,s*.26),'#ffd873',{a:.95,ln:.7});wash(c,p=>{p.moveTo(x-s*.7,y-s*.55);p.lineTo(x,y-s*1.12);p.lineTo(x+s*.7,y-s*.55);p.lineTo(x-s*.7,y-s*.55)},'#f4f6ff',{a:.4,dk:'#a9b6d6',ln:.8})};
-  hut(mid-56*u,y1-32*u,26*u);hut(mid+44*u,y1-34*u,30*u);hill(y1-16*u,5,.4,'#f3f5fd');c.restore();
+  /* 窗外：雪夜。天是深的，雪是亮的，灯是暖的 */
+  c.save();trace(c,shape(sky,0));c.clip();
+  {const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#33497f');g.addColorStop(.42,'#5b73ad');g.addColorStop(.74,'#9a9fd0');g.addColorStop(1,'#d9c3dc');c.fillStyle=g;c.fillRect(x0-4,y0-4,x1-x0+8,y1-y0+8)}
+  /* 几缕云，水彩晕开的样子 */
+  for(const[x,y,a,b,col,al]of[[-58,92,70,15,'#8d9bd0',.5],[-20,108,60,10,'#a5aedb',.4],[62,132,74,13,'#a9a9dc',.5],[-70,160,60,10,'#c0b7e0',.5]]){c.save();c.translate(mid+x*u,y0+y*u);c.scale(1,b/a);const g=c.createRadialGradient(0,0,0,0,0,a*u);g.addColorStop(0,col);g.addColorStop(.6,col+'99');g.addColorStop(1,col+'00');c.globalAlpha=al;c.fillStyle=g;c.fillRect(-a*u,-a*u,2*a*u,2*a*u);c.restore()}c.globalAlpha=1;
+  const mx=mid+52*u,my=y0+62*u,glowAt=(x,y,q,col,a)=>{const g=c.createRadialGradient(x,y,0,x,y,q);g.addColorStop(0,col);g.addColorStop(1,'#ffffff00');c.globalAlpha=a;c.fillStyle=g;c.fillRect(x-q,y-q,q*2,q*2);c.globalAlpha=1};
+  glowAt(mx,my,66*u,'#fff0c4',.75);wash(c,p=>p.ellipse(mx,my,17*u,17*u),'#fff0bd',{a:.98,ln:.6,la:.4});wash(c,p=>p.ellipse(mx+5*u,my+4*u,4*u,3*u),'#ecd79c',{a:.5,ln:0});
+  for(const[x,y,z]of[[-74,70,3.4],[-46,38,4.4],[-22,82,2.8],[16,34,3.2],[82,104,3],[-84,118,2.6],[24,96,2.4]])gold4(c,mid+x*u,y0+y*u,z*u,'#fff2c9',.95);
+  const hill=(y,q,a,col,al)=>wash(c,p=>{p.moveTo(x0-9,h);for(let x=x0-9;x<=x1+9;x+=9)p.lineTo(x,y-Math.sin((x-x0)/(x1-x0)*q+a)*13*u);p.lineTo(x1+9,h)},col,{a:al,ln:.7,la:.4,sh:.1});
+  const pine=(x,y,s,col='#51799a')=>{for(let i=2;i>=0;i--){const top=y-s*(1.5-i*.36),w=s*(.24+i*.13),b=y-s*(.7-i*.34);wash(c,p=>{p.moveTo(x,top);p.lineTo(x-w,b);p.quadraticCurveTo(x,y-s*(.62-i*.34),x+w,b);p.lineTo(x,top)},col,{a:.85,ln:.6,la:.5});/* 枝上压着雪 */c.fillStyle='#f7faff';c.globalAlpha=.95;c.beginPath();c.moveTo(x,top-s*.03);c.quadraticCurveTo(x-w*.35,top+(b-top)*.45,x-w*.98,b);c.quadraticCurveTo(x-w*.62,b-s*.02,x-w*.45,b-s*.1);c.quadraticCurveTo(x-w*.22,b-s*.03,x-w*.04,b-s*.15);c.quadraticCurveTo(x+w*.2,b-s*.05,x+w*.4,b-s*.16);c.quadraticCurveTo(x+w*.16,top+(b-top)*.4,x,top-s*.03);c.fill();c.globalAlpha=1}};
+  hill(y1-80*u,5,1,'#a9b7e0',.9);pine(mid-86*u,y1-72*u,30*u,'#7d97c2');pine(mid-8*u,y1-76*u,26*u,'#7d97c2');pine(mid+34*u,y1-74*u,30*u,'#7d97c2');hill(y1-58*u,4.4,2.2,'#cdd8f3',.95);
+  pine(mid-46*u,y1-52*u,48*u);pine(mid-26*u,y1-54*u,34*u);pine(mid+42*u,y1-50*u,50*u);pine(mid+94*u,y1-56*u,44*u);hill(y1-40*u,4,3,'#e6edfb',.96);
+  const hut=(x,y,s)=>{glowAt(x,y-s*.3,s*1.5,'#ffcf7a',.75);wash(c,p=>p.rect(x-s*.5,y-s*.6,s,s*.62),'#a8705f',{a:.9,ln:.8});for(const m of[-.24,.24])wash(c,p=>p.rect(x+m*s-s*.12,y-s*.42,s*.24,s*.26),'#ffd873',{a:1,ln:.7});
+    wash(c,p=>p.rect(x+s*.2,y-s*1.24,s*.17,s*.4),'#a8705f',{a:.9,ln:.7});/* 屋顶上厚厚一层雪，烟囱冒着烟 */wash(c,p=>{p.moveTo(x-s*.78,y-s*.5);p.quadraticCurveTo(x-s*.7,y-s*.68,x-s*.5,y-s*.76);p.quadraticCurveTo(x-s*.1,y-s*1.2,x,y-s*1.2);p.quadraticCurveTo(x+s*.1,y-s*1.2,x+s*.5,y-s*.76);p.quadraticCurveTo(x+s*.7,y-s*.68,x+s*.78,y-s*.5);p.quadraticCurveTo(x+s*.5,y-s*.44,x+s*.3,y-s*.56);p.quadraticCurveTo(x,y-s*.46,x-s*.3,y-s*.56);p.quadraticCurveTo(x-s*.5,y-s*.44,x-s*.78,y-s*.5)},'#fbfcff',{a:1,dk:'#8f9fcb',ln:.8});for(let i=0;i<4;i++){c.fillStyle='#fff';c.globalAlpha=.34-i*.07;c.beginPath();c.ellipse(x+s*(.3+i*.13),y-s*(1.4+i*.26),s*(.1+i*.05),s*(.09+i*.035),0,0,7);c.fill()}c.globalAlpha=1};
+  hut(mid-74*u,y1-32*u,29*u);hut(mid+72*u,y1-34*u,32*u);hut(mid-4*u,y1-36*u,26*u);hill(y1-14*u,5,.4,'#fbfcff',1);
+  /* 停在半空的雪，会动的那些另外画 */
+  for(let i=0;i<120;i++){const q=rnd();c.globalAlpha=.35+rnd()*.6;c.fillStyle='#fff';c.beginPath();c.arc(x0+rnd()*(x1-x0),y0+rnd()*(y1-y0),(.5+q*q*2)*u,0,7);c.fill()}c.globalAlpha=1;c.restore();
   const fr='#dcae93',bar=(a,b,d,e)=>wash(c,p=>p.rect(a,b,d,e),fr,{a:.6,ln:.9});bar(mid-3*u,y0,6*u,y1-y0);bar(x0,y0+(y1-y0)*.42,x1-x0,6*u);
   wash(c,p=>{sky(p);p.moveTo(x0+8*u,y1-6*u);const i=x0+8*u,j=x1-8*u;p.lineTo(j,y1-6*u);p.lineTo(j,y0+72*u);p.bezierCurveTo(j,y0+16*u,mid+56*u,y0+8*u,mid,y0+8*u);p.bezierCurveTo(mid-56*u,y0+8*u,i,y0+16*u,i,y0+72*u);p.lineTo(i,y1-6*u)},fr,{a:.65});
   /* 窗帘，格子的 */
   for(const m of[-1,1]){const X=v=>mid+m*v*u,cur=p=>{p.moveTo(X(74),y0-16*u);p.bezierCurveTo(X(76),y0+90*u,X(92),y0+150*u,X(124),y0+186*u);p.bezierCurveTo(X(118),y1-50*u,X(112),y1-20*u,X(110),y1+22*u);p.lineTo(X(150),y1+22*u);p.lineTo(X(150),y0-16*u);p.lineTo(X(74),y0-16*u)};wash(c,cur,'#f6b3bb',{a:.6});c.save();trace(c,shape(cur,0));c.clip();c.globalAlpha=.32;c.strokeStyle='#e0717f';c.lineWidth=3*u;for(let i=0;i<9;i++){c.beginPath();c.moveTo(X(60),y0+i*44*u);c.lineTo(X(155),y0+(i*44+16)*u);c.stroke()}for(let i=0;i<5;i++){c.beginPath();c.moveTo(X(84+i*15),y0-20*u);c.quadraticCurveTo(X(98+i*11),y0+120*u,X(122+i*5),y0+190*u);c.lineTo(X(112+i*9),y1+20*u);c.stroke()}c.restore();bow(c,.42*u,'#ef8d9a',X(128),y0+186*u)}
+  const drift=(X0,X1,Y,q)=>wash(c,p=>{p.moveTo(X0,Y);p.quadraticCurveTo(X0+4*u,Y-q*u,X0+16*u,Y-q*.8*u);const n=5,d=(X1-X0-32*u)/n;for(let i=0;i<n;i++)p.quadraticCurveTo(X0+16*u+d*(i+.5),Y-q*(i%2?1.5:.9)*u,X0+16*u+d*(i+1),Y-q*(.8+(i%3)*.12)*u);p.quadraticCurveTo(X1-4*u,Y-q*u,X1,Y);p.lineTo(X0,Y)},'#fbfcff',{a:1,dk:'#a9b6d6',ln:.7});
+  drift(x0+9*u,mid-3*u,y0+(y1-y0)*.42+1*u,6);drift(mid+3*u,x1-9*u,y0+(y1-y0)*.42+1*u,5);drift(x0+9*u,x1-9*u,y1-5*u,11);
   wash(c,p=>p.rect(x0-16*u,y1-4*u,x1-x0+32*u,12*u),'#e6bfa6',{a:.65});
   /* 左上：搁板、糖罐、书 */
   const L=Math.max(0,mid-230*u),sy=h*.235;wash(c,p=>p.rect(-6,sy,Math.max(46*u,x0-26*u),7*u),'#d6a487',{a:.65});
@@ -267,6 +308,7 @@ function drawBG(c,w,h){seed(11);c.fillStyle='#fffdfb';c.fillRect(0,0,w,h);const 
   star4(c,x0-14*u,h*.15,11*u,'#f7b9bf');star4(c,x1+18*u,h*.12,9*u,'#f8d07c');star4(c,mid+128*u,h*.36,7*u,'#f7b9bf');speck(c,w,h*.7,90);
   /* 纸纹 */
   c.globalAlpha=.05;c.scale(.5,.5);c.fillStyle=c.createPattern(grain.d,'repeat');c.fillRect(0,0,w*2,h*2);c.restore();c.globalAlpha=1}
+const nights=Array.from({length:80},(_,i)=>({x:Math.random(),y:Math.random(),s:.35+Math.random()**2*1.1,a:i}));
 const flakes=Array.from({length:46},(_,i)=>({x:Math.random(),y:Math.random(),s:.5+Math.random(),a:i}));
 function snow(c,w,h){const u=Math.min(w/390,h/760),x0=w/2-94*u;c.fillStyle='#fff';for(const f of flakes){const p=(f.y+(still?0:T*.03*f.s))%1,x=x0+(f.x+Math.sin(T*.6+f.a)*.02)*188*u,edge=Math.abs(x-w/2)/(94*u);if(edge>.97)continue;c.globalAlpha=Math.min(1,(1-p)*8,p*8)*.95;c.beginPath();c.arc(x,h*(.09+edge*edge*.05)+p*h*(.395-edge*edge*.05),(1+f.s*1.5)*u,0,7);c.fill()}c.globalAlpha=1}
 
@@ -276,8 +318,10 @@ const NODES=[];for(const f of[.98,.62])for(const i of[2,3,1,4,0,5]){const a=STEM
 const berryAt=i=>{const n=NODES[i%NODES.length],k=i/NODES.length|0,a=k*2.1+i,r=k?7+k*2.6:0;return[n[0]+Math.cos(a)*r,n[1]+Math.sin(a)*r]};
 const twig=()=>sprite('twig',330,330,c=>{const leaf=(px,py,a,l,col)=>{c.save();c.translate(px,py);c.rotate(a);wash(c,p=>{p.moveTo(0,0);p.bezierCurveTo(-13,l*.35,-12,l*.85,0,l);p.bezierCurveTo(12,l*.85,13,l*.35,0,0)},col,{to:mixc(col,'#f4f0b8',.4),a:.78});line(c,p=>{p.moveTo(0,4);p.lineTo(1,l*.75)},.8,'#6f8a55',.6);c.restore()};
   STEM.forEach((a,i)=>{const l=82+(i%2)*14,ex=Math.sin(a)*l,ey=Math.cos(a)*l;c.strokeStyle='#a5b56f';c.lineWidth=3.4;c.lineCap='round';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(ex*.4,ey*.6,ex,ey);c.stroke();leaf(ex*.55,ey*.55,-a-.9,44,'#7fae7a');leaf(ex*.55,ey*.55,-a+.9,44,'#93bd84');leaf(ex,ey,-a-.55,54,'#8ab87f');leaf(ex,ey,-a+.55,54,'#a3ca8c')})});
-function mistletoe(c,x,y,s,n,pop=1,sway=0){c.save();c.translate(x,y);c.rotate(sway);c.scale(s,s);c.strokeStyle='#f3a5b3';c.lineWidth=3;c.beginPath();c.moveTo(0,-400);c.lineTo(0,0);c.stroke();put(c,twig());
-  const m=Math.min(n,96);for(let i=0;i<m;i++){const[a,b]=berryAt(i),k=i===m-1?pop:1;if(k>0)put(c,berryS(),a,b,1.12*k)}bow(c,1,'#f4a0b0');c.restore()}
+/* 三维里一格在屏幕上多少点，换成画上去的大小 */
+const HK=.0107;
+function mistletoe(c,x,y,s,n,pop=1,sway=0){c.save();c.translate(x,y);c.rotate(sway);c.scale(s,s);c.strokeStyle='#e2606a';c.lineWidth=3;c.beginPath();c.moveTo(0,-400);c.lineTo(0,0);c.stroke();put(c,twig());
+  const m=Math.min(n,96);for(let i=0;i<m;i++){const[a,b]=berryAt(i),k=i===m-1?pop:1;if(k>0)put(c,berryS(),a,b,1.12*k)}bow(c,1,'#e2606a');c.restore()}
 
 /* ───────── 果子 ───────── */
 const appleP=(p,k=1)=>{const b=(...a)=>p.bezierCurveTo(...a.map(v=>v*k));p.moveTo(0,-74*k);b(30,-108,110,-100,110,-18);b(110,60,58,102,24,99);b(12,98,10,92,0,92);b(-10,92,-12,98,-24,99);b(-58,102,-110,60,-110,-18);b(-110,-100,-30,-108,0,-74)};
@@ -375,12 +419,12 @@ function picture(withNote,st=0){const w=PW,h=PHH,cv0=document.createElement('can
   /* 名字、落款 */
   c.textAlign='center';const ttl=mixName(),n=[...ttl].length,gap=st?(n>6?4:10):0;c.fillStyle=q.red;let z=n>6?28:st?36:34;c.font=`${z}px ${FONT}`;const ch=[...ttl],ws=ch.map(v=>c.measureText(v).width),tw=ws.reduce((a,v)=>a+v,0)+gap*(n-1);let x=195-tw/2;c.textAlign='left';ch.forEach((v,i)=>{c.fillText(v,x,st?566:574);x+=ws[i]+gap});c.textAlign='center';if(!st){gold4(c,195-tw/2-18,564,7,q.star,.9);gold4(c,195+tw/2+18,562,6,q.star,.9)}else{c.strokeStyle='#e9c98a';c.lineWidth=1;c.beginPath();c.moveTo(150,581);c.lineTo(240,581);c.stroke()}
   c.fillStyle=q.ink;let sg=G.gift?`${ta()} 做给 ${me()} 的${kindName()}`:`${me()} 和 ${ta()} 的${kindName()}`;z=14.5;c.font=`${z}px ${FONT}`;z*=Math.min(1,300/c.measureText(sg).width);c.font=`${z}px ${FONT}`;c.fillText(sg,195,st?602:598);
-  const nt=withNote&&L().纸条&&!demo?L().纸条.replace(/\s*\n\s*/g,' '):'';let dy=st?658:664;
-  if(nt){dy=st?674:685;let ls,fs,lh;const wrap=(z,t)=>{c.font=`${z}px ${FONT}`;const o=[];let l='';for(const v of t){if(c.measureText(l+v).width>262&&!'，。、！？；：）」』”’…~～,.!?'.includes(v)){o.push(l);l=v.trim()}else l+=v}if(l)o.push(l);return o};for(const[a,b,m]of[[15,19,2],[13,16,3]]){fs=a;lh=b;ls=wrap(a,nt);if(ls.length<=m)break}
+  const nt=withNote&&L().纸条&&!demo?L().纸条.replace(/\s*\n\s*/g,' '):'';let dy=st?658:664;const vd=!nt&&!G.gift?[`${me()}${WHO[G.mine]||'的心思，谁也猜不着'}`,`${ta()}${HIS[taFill().i]||HIS[-1]}`]:0;
+  if(nt||vd){dy=st?674:685;let ls,fs,lh;const wrap=(z,t)=>{c.font=`${z}px ${FONT}`;const o=[];let l='';for(const v of t){if(c.measureText(l+v).width>262&&!'，。、！？；：）」』”’…~～,.!?'.includes(v)){o.push(l);l=v.trim()}else l+=v}if(l)o.push(l);return o};if(vd){ls=vd;fs=14;lh=19;do{c.font=`${fs}px ${FONT}`}while(ls.some(v=>c.measureText(v).width>272)&&(fs-=.5)>9)}else for(const[a,b,m]of[[15,19,2],[13,16,3]]){fs=a;lh=b;ls=wrap(a,nt);if(ls.length<=m)break}
     /* 写太长就停在一句话的末尾，全文还在游戏里 */
     if(ls.length>3){const t=ls.slice(0,3).join(''),e=Math.max(...[...'。！？!?'].map(v=>t.lastIndexOf(v)));ls=wrap(fs,e>12?t.slice(0,e+1):t.slice(0,-1)+'…')}
     c.save();c.translate(195,st?637:641);if(!st)c.rotate(-.026);const W_=st?278:294,H_=48;c.shadowColor=st?'#3a060c66':'#b9796a40';c.shadowBlur=8*PK;c.shadowOffsetY=2*PK;c.fillStyle=st?'#fff1dc':'#fff6e8';c.fillRect(-W_/2,-H_/2,W_,H_);c.shadowColor='transparent';if(!st){c.fillStyle='#f3b9bfb8';c.fillRect(-24,-H_/2-6,48,11)}c.fillStyle='#7a1c26';c.font=`${fs}px ${FONT}`;ls.forEach((v,i)=>c.fillText(v,0,(i-(ls.length-1)/2)*lh+fs*.36));c.restore()}
-  c.fillStyle=q.soft;c.font=`11.5px ${FONT}`;c.fillText(`${dayName()} · 槲寄生上长了 ${mem.kisses} 颗`,195,dy);
+  c.fillStyle=q.soft;c.font=`11.5px ${FONT}`;c.fillText(`${dayName()} · ${dexNo()?`210 种里的第 ${dexNo()} 种`:'210 种以外的一种'}`,195,dy);
   if(st){c.strokeStyle='#e9c98acc';c.lineWidth=1;c.beginPath();c.roundRect?c.roundRect(12,12,w-24,h-24,18):c.rect(12,12,w-24,h-24);c.stroke()}
   return cv0}
 
@@ -415,9 +459,12 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.12,(now-last
     if(G.hold&&!G.coated){const mid=(((Math.PI/2+G.rot)/(Math.PI*2)*40)%40+40)%40;for(let i=0;i<40;i++){let d=Math.abs(i-mid);d=Math.min(d,40-d);if(d<5.5)G.coat[i]=Math.min(1.7,G.coat[i]+dt*1.25*(1-d/6))}
       const f=G.coat.reduce((a,v)=>a+clamp(v/.8),0)/40,b=$('cb');if(b)b.style.width=f*100+'%';if(f>.985)doneCoat()}}
   if(scene==='kiss'){G.kiss=G.hold?Math.min(1,G.kiss+dt/1.15):Math.max(0,G.kiss-dt/.35);if(G.hold&&G.kiss>=1){G.hold=false;kissed()}const e=G.kiss*G.kiss*(3-2*G.kiss);$('lt').style.height=$('lb').style.height=e*54+'%';$('lt').style.visibility=e>.004?'visible':'hidden'}
-  if(G.pop<1){G.pop=Math.min(1,G.pop+dt*1.6);W3.berries(mem.kisses+6,G.pop)}
+  if(G.pop<1){G.pop=Math.min(1,G.pop+dt*1.6)}
   W3.frame(dt);
   cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);if(!still&&scene!=='card')for(const f of flakes.slice(0,16)){const p=(f.y+T*.035*f.s)%1.06;cx.globalAlpha=.55*f.s;cx.fillStyle='#fff';cx.beginPath();cx.arc((f.x+Math.sin(T*.4+f.a)*.02)*W,p*H-10,(1.4+f.s*2.2)*U,0,7);cx.fill()}
+  /* 窗外下着的雪：只落在玻璃后面，走到糖那儿就没进去了 */
+  if(!still&&!/card|boil|cut/.test(scene)){const u=Math.min(W/390,H/760),x0=W/2-95*u,x1=W/2+95*u,y0=H*.075+9*u,y1=H*.5-7*u,b=W3.box();cx.save();cx.beginPath();cx.moveTo(x0,y1);cx.lineTo(x0,y0+64*u);cx.bezierCurveTo(x0,y0+8*u,W/2-56*u,y0,W/2,y0);cx.bezierCurveTo(W/2+56*u,y0,x1,y0+8*u,x1,y0+64*u);cx.lineTo(x1,y1);cx.clip();cx.fillStyle='#fff';for(const f of nights){const y=y0+((f.y+T*.055*f.s)%1)*(y1-y0),x=x0+(((f.x+Math.sin(T*.5+f.a)*.03+T*.006*f.s)%1+1)%1)*(x1-x0),d=x>b[0]&&x<b[1]?clamp((b[2]-y)/14):1;if(!d)continue;cx.globalAlpha=(.45+f.s*.4)*d;cx.beginPath();cx.arc(x,y,(.8+f.s*1.5)*u,0,7);cx.fill()}cx.restore();cx.globalAlpha=1}
+  {cx.globalAlpha=1;const[y,k]=W3.hang(),s=k*HK,e=G.pop,pop=e<1?1+2.7*(e-1)**3+1.7*(e-1)**2:1;if(scene!=='card'&&y>-170*s)mistletoe(cx,W/2,y,s,mem.kisses+6,pop,still?0:Math.sin(T*.9)*.012+(scene==='kiss'&&G.hold?Math.sin(T*3)*.03:0))}
   bits=bits.filter(b=>(b.l-=dt*.9)>0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.09;cx.globalAlpha=clamp(b.l);cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()}cx.globalAlpha=1}
 /* 屋子还是水彩画的，画完虚一下，当远处的景 */
 function size(){if(bg&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&Math.abs(cv.clientWidth-W)<2)return;const w=cv.clientWidth||390,h=cv.clientHeight||760;if(bg&&w===W&&h===H)return;SP.clear();/* 手机屏有多细就画多细，只给特别大的屏幕封个顶 */D=Math.min(3,devicePixelRatio||1,Math.max(1,Math.sqrt(3.6e6/(w*h))));W=w;H=h;U=Math.min(W/390,H/760);fx.width=W*D;fx.height=H*D;/* 照屏幕的精细度画，只虚一点点，糖在前面才站得出来 */
@@ -484,8 +531,11 @@ const giftG=g=>{const w=t=>(t||'').split(/[、,，\s/]+/),pick=(T,t)=>w(t).map(x
 const BITS=['草莓','蓝莓','冬青','肉桂棒','金星星','雪花饼','姜饼人','糖珠'],pickBit=()=>{const t=L().摆一样||'';return BITS.findIndex(b=>t.includes(b))};
 
 const S={
-title(){G=fresh();G.coat.fill(1);G.heat=HOT;G.mine=12;G.fire='good';letter=DEMO;$('bub').className='';W3.berries(mem.kisses+6);show(`<h1>槲寄生下的苹果糖</h1><p>平安夜，跟你家那位一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。</p><button class="wide" id="go">系围裙</button>${mem.shelf?.length?'<button class="wide quiet" id="sh">看看橱窗</button>':''}`);on('go',()=>go('letter'));if($('sh'))on('sh',()=>go('shelf'))},
-shelf(){const s=mem.shelf||[];show(`<h2>橱窗</h2><p>你们做过的糖都摆在这儿，存在这台手机里。</p><div class="shelf">${s.map((q,i)=>`<button data-i="${i}"><img alt="" src="${q.d}"><span></span></button>`).join('')}</div><button class="wide" id="bk">回去</button>`);panel.querySelectorAll('.shelf button').forEach((b,i)=>{b.querySelector('span').textContent=s[i].t;b.addEventListener('click',()=>{show('<img class="card" alt="做过的糖" id="im"><p>长按图片保存。</p><button class="wide" id="bk">回橱窗</button>');$('im').src=s[i].d;on('bk',()=>go('shelf'))})});on('bk',()=>go('title'))},
+title(){G=fresh();G.coat.fill(1);G.heat=HOT;G.mine=12;G.fire='good';letter=DEMO;$('bub').className='';G.pop=1;show(`<h1>槲寄生下的苹果糖</h1><p>平安夜，跟你的恋人一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。</p><button class="wide" id="go">系围裙</button><button class="wide quiet" id="sh">图鉴 ${(mem.dex||[]).length} / ${DEX.length}</button>`);on('go',()=>go('letter'));on('sh',()=>go('shelf'))},
+shelf(){const s=mem.shelf||[],got=new Set(mem.dex||[]);show(`<h2>图鉴</h2><p class="big" id="dt"></p>${s.length?`<div class="shelf">${s.map((q,i)=>`<button data-i="${i}"><img alt="" src="${q.d}"><span></span></button>`).join('')}</div>`:''}<div class="dex">${DEX.map((k,i)=>{const[a,b]=k.split('-').map(Number),cap=CAPS.includes(a)&&POUR.includes(b)?[a,b]:[b,a],g=got.has(i+1);return`<button data-k="${i}" class="${g?'':'un'}" aria-pressed="false"><i style="background:linear-gradient(${colOf(cap[1])} 46%,${colOf(cap[0])} 54%)"></i>${g?NAMES[k]:'？？？'}</button>`}).join('')}</div><button class="wide" id="bk">回去</button>`);
+  $('dt').textContent=got.size?`做出来 ${got.size} 种，还有 ${DEX.length-got.size} 种没见过。点一格，看它要什么。`:`一共 ${DEX.length} 种，每一种都有名字。点一格，看它要什么。`;
+  panel.querySelectorAll('.dex button').forEach((b,i)=>b.addEventListener('click',()=>{panel.querySelector('.dex [aria-pressed=true]')?.setAttribute('aria-pressed',false);b.setAttribute('aria-pressed',true);const[x,y]=DEX[i].split('-').map(Number);$('dt').textContent=`第 ${i+1} 种${got.has(i+1)?`「${NAMES[DEX[i]]}」`:''}：${x===y?'两个人都选'+nameOf(x):nameOf(x)+'配'+nameOf(y)}`;panel.scrollTo({top:0,behavior:still?'auto':'smooth'})}));
+  panel.querySelectorAll('.shelf button').forEach((b,i)=>{b.querySelector('span').textContent=s[i].t;b.addEventListener('click',()=>{show('<img class="card" alt="做过的糖" id="im"><p>长按图片保存。</p><button class="wide" id="bk">回图鉴</button>');$('im').src=s[i].d;on('bk',()=>go('shelf'))})});on('bk',()=>go('title'))},
 letter(){const k=G;G=fresh();G.coat.fill(1);G.mine=12;show(`<h2>先跟TA要一张糖纸</h2>
 <div class="row"><label for="me">你叫<input id="me" type="text" maxlength="12" placeholder="你的名字" autocomplete="off"></label><label for="ta">TA叫<input id="ta" type="text" maxlength="12" placeholder="TA的名字" autocomplete="off"></label></div>
 <p>把邀请发给TA，TA会偷偷选好要淋的酱，写好纸条。</p><button class="wide" id="cp">复制邀请</button>
@@ -512,7 +562,7 @@ bite(){show(`<h2>开吃</h2><p>${G.kind==='tree'?'想从哪儿下嘴点哪儿，
 card(){$('bub').className='';panel.innerHTML='';panel.classList.add('off');const gf=letter.gift&&!G.gift,app=$('app'),P=document.createElement('section');P.id='pos';P.setAttribute('aria-label','做好的糖，海报');
   P.innerHTML=`<canvas id="pb"></canvas><img id="im" alt="" hidden><canvas id="ps" aria-hidden="true"></canvas><p id="pw" role="status">包起来，扎上绳子…</p><div id="tl" role="status"></div>
 ${gf?'<button id="gf" hidden></button>':''}<div id="bar" hidden><div class="row"><button id="sv">存到相册</button><button class="quiet" id="mv">存动画</button><button class="quiet" id="mo" aria-expanded="false">更多</button></div></div>
-<div id="sheet" hidden><div class="row"><button class="quiet" id="s0">白纸</button><button class="quiet" id="s1">红丝绒</button></div>${L().纸条&&!demo?`<label class="check" for="wn"><input type="checkbox" id="wn" checked>图上写着纸条</label>`:''}<label for="re">你也给${tb()}写一句<textarea id="re" rows="2" placeholder="会跟着成品一起带给${tb()}"></textarea></label><button class="wide" id="cp"></button>${G.gift||G.kind==='tree'||G.fire==='late'||demo?'':'<p>糖纸上还有一句话，只有把糖熬糊了才听得到。</p>'}<div class="row"><button class="quiet" id="rp">再放一遍</button><button class="quiet" id="ws">橱窗</button><button class="quiet" id="ag">再做一颗</button></div><button class="wide quiet" id="cl">收起来</button></div>`;app.append(P);
+<div id="sheet" hidden><div class="row"><button class="quiet" id="s0">白纸</button><button class="quiet" id="s1">红丝绒</button></div>${L().纸条&&!demo?`<label class="check" for="wn"><input type="checkbox" id="wn" checked>图上写着纸条</label>`:''}<label for="re">你也给${tb()}写一句<textarea id="re" rows="2" placeholder="会跟着成品一起带给${tb()}"></textarea></label><button class="wide" id="cp"></button>${G.gift||G.kind==='tree'||G.fire==='late'||demo?'':'<p>糖纸上还有一句话，只有把糖熬糊了才听得到。</p>'}<div class="row"><button class="quiet" id="rp">再放一遍</button><button class="quiet" id="ws">图鉴</button><button class="quiet" id="ag">再做一颗</button></div><button class="wide quiet" id="cl">收起来</button></div>`;app.append(P);
   P.done=1;const pb=$('pb'),ps=$('ps'),im=$('im'),bar=$('bar'),sheet=$('sheet');let st=mem.style||0,run=0,fin=null,t0=0,url='',blob=null,vid=null,box;
   const lay=()=>{const w=P.clientWidth,h=P.clientHeight,k=Math.min(w/PW,(h-66)/PHH),d=Math.min(2.5,devicePixelRatio||1);box={w,h,k,d,x:(w-PW*k)/2,y:Math.max(0,(h-66-PHH*k)*.5)};for(const q of[pb,ps]){q.width=w*d;q.height=h*d}Object.assign(im.style,{left:box.x+'px',top:box.y+'px',width:PW*k+'px',height:PHH*k+'px'})},view=()=>[-box.x/box.k,-box.y/box.k,box.w/box.k,box.h/box.k],tf=c=>c.setTransform(box.k*box.d,0,0,box.k*box.d,box.x*box.d,box.y*box.d);
   const wide=()=>{const a=document.createElement('canvas');a.width=pb.width;a.height=pb.height;const c=a.getContext('2d');tf(c);ground(c,...view(),st);return a};
@@ -527,7 +577,8 @@ ${gf?'<button id="gf" hidden></button>':''}<div id="bar" hidden><div class="row"
     if(!shotC||shotC.st!==st||shotC.g!==G){shooting=1;try{await new Promise(q=>setTimeout(q,60));const plain=backdrop(st,false),s=await W3.snap(backdrop(st),plain,{st,turn:still?0:16});shotC=s;s.st=st;s.g=G;s.plain=plain}finally{shooting=0}}if(me_!==run||!P.isConnected)return;
     const img=picture($('wn')?.checked,st);fin={st,img,c0:shotC.c0,frames:shotC.frames,plain:shotC.plain,wide:null};fin.wide=wide();vid=null;$('mv').textContent='存动画';blob=await new Promise(r=>img.toBlob(r,'image/jpeg',.95));if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);im.src=url;im.alt=mixName()+'，成品海报';try{await im.decode()}catch(e){}$('pw')?.remove();keep();if(show)play();else{P.done=0;ends()}};
   /* 存：手机上走系统的分享单，里头有「存储图像」；不行就直接下载；再不行就长按 */
-  const give=async(b,name)=>{const f=new File([b],name,{type:b.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);toast(/image/.test(b.type)?'存好了。没找到的话，长按海报也能存':'存好了，在下载里')};
+  const dl=window.claude?.use?Promise.race([claude.use('downloads'),new Promise(q=>setTimeout(q,8e3))]).catch(()=>null):null;
+  const give=async(b,name)=>{const f=new File([b],name,{type:b.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}if(dl){const d=await dl;if(d)try{await d.save({filename:name,data:b});return toast('存好了')}catch(e){}return toast('长按海报就能存')}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);toast(/image/.test(b.type)?'存好了。没找到的话，长按海报也能存':'存好了，在下载里')};
   const mime=window.MediaRecorder&&pb.captureStream?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)):'';if(!mime||still)$('mv').hidden=true;
   /* 把这段收尾录成竖屏小视频，屏幕上跟着再放一遍 */
   const film=async()=>{const w=720,h=1280,a=document.createElement('canvas');a.width=w;a.height=h;const c=a.getContext('2d'),k=w/PW,v=[0,-(h/k-PHH)/2,PW,h/k],f={...fin},g=document.createElement('canvas');g.width=w;g.height=h;const gc=g.getContext('2d');for(const x of[c,gc])x.setTransform(k,0,0,k,0,-v[1]*k);ground(gc,...v,st);f.wide=g;drawFin(c,0,f,v);const s=a.captureStream(30);let au=null;if(ac?.state==='running'&&!mute&&ac.createMediaStreamDestination){au=ac.createMediaStreamDestination();tune(au);for(const q of au.stream.getAudioTracks())s.addTrack(q)}
@@ -571,7 +622,7 @@ function place(){const T_=G.kind==='tree',st=TREES[G.tree],bl=BITS.map((b,i)=>[T
   const mode=t=>{m=t;for(const i of[0,1])$('t'+i).className=i===t?'':'quiet';$('un').textContent=t?'吹掉':'拿掉';$('un').disabled=!t&&!W3.count();$('tip').textContent=t?'按住不放，手移到哪儿撒到哪儿，多撒会堆起来。':T_?'按在树上，松手就插进去。拖旁边空的地方转台子，果子也能拿起来挪。':'按住，拖到想放的地方再松手。放好的也能拿起来挪。';
     $('st').innerHTML=t?strip(order.map(i=>[i,SPRN[i],`<img alt="" src="${W3.thumb('s'+i)}">`]),sr):strip(l0,pc);onStrip(i=>{if(t){sr=i;W3.rain(i)}else{G.pc=pc=i;W3.place(i)}});if(t)W3.rain(sr);else W3.place(pc)};
   mode(0);on('t0',()=>mode(0));on('t1',()=>mode(1));on('un',()=>{if(m)W3.sweep();else{W3.undo();placed(W3.count())}});if(T_){spinB();on('hp',e=>{e.target.disabled=true;mode(0);W3.lend(st.f,st.b.length?st.b:[2])})}on('ok',()=>tie())}
-function tie(){const u=W3.used().map(i=>SPRN[i]);G.sprs=u.slice(0,4).join('、');G.kinds=W3.kinds().slice(0,4).map(i=>i<10?BALL[i][0]:BITS[i-10]).join('、');talk('系缎带');show(`<h2 id="h"></h2><p>${G.kind==='apple'?`缎带的颜色是${ta()}挑的，标签上写着你们俩。`:`顶上那颗星是${ta()}放的，缎带也是${ta()}挑的。`}</p>`);$('h').textContent=ta()+(G.kind==='apple'?'来系缎带':'来放星星');W3.tie()}
+function tie(){const u=W3.used().map(i=>SPRN[i]);G.sprs=u.slice(0,4).join('、');G.nt=W3.count();G.kinds=W3.kinds().slice(0,4).map(i=>i<10?BALL[i][0]:BITS[i-10]).join('、');talk('系缎带');show(`<h2 id="h"></h2><p>${G.kind==='apple'?`缎带的颜色是${ta()}挑的，标签上写着你们俩。`:`顶上那颗星是${ta()}放的，缎带也是${ta()}挑的。`}</p>`);$('h').textContent=ta()+(G.kind==='apple'?'来系缎带':'来放星星');W3.tie()}
 /* 台面上做完一件事，就来敲一下门 */
 function step(n){const more=(t,f)=>{const b=document.createElement('button');b.className='wide';b.id='ok';b.textContent=t;panel.append(b);on('ok',f)};
   if(n==='cut'){show('<h2>切好了</h2><p>十六块，每一块外面都有糖。</p>');more('装进杯子',()=>go('fill'))}
@@ -590,14 +641,17 @@ function kissed(){G.kissed++;mem.kisses++;save();G.pop=0;buzz([20,40,60]);note(5
   talk(G.kissed>1&&L().再亲?'再亲':'亲亲');show(`<h2>长了一颗新的</h2><p>这株上一共亲出来 ${mem.kisses} 颗。</p><div class="row"><button class="quiet" id="k">按住，再亲</button><button id="ok">开吃</button></div>`);hold($('k'));on('ok',()=>go('bite'))}
 function bite(x,y){if(scene!=='bite'||G.bites>=3||bite.t>performance.now()-260)return;wake();if(!W3.bite(x,y))return;bite.t=performance.now();G.bites++;crack();buzz(25);
   if(G.bites<3){$('b').textContent=G.bites===1?'再来一口':'最后一口'}
-  else{$('b').disabled=true;setTimeout(()=>{if(scene!=='bite')return;chime();const a=myFill().n,b=taFill().n,same=a===b;show(`<h2 id="mx"></h2><p id="ab"></p>${L().纸条?'<div class="note" id="n"></div>':''}<button class="wide" id="ok">包起来，留个纪念</button>`);$('mx').textContent=mixName();$('ab').textContent=G.gift?`${ta()}给你配的是${a}，淋了${b}。`:same?`你挤的是${a}，${ta()}淋的也是${b}。你俩想到一块去了。`:`你挤的是${a}，${ta()}淋的是${b}，还撒了${SPRN[pickSpr()]}。`;if(L().纸条)unroll($('n'),L().纸条);on('ok',()=>go('card'));W3.open()},700)}}
+  else{$('b').disabled=true;setTimeout(()=>{if(scene!=='bite')return;chime();const a=myFill(),b=taFill(),no=dexNo(),nw=no&&!(mem.dex||[]).includes(no),nm=dexName(a.i,b.i),own=mixName();if(nw){mem.dex=[...(mem.dex||[]),no];save()}
+    show(`<p class="no"><span id="no"></span><b id="md"></b></p><h2 id="mx"></h2><dl class="who"><dt id="w1"></dt><dd id="v1"></dd><dt id="w2"></dt><dd id="v2"></dd></dl>${L().纸条?'<div class="note" id="n"></div>':''}<button class="wide" id="ok">包起来，留个纪念</button>`);
+    $('no').textContent=(no?`210 种里的第 ${no} 种`:'210 种以外的一种')+(own!==nm?`「${nm}」`:'')+(nw?'，头一回做出来':'');$('md').textContent=medal();$('mx').textContent=own;
+    $('w1').textContent=(G.gift?ta()+'给你配了':'你挤了')+a.n;$('v1').textContent='你'+(WHO[a.i]||'的心思，谁也猜不着')+'。';$('w2').textContent=ta()+'淋了'+b.n;$('v2').textContent=(HIS[b.i]||HIS[-1])+'。';if(L().纸条)unroll($('n'),L().纸条);on('ok',()=>go('card'));W3.open()},700)}}
 /* 纸条上的字，一个一个显出来 */
 const unroll=(e,t)=>{const a=[...t];if(still){e.textContent=t;return}e.setAttribute('aria-label',t);const g=document.createElement('span'),r=document.createElement('span');r.style.opacity=0;e.append(g,r);r.textContent=t;let i=0;const f=()=>{if(!e.isConnected)return;i=Math.min(a.length,i+1);g.textContent=a.slice(0,i).join('');r.textContent=a.slice(i).join('');if(i<a.length)setTimeout(f,Math.min(60,2600/a.length))};setTimeout(f,350)};
 const dayName=()=>{const d=new Date(),m=d.getMonth()+1,n=d.getDate();return`${d.getFullYear()} 年 ${m} 月 ${n} 日`+(m===12&&n===24?' 平安夜':m===12&&n===25?' 圣诞节':'')};
 const kindName=()=>G.kind==='apple'?APPLE[G.apple][0]+'糖':'水果圣诞树';
 const report=t=>{const g=G.gift,g0=G;if(g)G=G.back;const q=G,s=`我们的糖做好啦！
 做的是${kindName()}${q.kind==='tree'?`，照着「${TREES[q.tree].n}」起的头，插的是${q.kinds||'一树果子'}`:''}。
-我挤的是${myFill().n}${G.more.length?'，还有'+G.more.map(nameOf).join('和'):''}，${L().猜顶?(findSauce(L().猜顶)===G.mine?'你猜中了，':'你没猜中，'):''}你淋的是${taFill().n}，合在一起叫「${mixName()}」。${q.sprs?`\n上面撒了${q.sprs}。`:''}${q.soak.length?`\n杯子的缝里灌了${q.soak.map(nameOf).join('、')}。`:''}${q.kind==='apple'?`\n熬糖：${FIRE[G.fire][0]}。糖衣亮度 ${G.gloss}。`:''}
+我挤的是${myFill().n}${G.more.length?'，还有'+G.more.map(nameOf).join('和'):''}，${L().猜顶?(findSauce(L().猜顶)===G.mine?'你猜中了，':'你没猜中，'):''}你淋的是${taFill().n}，合在一起叫「${mixName()}」${dexNo()?`，是 210 种里的第 ${dexNo()} 种`+(mixName()!==dexName(G.mine,taFill().i)?`「${dexName(G.mine,taFill().i)}」`:''):'，210 种里都没有，只有咱们有'}。得的称号是「${medal()}」。${q.sprs?`\n上面撒了${q.sprs}。`:''}${q.soak.length?`\n杯子的缝里灌了${q.soak.map(nameOf).join('、')}。`:''}${q.kind==='apple'?`\n熬糖：${FIRE[G.fire][0]}。糖衣亮度 ${G.gloss}。`:''}
 槲寄生底下亲了 ${G.kissed} 次，亲一次长一颗果子，现在一共长了 ${mem.kisses} 颗。
 藏在里面的纸条，我吃到了。${g&&letter.gift?.名字?`\n你做给我的「${letter.gift.名字}」我也拆了，为什么做成那样，我知道了。`:''}${t?`\n我想跟你说：${t}`:''}`;G=g0;return s};
 
@@ -610,7 +664,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(scene==='coat'&&/^Arrow(Left|Right)$/.test(e.key)){G.hold=true;G.vr=e.key==='ArrowLeft'?-2:2;e.preventDefault()}});
 addEventListener('keyup',()=>{if(scene==='coat')G.hold=false});
 panel.addEventListener('click',wake);
-const mu=()=>{$('mute').setAttribute('aria-pressed',!mute)};mu();let tt;on('mute',()=>{const first=!ac;if(!first||mute){song=(song+1)%4;mute=song>2;mem.song=song;save()}mu();if(ac)play();wake();$('tune').textContent=mute?'没有音乐':'♪ '+SONGS[song][0];$('tune').className='on';clearTimeout(tt);tt=setTimeout(()=>$('tune').className='',2200)});
+const mu=()=>{$('mute').setAttribute('aria-pressed',!mute)};mu();let tt;on('mute',()=>{const first=!mute&&(!bgm.t0||performance.now()-bgm.t0<700);if(!first){song=(song+1)%4;mute=song>2;mem.tune=song;save()}mu();play();$('tune').textContent=mute?'没有音乐':'♪ '+SONGS[song][0];$('tune').className='on';clearTimeout(tt);tt=setTimeout(()=>$('tune').className='',2200)});
 addEventListener('w3',()=>{size();new ResizeObserver(size).observe(cv);go('title');requestAnimationFrame(frame)});
 if(document.fonts)document.fonts.load('20px "Tangzhi Hand"','糖纸').catch(()=>{});addEventListener('focusout',()=>setTimeout(size,300));
 </script>

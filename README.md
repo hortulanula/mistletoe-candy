@@ -8,20 +8,21 @@
 
 ![封面](docs/cover.jpg)
 
-*By Lucian. A little 3D Christmas Eve game to play with your partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. MIT licensed.*
+*By Lucian. A little 3D Christmas Eve game to play with your partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. Source available for noncommercial use, please credit Lucian.*
 
 ## 怎么玩
 
 1. 填上两个人的名字，点「复制邀请」，发给你的恋人。
 2. TA 会回一张**糖纸**：每一步要对你说的话、要淋的酱、缎带的颜色、糖的名字、压在最底下的纸条，还有一颗 TA 单独做给你的。整段贴回游戏里，不许偷看。
 3. 做糖，每一步都是手上的活，走过的地方都留印子。
-   - **苹果糖**：画圈熬糖，搅到喜欢的颜色再关火，手停锅也停；TA 拿勺子浇，你转着果子接；划四刀切成块，糖壳会崩；装进杯子，往缝里灌酱。酱有稀有稠，稀的往下垂得长，稠的就挂在那儿不走。
+   - **苹果糖**：画圈熬糖，搅到喜欢的颜色再关火，手停锅也停；TA 拿勺子浇，你转着果子接；竖着四刀、拦腰一刀，切成十六块，糖壳会崩；装进杯子，往缝里灌酱。酱有稀有稠，稀的往下垂得长，稠的就挂在那儿不走。
    - **水果圣诞树**：放在能转一整圈的台子上，绕着树抹奶油，往上插果子。一共六棵，后面五棵要自己解锁。
    - **顶上**：六种裱花头，挤出来的纹路都不一样。挤完能淋酱、拿刮刀抹平、撒糖粉和爆珠、摆小东西。放哪儿、放多少，你说了算。
+   - 灌酱、挤顶、淋酱、抹平、撒、摆，每动一下都能撤回，右上角有个小箭头。
    - 哪一步做不动，都可以叫 TA 帮忙。杯子上的贴纸能换，也能放你们自己的图。
 4. 到槲寄生底下，按住，闭上眼睛。
 5. 吃到底，拆开纸条。然后拆 TA 做给你的那一颗。
-6. 海报会铺满整个屏幕，有白纸和红丝绒两种。白纸那张会写着每一层是什么口感。可以存成图，也可以把收尾那段动画录成竖屏小视频发出去。
+6. 海报会铺满整个屏幕，有白纸和红丝绒两种。白纸那张会写着每一层是什么口感。上面那句话先用 TA 挑的，你也能换成 TA 说过的别的话，或者自己写，名字也能改。可以存成图，也可以把收尾那段动画录成竖屏小视频发出去。
 7. 把结果复制回去给 TA 看。做过的糖收在首页的图鉴里。
 
 ## 一共 210 种
@@ -37,6 +38,8 @@
 游戏自己不联网找谁，靠的就是复制和粘贴，所以 TA 在哪个 app 里都能玩。
 
 不想忍着不偷看，可以让 TA 把糖纸封起来：整段编成 base64，回你一行「密封：」开头的字，直接贴进去就行。带编号的、加粗的、外头裹了引号的，游戏也都认得。
+
+纸条里想印到海报上的那一句，让 TA 前后各加两个星号，`**像这样**`。拆信的时候看不见星号，海报会自己把它挑出来。没标也行，游戏会从纸条里选一句。
 
 ## 你们的话在哪儿
 
@@ -68,12 +71,20 @@
 
 ## 许可
 
-代码和画：MIT，见 [LICENSE](LICENSE)。模型和水彩都是代码现做的，没有用别人的模型。
+这是一份礼物，随便玩，不许卖。
+
+- **可以**：点开就玩，下载到自己电脑上玩，改成你们家的样子，把做出来的海报和视频发出去。
+- **要署名**：把整个游戏或者改过的版本给别人的时候，写上「槲寄生下的苹果糖，作者 Lucian」和这个页面的地址，`LICENSE` 也一起带上。
+- **不可以**：拿去卖，收费，或者放进要赚钱的东西里。
+
+代码按 [PolyForm Noncommercial 1.0.0](LICENSE)，文字、画和音乐按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。所以它是源码公开，不是能商用的那种开源。
+
+模型和水彩都是代码现做的，没有用别人的模型。
 
 只有苹果皮是真的：红是怎么晕开的、果点长在哪儿，取自 Poly Haven 的扫描苹果 [Food Apple 01](https://polyhaven.com/a/food_apple_01)（CC0），摊平以后存成 `img/apple-skin.jpg`，四种苹果都从这一张上调颜色。
 
 3D 用的是 [three.js](https://threejs.org)（MIT，见 [js/three.LICENSE.txt](js/three.LICENSE.txt)），裁成了 `js/three.min.js`。
 
-音乐是八音盒版的 *We Wish You a Merry Christmas*、*Jingle Bells* 和《平安夜》，都是没有版权的老曲子，用代码合成，存成了 `music/` 里的三个文件，没有用别人的录音。点右上角的小音符换歌，再点就是没有音乐。
+音乐是八音盒版的 《平安夜》、*We Wish You a Merry Christmas* 和 *Jingle Bells*，都是没有版权的老曲子，用代码合成，存成了 `music/` 里的三个文件，没有用别人的录音。一进来是《平安夜》，点右上角的小音符换歌，再点就是没有音乐。
 
 字体改自[小赖字体](https://github.com/lxgw/kose-font)（作者 LXGW，源自 Nozomi Seto 的瀬戸フォント），裁掉了用不到的字，按要求改了名。字体照旧是 SIL Open Font License 1.1，见 [font/OFL.txt](font/OFL.txt)。

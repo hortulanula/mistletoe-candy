@@ -39,6 +39,10 @@ export const heap=()=>{const g=new THREE.Group(),K_=[],fall=[],m4=new THREE.Matr
   heal(){for(const[im,j,m]of(H.bk||[]).reverse()){im.setMatrixAt(j,m);im.instanceMatrix.needsUpdate=true}H.bk=null},
   /* 找一粒离镜头最近的，拍照时牵线用 */
   find(i,to){const k=K_[i];if(!k||!k.n)return null;let b=null;for(let j=0;j<k.im.count;j++){k.im.getMatrixAt(j,m4);const q=g.localToWorld(V().setFromMatrixPosition(m4)),z=q.z+(to||0)*q.x;if(!b||z>b.z)b={z,q}}return b.q},
+  /* 撒了几粒；记一份、放回去。还在半空的，记它落下来的样子 */
+  count:()=>{let n=0;for(const j in K_)n+=K_[j].n;return n},
+  save(){const k={};for(const j in K_){const e=K_[j];k[j]={n:e.n,m:e.im.instanceMatrix.array.slice(0,e.n*16),c:e.im.instanceColor.array.slice(0,e.n*3)}}for(const f of fall)for(const j in K_)if(K_[j]===f.k&&f.i<k[j].n)m4.compose(f.p,f.q,f.s).toArray(k[j].m,f.i*16);return{k,b:balls.slice(),u:[...H.used]}},
+  load(q){fall.length=0;for(const j in K_){const e=K_[j],s=q.k[j];e.n=e.im.count=s?s.n:0;if(s){e.im.instanceMatrix.array.set(s.m);e.im.instanceColor.array.set(s.c);e.im.instanceMatrix.needsUpdate=e.im.instanceColor.needsUpdate=true}}balls.splice(0,balls.length,...q.b);H.used=new Set(q.u)},
   clear(i){for(const j in K_)if(i==null||+j===i){K_[j].n=0;K_[j].im.count=0}if(i==null)H.used.clear();else H.used.delete(i);balls.length=0;fall.length=0}};return H};
 /* 图标用的一小撮 */
 export const pinch=i=>{const s=SPR[i],g=new THREE.Group(),r=s.r||.034;K.seed(3+i);for(let k=0;k<(s.dust?260:9);k++){const m=new THREE.Mesh(geo(i),mat(i).clone());m.material.color.set(s.c[k%s.c.length]);if(s.dust){const a=K.rnd()*TAU,q=sqrt(K.rnd())*.12;m.scale.setScalar(.008+K.rnd()*.006);m.position.set(cos(a)*q,(1-q/.12)*.075*K.rnd(),sin(a)*q)}else{const a=k*2.4,q=sqrt(k)*r*1.15;m.position.set(cos(a)*q,k?r*.6:r*1.9,sin(a)*q);m.rotation.set(s.r?0:.5,a,0)}g.add(K.shadowy(m))}return g};

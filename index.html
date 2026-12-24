@@ -4,15 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>槲寄生下的苹果糖</title>
-<meta name="claude:search" content="平安夜小游戏：和自己的恋人一起做一杯苹果糖，或者一棵水果圣诞树。把邀请复制给恋人，贴回对方写的糖纸，然后挑果子、熬糖、裹糖衣、下刀切块、挤奶油、淋酱、撒爆珠，在槲寄生底下亲一口，吃到底拆开纸条。淡淡的水彩画风，窗外下雪。A watercolour Christmas candy apple making game.">
-<meta name="description" content="平安夜，跟你的恋人一起做一颗苹果糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。">
+<meta name="claude:search" content="平安夜小游戏：和心里要紧的那个人一起做一杯苹果糖，或者一棵水果圣诞树，恋人、朋友、家人都行。把邀请复制给TA，贴回TA写的糖纸，然后挑果子、熬糖、裹糖衣、下刀切块、挤奶油、淋酱、撒爆珠，在槲寄生底下亲一口或者抱一抱，吃到底拆开纸条。淡淡的水彩画风，窗外下雪。A watercolour Christmas candy apple making game.">
+<meta name="description" content="平安夜，跟你心里要紧的那个人一起做一颗苹果糖。你挤顶，TA淋酱，纸条藏在里面，做好了，槲寄生底下见。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="槲寄生下的苹果糖">
-<meta property="og:description" content="平安夜，跟你的恋人一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。">
+<meta property="og:description" content="平安夜，跟你心里要紧的那个人一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，做好了，槲寄生底下见。">
 <meta property="og:url" content="https://hortulanula.github.io/mistletoe-candy/">
 <meta property="og:image" content="https://hortulanula.github.io/mistletoe-candy/docs/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hortulanula.github.io/mistletoe-candy/docs/cover.jpg">
+<link rel="modulepreload" href="js/scene.js">
+<link rel="modulepreload" href="js/three.min.js">
+<link rel="modulepreload" href="js/candy.js">
+<link rel="modulepreload" href="js/engine.js">
+<link rel="modulepreload" href="js/props.js">
+<link rel="modulepreload" href="js/tree.js">
+<link rel="modulepreload" href="js/sauce.js">
+<link rel="modulepreload" href="js/rope.js">
+<link rel="modulepreload" href="js/gel.js">
+<link rel="modulepreload" href="js/topping.js">
+<link rel="modulepreload" href="js/drop.js">
 <style>
 @font-face{font-family:"Tangzhi Hand";src:url(font/hand.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--ink:#7d3f38;--soft:#9a625a;--red:#c64a5b;--line:#e9bdb8;
@@ -47,7 +58,7 @@ textarea{resize:none}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .chips button{background:#fffaf8;color:var(--ink);font-size:15px;padding:4px 0 7px;min-height:70px;border-color:var(--line);border-radius:18px 15px 19px 14px/15px 19px 14px 18px}
 .chips img{display:block;width:44px;height:44px;margin:0 auto}
-.chips button[aria-pressed=true]{border-color:var(--red);background:#fde9e8}
+.chips.mini{grid-template-columns:repeat(3,minmax(0,1fr))}.chips.mini button{min-height:46px;padding:8px 0}.chips button[aria-pressed=true]{border-color:var(--red);background:#fde9e8}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .want{display:flex;align-items:center;gap:14px}.want span{flex:none;width:46px;height:46px;border-radius:48% 52% 50% 50%;border:1.5px solid #b9683a;box-shadow:inset -5px -6px 6px #b9571f55,inset 6px 6px 4px #fff8}
 .bar{height:14px;border-radius:8px;background:#fff;border:1.5px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:#e0505a}
@@ -60,11 +71,11 @@ textarea{resize:none}
 #bub{position:absolute;z-index:3;left:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:calc(100% - 82px);padding:7px 15px 9px;background:#fffaf5f2;border:1.5px solid #e3b7ae;border-radius:22px 20px 22px 5px;font-size:18px;line-height:1.4;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}#bub.on{opacity:1;transform:none}#bub b{display:block;font-weight:400;font-size:14px;color:var(--red)}
 .check{display:flex;align-items:center;gap:10px;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--red)}
 .lid{position:absolute;left:-15%;right:-15%;height:0;background:#f0b3b1;pointer-events:none;z-index:5}
-#lt{top:0;border-radius:0 0 50% 50%/0 0 90px 90px;border-bottom:3px solid #a86058}#lb{bottom:0;border-radius:50% 50% 0 0/90px 90px 0 0}
+#lt,#lb{visibility:hidden}#lt{top:0;border-radius:0 0 50% 50%/0 0 90px 90px;border-bottom:3px solid #a86058}#lb{bottom:0;border-radius:50% 50% 0 0/90px 90px 0 0}
 .no{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px;color:#a0605a}#panel .no{margin-bottom:4px}.no b{font-weight:400;padding:2px 12px;border-radius:13px;background:#fdeec9;color:#8a4a1c}.who{display:grid;gap:1px}.who dt{font-size:15px;color:#a0605a}.who dd{margin:0 0 6px;font-size:18px}
 .dex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}.dex button{background:none;border:0;padding:2px 0;min-height:64px;border-radius:10px;font-size:13px;line-height:1.25;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px}.dex i{width:36px;height:36px;border-radius:50%;border:1.5px solid #c98a80;flex:none}.dex .un{color:#a88a84}.dex .un i{opacity:.38;border-style:dashed}.dex [aria-pressed=true]{background:#fdecec}#panel .big{font-size:18px;min-height:3.1em}
 #ud{position:absolute;z-index:4;right:10px;top:calc(64px + env(safe-area-inset-top,0px));width:46px;min-height:54px;padding:5px 0 3px;display:grid;place-items:center;font-size:13px;line-height:1.1;background:#fffdfbdd;color:var(--ink);border-color:var(--line)}#ud[hidden]{display:none}#ud:disabled{opacity:.45}.pick{display:grid;gap:7px;max-height:176px;overflow-y:auto}.pick button{text-align:left;padding:7px 13px;min-height:44px;font-size:16px;line-height:1.35;background:#fffaf8;color:var(--ink);border-color:var(--line);box-shadow:none}.pick small{display:block;font-size:13px;color:#a0605a}
-#mute{position:absolute;z-index:4;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:46px;min-height:46px;padding:0;display:grid;place-items:center;background:#fffdfbdd;color:var(--ink);border-color:var(--line)}#tune{position:absolute;z-index:4;right:64px;top:calc(16px + env(safe-area-inset-top,0px));max-width:calc(100% - 84px);padding:4px 14px;font-size:16px;color:var(--ink);background:#fffdfbee;border:1.5px solid var(--line);border-radius:16px;opacity:0;transition:opacity .3s;pointer-events:none}#tune.on{opacity:1}#mute .off{display:none}#mute[aria-pressed=false]{color:#b98a83}#mute[aria-pressed=false] .off{display:inline}
+#nap{position:absolute;z-index:9;left:0;right:0;top:0;bottom:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:30px;background:#fffaf6ee;text-align:center;font-size:19px}#nap[hidden],#nap button[hidden]{display:none}#nap button{width:auto;padding-left:34px;padding-right:34px}#mute{position:absolute;z-index:4;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:46px;min-height:46px;padding:0;display:grid;place-items:center;background:#fffdfbdd;color:var(--ink);border-color:var(--line)}#tune{position:absolute;z-index:4;right:64px;top:calc(16px + env(safe-area-inset-top,0px));max-width:calc(100% - 84px);padding:4px 14px;font-size:16px;color:var(--ink);background:#fffdfbee;border:1.5px solid var(--line);border-radius:16px;opacity:0;transition:opacity .3s;pointer-events:none}#tune.on{opacity:1}#mute .off{display:none}#mute[aria-pressed=false]{color:#b98a83}#mute[aria-pressed=false] .off{display:inline}
 #status:empty{display:none}
 @media(max-height:700px){h1{font-size:35px}#panel{max-height:80%;padding-top:15px}#panel>*{margin-bottom:9px}.chips button{min-height:58px}.chips img{width:34px;height:34px}}
 @media(max-height:720px){.strip button{min-height:56px;font-size:12.5px;padding:3px 0 4px}.strip img,.strip s{width:32px;height:32px}.noz button{min-height:36px;padding:2px 0}.noz span{display:none}.row.t button{min-height:42px;padding-top:7px;padding-bottom:7px;font-size:18px}#nz~*,#nz{margin-top:7px}}
@@ -78,7 +89,7 @@ textarea{resize:none}
 <main id="app">
 <canvas id="stage" aria-label="夜里的小厨房，窗外下着雪，顶上挂着一株槲寄生"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <button id="ud" hidden disabled aria-label="撤回上一步"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 5 12l7 7M5 12h14a7.500 7.500 0 0 1 0 15h-6"/></svg>撤回</button><div id="bub" role="status"></div><div id="tune" role="status"></div><button id="mute" aria-label="换一首，或者关掉音乐"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 23V8.5q7 .5 12-2.500V20"/><path d="M12 13q7 .5 12-2.500"/><ellipse cx="9" cy="23.500" rx="3.400" ry="2.700" fill="currentColor"/><ellipse cx="21" cy="20.500" rx="3.400" ry="2.700" fill="currentColor"/><path class="off" d="M5 5l22 23"/></svg></button>
-<section id="panel" aria-live="polite"><p>正在生炉子，等一小会儿。</p></section>
+<section id="panel" aria-live="polite"><h1>槲寄生下的苹果糖</h1><p>正在生炉子，等一小会儿。</p></section><div id="nap" role="alert" hidden><p></p><button class="wide">再叫一次</button></div>
 <div class="lid" id="lt"></div><div class="lid" id="lb"></div>
 </main>
 <script>
@@ -96,7 +107,7 @@ const hasName=(t,L)=>L.findIndex(n=>(t||'').includes(n)),pickSpr=()=>{const i=ha
 const TREES=[
  {n:'果子树',s:12,f:[1,0,3,4,2],b:[],d:[0],ok:()=>1},
  {n:'草莓雪山',s:5,f:[1],b:[2],d:[5,0],ok:()=>mem.made>0,how:'做好第一颗糖就解开'},
- {n:'抹茶松林',s:6,f:[0,5,2],b:[2],d:[6,0],ok:()=>mem.kisses>2,how:'槲寄生亲出三颗果子就解开'},
+ {n:'抹茶松林',s:6,f:[0,5,2],b:[2],d:[6,0],ok:()=>mem.kisses>2,how:'槲寄生底下长出三颗新果子就解开'},
  {n:'巧克力夜',s:1,f:[1,3],b:[4],d:[6,0],star:1,ok:()=>mem.good,how:'熬出一锅刚刚好的糖就解开'},
  {n:'蓝莓星空',s:11,f:[4,0],b:[4],d:[10,8],star:1,ok:()=>mem.gifted,how:'拆过TA做给你的那一颗就解开'},
  {n:'姜饼小镇',s:16,f:[3,2],b:[6,5],d:[7,0],star:1,ok:()=>mem.made>2,how:'做满三颗糖就解开'}];
@@ -133,12 +144,17 @@ for(const l of PAIR.split('\n')){const[a,b,n]=l.split('|'),B=b?b.split(' '):null
 const DEX=[...new Set(CAPS.flatMap(a=>POUR.map(b=>pk(a,b))))];
 /* 判词。前一半看你挤了什么，后一半看 TA 淋了什么 */
 const WHO={12:'不爱拐弯，喜欢就是喜欢',8:'嘴上说随便，心里软得一塌糊涂',5:'一开心，藏都藏不住',21:'慢热，熟了就很黏人',6:'先苦着脸，再偷偷甜',20:'爱闹，掉一桌子渣也不管',1:'要就要最浓的那一口',4:'话不多，后劲很足',9:'被揉两下就没脾气了',10:'壳硬，一掰就开',16:'认准一样，能吃一辈子',11:'爱想心事，想的都是一个人',2:'记得每一个小日子',3:'三分醉，就什么都肯说',0:'爱逗人，逗完又舍不得',7:'看着凶，其实是来取暖的'};
+/* TA 是朋友、是家人的时候，有几句换一种说法 */
+const HIS2={11:'夜里也惦记你，惦记得发蓝',7:'天冷，先给你暖暖手',3:'想跟你多坐一会儿，再送你回家',16:'打算陪你很多很多年',8:'想让你整个人松下来',5:'见了你就高兴，老远就招手',10:'被你一笑，就没脾气了',20:'碎成渣也要跟着你'};
 const HIS={1:'怕你冷，先给你裹一层厚的',0:'在甜里放了一点咸，想骗你多吃一口',18:'心里话太多，全从边上淌下来了',19:'想把夏天也搬来给你',14:'说得很轻，每一句都当真',15:'慢慢熬了很久，才敢端给你',17:'没什么道理，就是想惯着你',11:'夜里也在想你，想得发蓝',7:'就想看你脸红',3:'想把你灌醉，再抱回家',2:'忘了带花，就把花淋上去了',16:'打算跟你过很长很长的日子',8:'想让你整个人陷进来',6:'嘴上淡淡的，早算好了你会喜欢',4:'一声不响，全都记着',5:'见了你就绷不住',9:'黏上了，就不打算松手',10:'被你一笑，就碎了',12:'什么都不加，只想给你最本来的',20:'碎成渣也要粘在你身上',21:'面上咸咸的，底下全是软的','-1':'造了一味世上没有的，只给你'};
 const TIPN=['圆嘴','星星嘴','细齿嘴','扁嘴','叶子嘴','小圆嘴'];/* 顺序跟 js/rope.js 的 TIP 一样 */
 const APPLE=[['红苹果','#e4525c','#a8283c'],['粉苹果','#f7a3a8','#d4606f'],['青苹果','#bcd67c','#7d9f4c'],['黄苹果','#f7d978','#d98f45']];
 const BALL=[['青提','#bfdc86','#7ea34f'],['草莓','#ee6570','#b52f42'],['山楂','#d4444f','#8f1f30'],['橘子','#ffba68','#df8232'],['蓝莓','#8291cf','#454f94'],['奇异果','#a9cc6d','#6d9340']];
 const RIB={红:'#e2606a',粉:'#f6a5b4',金:'#f0c566',绿:'#8dbd95',蓝:'#a4c3ec',紫:'#c3aee0'};
-/* 吃进嘴里什么感觉。前两截短，写在海报上；最后一截长，带回去给恋人看 */
+/* 两个人是什么关系，槲寄生底下就是什么规矩。头一个是默认的，都能当场换 */
+const KISS={恋人:['亲一口','抱一抱','碰碰额头'],朋友:['抱一抱','亲脸颊','击个掌'],家人:['亲额头','抱一抱','拉拉手']},HOLD={亲一口:'按住，闭上眼睛',亲脸颊:'按住，凑过去',亲额头:'按住，闭上眼睛',碰碰额头:'按住，闭上眼睛',抱一抱:'按住，抱紧一点',击个掌:'按住，把手举高',拉拉手:'按住，手给我'},
+  rel=()=>KISS[mem.rel]?mem.rel:'',acts=()=>KISS[rel()||'恋人'],act=()=>acts().includes(G.act)?G.act:acts()[0];
+/* 吃进嘴里什么感觉。前两截短，写在海报上；最后一截长，带回去给TA看 */
 const TST={0:['焦香带咸','化得很慢','先是一点咸，焦香才慢慢甜上来，化得很慢'],1:['微苦浓滑','裹着舌头','微微的苦，又浓又滑，裹着舌头不肯走'],2:['一口花香','凉丝丝的','花香先到，荔枝肉水水的，凉丝丝地滑下去'],3:['甜里有酒气','米粒软糯','桂花先到，酒气跟在后头，米粒软软的，一抿就散'],4:['沙沙的','越抿越香','沙沙的，越抿越香，底下有一点点苦'],5:['轻得像云','奶里带酸','轻得像一口云，奶香里透出草莓的酸'],6:['先苦后甜','滑得发凉','先是抹茶的苦，白巧克力再把它哄甜'],7:['暖暖的','辛香微酸','一口下去是暖的，肉桂的辛香，酒已经煮没了，剩一点酸'],8:['绵密粉糯','有小颗粒','绵绵密密的，压在舌头上粉粉糯糯，还有没碾碎的小颗粒'],9:['软糯拉丝','咬了不断','软软糯糯，咬下去不断，要拉出一截来'],10:['咸香酥脆','咔咔响','咸咸香香的，脆片在牙底下咔咔响'],11:['果皮会爆','酸甜浓稠','浓浓稠稠的，整颗的果皮一咬就爆，酸甜一起出来'],12:['冰凉轻盈','一抿就化','冰冰凉凉的，轻得没有分量，一抿就化'],14:['奶香丝滑','甜得直白','滑滑的，满口奶香，甜得一点弯都不拐'],15:['焦甜浓厚','热乎乎的','像刚熬好的，焦甜，浓得挂在勺子上'],16:['咸香厚实','粘着上颚','厚厚的，又咸又香，粘在上颚上要舔好几下'],17:['稠稠的','奶味很长','稠稠的一口甜，奶味拖得很长'],18:['果肉软烂','籽咯吱响','果肉煮得软烂，酸甜的，草莓籽在牙缝里咯吱响'],19:['热带的甜','滑溜溜','滑溜溜的，一口热带的甜，尾巴上有一点酸'],20:['饼干碎碎','奶油绵软','奶油绵软，饼干碎还是脆的，苦苦的可可味'],21:['咸咸的','厚得挂唇','咸咸厚厚的，要用嘴唇去抿，抿完上唇一道白']};
 const SHT={early:['有点粘牙','慢慢舔','糖衣嫩了一点，会粘牙，要含着慢慢等它化'],good:['薄薄的','咔嚓就碎','薄薄一层，牙一碰就咔嚓碎开，碎片在嘴里化成糖水'],late:['焦焦的','苦里回甜','焦苦先冲上来，过一会儿才回甜']},APT=[['脆生生','汁水很足','脆的，一咬一嘴汁，甜里带着酸'],['粉粉糯糯','清清的甜','不那么脆，粉粉糯糯的，清清的甜'],['脆得响','酸得眯眼','脆得响，酸得人眯起眼睛，正好压住糖'],['面面的','蜜一样甜','面一点，不酸，蜜一样的甜']];
 const SPT=['一抿就化，凉凉的','暖暖的辛香','微微的苦','清苦的草香','彩色的小脆粒','咬破一小声脆','细细的脆','咯嘣咯嘣','脆的，有五个角','甜甜的小脆片','薄薄一片，碰到舌头就没了','香，越嚼越香','软得像咬空气','一咬就爆，一口草莓汁','一咬就爆，一口芒果汁','一咬就爆，一口荔枝汁','弹牙，嚼着嚼着嚼出黑糖味'],BLT=['脆脆的，一嘴甜水','软软的，酸甜多汁','沙沙的，酸酸的','一瓣一瓣地爆汁','果皮轻轻一爆','软滑，籽细细的'],BTT=['软软的，酸甜多汁','果皮轻轻一爆','','闻着暖，咬不动，含一含','脆脆的星星糖','酥掉渣，黄油香','脆脆的，后劲是姜','咯嘣咯嘣'];
@@ -149,8 +165,8 @@ const layers=()=>{const a=myFill(),b=taFill(),o=[],u=(G.sprs||'').split('、').m
 /* 一句话：一口咬到底 */
 const mouth=()=>{const a=myFill(),b=taFill(),x=tst(a.i),y=tst(b.i),e=v=>v.replace(/的$/,'');return`一口咬到底，先是${b.n}，${taT()||y[0]}，再是${a.n}，${x[0]}，${x[1]}`+(G.kind==='apple'?`，然后糖衣${{early:'粘住牙',late:'苦了一下又甜回来'}[G.fire]||'咔嚓一声'}，苹果${['脆生生的，全是汁','粉粉糯糯的','酸得人眯起眼睛','蜜一样甜'][G.apple]}。`:'，最后是一树果子，一颗一个味。')};
 /* 糖纸上的话，照着做糖的先后排。KEYS 那几样是少不了的 */
-const KEYS=['淋酱','缎带','开场','亲亲','纸条'],LINES=['糖名','淋酱','口感','撒','缎带','猜顶','摆一样','开场','挑果子','熬糖','糊锅','裹糖','切块','灌酱','挤顶','猜中','没猜中','我来淋','摆东西','系缎带','亲亲','再亲','咬开','纸条'],OLD={果核:'纸条',馅:'淋酱',猜馅:'猜顶',挤酱:'挤顶',我来挤:'我来淋',奶油:'旧奶油',缎带颜色:'缎带'};
-const DEMO={淋酱:'巧克力酱',口感:'',撒:'爱心糖',缎带:'红',猜顶:'芋泥',摆一样:'姜饼人',开场:'围裙系好了，过来，挑一个你喜欢的。',挑果子:'就这个，我也看中它了。',熬糖:'慢慢搅，我看着火。',糊锅:'糊了也是咱们俩的锅，我先尝。',裹糖:'慢慢转，不急。',切块:'手指收好，刀往这边走。',灌酱:'顺着边上灌，看它自己往下走。',挤顶:'挤多少都行，歪了也好看。',猜中:'我就知道是它。',没猜中:'又猜错了，这个我也要尝。',我来淋:'我也来一样，你别笑。',摆东西:'放这儿，再放一颗。',系缎带:'别动，马上好。',亲亲:'再亲一下。',再亲:'还要。',咬开:'第一口给你。',纸条:'这是试玩用的纸条。把邀请发给TA，这里就会换成TA写给你的话。',gift:{样子:'小树',果子:'草莓、青提、橘子、蓝莓',顶:'原味奶油',淋酱:'草莓酱',撒:'珍珠糖',缎带:'红',名字:'试玩的小树',为什么:'这颗是试玩用的。TA的糖纸来了，这里就是TA亲手给你配的那一颗。'}};
+const KEYS=['淋酱','缎带','开场','槲寄生','纸条'],LINES=['糖名','淋酱','口感','撒','缎带','猜顶','摆一样','开场','挑果子','熬糖','糊锅','裹糖','切块','灌酱','挤顶','猜中','没猜中','我来淋','摆东西','系缎带','槲寄生','再来一次','咬开','纸条'],OLD={亲亲:'槲寄生',再亲:'再来一次',果核:'纸条',馅:'淋酱',猜馅:'猜顶',挤酱:'挤顶',我来挤:'我来淋',奶油:'旧奶油',缎带颜色:'缎带'};
+const DEMO={淋酱:'巧克力酱',口感:'',撒:'爱心糖',缎带:'红',猜顶:'芋泥',摆一样:'姜饼人',开场:'围裙系好了，过来，挑一个你喜欢的。',挑果子:'就这个，我也看中它了。',熬糖:'慢慢搅，我看着火。',糊锅:'糊了也是咱们俩的锅，我先尝。',裹糖:'慢慢转，不急。',切块:'手指收好，刀往这边走。',灌酱:'顺着边上灌，看它自己往下走。',挤顶:'挤多少都行，歪了也好看。',猜中:'我就知道是它。',没猜中:'又猜错了，这个我也要尝。',我来淋:'我也来一样，你别笑。',摆东西:'放这儿，再放一颗。',系缎带:'别动，马上好。',槲寄生:'站好，别躲。',再来一次:'还要。',咬开:'第一口给你。',纸条:'这是试玩用的纸条。把邀请发给TA，这里就会换成TA写给你的话。',gift:{样子:'小树',果子:'草莓、青提、橘子、蓝莓',顶:'原味奶油',淋酱:'草莓酱',撒:'珍珠糖',缎带:'红',名字:'试玩的小树',为什么:'这颗是试玩用的。TA的糖纸来了，这里就是TA亲手给你配的那一颗。'}};
 
 /* ───────── 状态 ───────── */
 const $=id=>document.getElementById(id),cv=$('stage'),fx=$('fx'),cx=fx.getContext('2d'),panel=$('panel');
@@ -168,17 +184,18 @@ const taFill=()=>{const n=(L().淋酱||'').trim(),i=isSauce(n),k=findSauce(n);re
 const myFill=()=>({i:G.mine,n:nameOf(G.mine),c:colOf(G.mine)});
 const dexName=(a,b)=>b<0?'独此一家':NAMES[pk(a,b)]||'独此一家',dexNo=()=>DEX.indexOf(pk(G.mine,taFill().i))+1;
 /* 称号：看这一颗是怎么做出来的，从最少见的往下找 */
-const medal=()=>{const g=(L().猜顶||'').trim(),n=G.nt|0;return G.gift?ta()+'的独家手笔':!demo&&g&&findSauce(g)===G.mine?'心有灵犀':G.mine===taFill().i?'想到一块去了':G.fire==='late'?'糊了也是焦糖':G.fire==='early'?'等不及就下锅':G.kissed>4?'亲着亲着忘了吃':n>13?'恨不得全摆上':!n&&!G.sprs?'干干净净派':G.more.length>1?'一样都不肯少':G.soak.length>2?'缝里全是酱':G.kind==='tree'?'一圈一圈的耐心':G.gloss>94?'糖衣能照镜子':'火候刚刚好'};
+const medal=()=>{const g=(L().猜顶||'').trim(),n=G.nt|0;return G.gift?ta()+'的独家手笔':!demo&&g&&findSauce(g)===G.mine?'心有灵犀':G.mine===taFill().i?'想到一块去了':G.fire==='late'?'糊了也是焦糖':G.fire==='early'?'等不及就下锅':G.kissed>4?'赖在槲寄生底下不走':n>13?'恨不得全摆上':!n&&!G.sprs?'干干净净派':G.more.length>1?'一样都不肯少':G.soak.length>2?'缝里全是酱':G.kind==='tree'?'一圈一圈的耐心':G.gloss>94?'糖衣能照镜子':'火候刚刚好'};
 const mixName=()=>{if(G.pt)return G.pt;if(L().糖名&&(!demo||G.gift))return[...L().糖名].slice(0,10).join('');const a=G.mine,b=taFill().i;return dexName(a,b)};
 const ribbon=()=>{for(const k in RIB)if((L().缎带||'').includes(k))return RIB[k];return RIB.红||RIB.粉};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 
 /* ───────── 声音：八音盒的曲子和小动静 ───────── */
-/* 曲子是 music/ 里的三个文件，用 <audio> 放：苹果手机开着静音键，现场合成的声音会整个没掉，文件不会 */
-let ac,song=mem.tune??0,mute=song>2;const MUS=['silent-night','we-wish-you','jingle-bells'],bgm=new Audio();bgm.loop=true;bgm.preload='auto';bgm.volume=.8;bgm.t0=0;
+/* 曲子是 music/ 里的四个文件，用 <audio> 放：苹果手机开着静音键，现场合成的声音会整个没掉，文件不会 */
+let ac,song=mem.tune??0,mute=song>3;const MUS=['silent-night','we-wish-you','jingle-bells','deck-the-halls'],bgm=new Audio();bgm.loop=true;bgm.preload='auto';bgm.volume=.8;bgm.t0=0;
 /* 放不出来就把按钮收掉，不摆一个没用的 */
-const noBgm=()=>{$('mute').style.display='none'};bgm.addEventListener('error',noBgm);if(!mute)bgm.src=`music/${MUS[song]}.mp3`;
-const play=()=>{if(mute){bgm.pause();return}const f=`music/${MUS[song]}.mp3`;if(!bgm.src.endsWith(f))bgm.src=f;if(!bgm.t0)bgm.t0=performance.now();bgm.play()?.catch(e=>{if(e.name==='NotSupportedError')noBgm();else if(e.name==='NotAllowedError')bgm.t0=0})};
+const noBgm=()=>{$('mute').style.display='none'};bgm.addEventListener('error',noBgm);/* 网慢的时候让主程序先走，屋子搭好了再下音乐 */addEventListener('w3',()=>{if(!mute&&!bgm.getAttribute('src'))bgm.src=`music/${MUS[song]}.mp3`});
+const play=()=>{if(mute){bgm.pause();return}const f=`music/${MUS[song]}.mp3`;if(!bgm.src.endsWith(f))bgm.src=f;if(!bgm.t0)bgm.t0=performance.now();bgm.play()?.then(()=>{if(!play.told){play.told=1;/* 头一回响起来，告诉人家能换 */say1('♪ '+SONGS[song][0]+'，点音符能换歌',5200)}}).catch(e=>{if(e.name==='NotSupportedError')noBgm();else if(e.name==='NotAllowedError')bgm.t0=0})};
+let tt;const say1=(t,ms)=>{const e=$('tune');e.textContent=t;e.className='on';clearTimeout(tt);tt=setTimeout(()=>e.className='',ms)};
 const wake=()=>{if(!ac)try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(document.hidden)return;if(ac&&ac.state!=='running')ac.resume().catch(()=>{});if(!mute&&bgm.paused)play()};
 /* 手机上只有抬手那一下才准出声 */
 for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,wake,true);
@@ -193,9 +210,10 @@ const crack=()=>{noise(.09,1.1,3200);setTimeout(()=>noise(.05,.7,5200),50)};
 /* 八音盒。[歌名, 一拍几秒, 一小节几拍, 弱起几拍, 旋律, 每小节的和弦]。旋律：音名+八度+拍数，都是没有版权的老曲子 */
 const SONGS=[['平安夜',.78,3,0,'D5:1.5 E5:.5 D5:1 B4:3 D5:1.5 E5:.5 D5:1 B4:3 A5:2 A5:1 F5:3 G5:2 G5:1 D5:3 E5:2 E5:1 G5:1.5 F5:.5 E5:1 D5:1.5 E5:.5 D5:1 B4:3 E5:2 E5:1 G5:1.5 F5:.5 E5:1 D5:1.5 E5:.5 D5:1 B4:3 A5:2 A5:1 C6:1.5 A5:.5 F5:1 G5:3 B5:3 G5:1 D5:1 B4:1 D5:1.5 C5:.5 A4:1 G4:6','G G G G D D G G C C G G C C G G D D G G G D G G'],
 ['We Wish You a Merry Christmas',.62,3,1,'D5:1 G5:1 G5:.5 A5:.5 G5:.5 F5:.5 E5:1 E5:1 E5:1 A5:1 A5:.5 B5:.5 A5:.5 G5:.5 F5:1 D5:1 D5:1 B5:1 B5:.5 C6:.5 B5:.5 A5:.5 G5:1 E5:1 D5:.5 D5:.5 E5:1 A5:1 F5:1 G5:2 D5:1 G5:1 G5:1 G5:1 F5:2 F5:1 G5:1 F5:1 E5:1 D5:2 A5:1 B5:1 A5:1 G5:1 D6:1 D5:1 D5:.5 D5:.5 E5:1 A5:1 F5:1 G5:2','G C A D B e C G G D A D G D C G'],
-['Jingle Bells',.56,4,0,'B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 B5:1 A5:1 A5:1 B5:1 A5:2 D6:2 B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 D6:1 D6:1 C6:1 A5:1 G5:4','G G G G C G A D G G G G C G D G']];
-/* G 大调：F 都是升 F */
-const SEMI={C:0,D:2,E:4,F:6,G:7,A:9,B:11},hz=(n,o)=>440*2**((SEMI[n]+(o-4)*12-9)/12);
+['Jingle Bells',.56,4,0,'B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 B5:1 A5:1 A5:1 B5:1 A5:2 D6:2 B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 D6:1 D6:1 C6:1 A5:1 G5:4','G G G G C G A D G G G G C G D G'],
+['Deck the Halls',.34,2,0,'D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 A5:.5 B5:.5 C6:.5 A5:.5 B5:1.5 A5:.5 G5:1 F5:1 G5:2 D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 A5:.5 B5:.5 C6:.5 A5:.5 B5:1.5 A5:.5 G5:1 F5:1 G5:2 A5:1.5 B5:.5 C6:1 A5:1 B5:1.5 C6:.5 D6:1 A5:1 B5:.5 c6:.5 D6:1 E6:.5 F6:.5 G6:1 F6:1 E6:1 D6:2 D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 E6:.5 E6:.5 E6:.5 E6:.5 D6:1.5 C6:.5 B5:1 A5:1 G5:2','G G G G D G D G G G G G D G D G D D G D G A A D G G G G C G D G',1]];
+/* G 大调：F 都是升 F，小写的 c 是升 C */
+const SEMI={c:1,C:0,D:2,E:4,F:6,G:7,A:9,B:11},hz=(n,o)=>440*2**((SEMI[n]+(o-4)*12-9)/12);
 const CHORD={G:[196,293.66,392],C:[261.63,329.63,392],D:[146.83,293.66,369.99],A:[220,277.18,329.63],B:[246.94,311.13,369.99],e:[164.81,246.94,392]};
 /* 一声「叮」：几个泛音，高的先散 */
 const ding=(x,to,f,t,v)=>{for(const[m,a,d]of[[1,1,2.6],[2,.22,1.5],[4,.16,.7],[6.3,.05,.22]]){const o=x.createOscillator(),g=x.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(to);o.start(t);o.stop(t+d+.02)}};
@@ -454,10 +472,10 @@ function backdrop(st,words=true){const a=document.createElement('canvas');a.widt
   if(words){word(c,st,0);word(c,st,1)}
   return a}
 const five=t=>{const a=[...t];if(a.length<=5)return[t];const k=a.length>8?4:Math.ceil(a.length/2);return[a.slice(0,k).join(''),a.slice(k,k+5).join('')+(a.length>k+5?'…':'')]};
-/* 海报上写哪句：恋人标过的先用；没标，挑纸条里靠后的一整句；也可以自己换、自己写 */
+/* 海报上写哪句：TA标过的先用；没标，挑纸条里靠后的一整句；也可以自己换、自己写 */
 const sents=t=>(t||'').split(/\n+/).flatMap(l=>l.match(/[^。！？!?…]+[。！？!?…]*[」』”’）)]*/g)||[]).map(v=>v.trim()).filter(Boolean),count=t=>[...t].length;
-const verdict=()=>G.gift?'':`${me()}${WHO[G.mine]||'的心思，谁也猜不着'}\n${ta()}${HIS[taFill().i]||HIS[-1]}`;
-const sayOf=()=>{const n=demo?'':L().纸条||'',m=demo?[]:L().摘||[];if(m.length){const j=m.join(' ');return count(j)<=44?j:m[0]}if(!n)return verdict();const a=sents(n),b=a.filter(v=>count(v)>7&&count(v)<41);return b.at(-1)||a.sort((x,y)=>count(y)-count(x))[0]||n};
+const verdict=()=>G.gift?'':`${me()}${WHO[G.mine]||'的心思，谁也猜不着'}\n${ta()}${/朋友|家人/.test(rel())&&HIS2[taFill().i]||HIS[taFill().i]||HIS[-1]}`;
+const sayOf=()=>{const n=demo?'':L().纸条||'',m=demo?[]:L().摘||[];if(m.length){const j=m.join(' ');if(count(j)<=44)return j;if(count(m[0])<=44)return m[0]}if(!n&&!m.length)return verdict();const a=sents(m[0]||n),b=a.filter(v=>count(v)>7&&count(v)<41);return b.at(-1)||a.sort((x,y)=>count(y)-count(x))[0]||n};
 const says=()=>{const o=[],put=(k,t)=>{if(t&&!o.some(q=>q[1]===t))o.push([k,t])};if(!demo){for(const t of L().摘||[])put(tb()+'挑的',t);for(const t of sents(L().纸条))if(count(t)>3&&count(t)<57)put('纸条里的',t)}for(const k of new Set(G.heard||G.back?.heard||[]))put(tb()+'在旁边说的',((G.gift?letter:L())[k]||'').trim().slice(0,56));put('判词',verdict());return o};
 function picture(st=0){const w=PW,h=PHH,cv0=document.createElement('canvas');cv0.width=w*PK;cv0.height=h*PK;const c=cv0.getContext('2d');c.setTransform(PK,0,0,PK,0,0);const q=LOOK[st],ap=G.kind==='apple',Q=shotC.pts;c.drawImage(backdrop(st),0,0,w,h);c.drawImage(shotC.c,0,60,w,520);word(c,st,0);word(c,st,1)
   const sh=(n)=>[...n].length<=3?n:'',mn=sh(me())||'我',tn=sh(ta())||'TA',own=v=>G.gift?tn+'配的':mn+v,his=v=>G.gift?tn+'淋的':tn+v;
@@ -511,16 +529,16 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.12,(now-last
   if(scene==='coat'){G.rot+=G.vr*dt;G.vr*=G.hold?.9**(dt*60):.95**(dt*60);G.pour=lerp(G.pour,G.hold?1:0,.18);
     if(G.hold&&!G.coated){const mid=(((Math.PI/2+G.rot)/(Math.PI*2)*40)%40+40)%40;for(let i=0;i<40;i++){let d=Math.abs(i-mid);d=Math.min(d,40-d);if(d<5.5)G.coat[i]=Math.min(1.7,G.coat[i]+dt*1.25*(1-d/6))}
       const f=G.coat.reduce((a,v)=>a+clamp(v/.8),0)/40,b=$('cb');if(b)b.style.width=f*100+'%';if(f>.985)doneCoat()}}
-  if(scene==='kiss'){G.kiss=G.hold?Math.min(1,G.kiss+dt/1.15):Math.max(0,G.kiss-dt/.35);if(G.hold&&G.kiss>=1){G.hold=false;kissed()}const e=G.kiss*G.kiss*(3-2*G.kiss);$('lt').style.height=$('lb').style.height=e*54+'%';$('lt').style.visibility=e>.004?'visible':'hidden'}
+  if(scene==='kiss'){G.kiss=G.hold?Math.min(1,G.kiss+dt/1.15):Math.max(0,G.kiss-dt/.35);if(G.hold&&G.kiss>=1){G.hold=false;kissed()}const e=/掌|手/.test(act())?0:G.kiss*G.kiss*(3-2*G.kiss);$('lt').style.height=$('lb').style.height=e*54+'%';$('lt').style.visibility=e>.004?'visible':'hidden'}
   if(G.pop<1){G.pop=Math.min(1,G.pop+dt*1.6)}
-  W3.frame(dt);
+  try{W3.frame(dt)}catch(x){if(!frame.n)console.error(x);frame.n=(frame.n|0)+1}
   cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);if(!still&&scene!=='card')for(const f of flakes.slice(0,16)){const p=(f.y+T*.035*f.s)%1.06;cx.globalAlpha=.55*f.s;cx.fillStyle='#fff';cx.beginPath();cx.arc((f.x+Math.sin(T*.4+f.a)*.02)*W,p*H-10,(1.4+f.s*2.2)*U,0,7);cx.fill()}
   /* 窗外下着的雪：只落在玻璃后面，走到糖那儿就没进去了 */
   if(!still&&!/card|boil|cut/.test(scene)){const u=Math.min(W/390,H/760),x0=W/2-95*u,x1=W/2+95*u,y0=H*.075+9*u,y1=H*.5-7*u,b=W3.box();cx.save();cx.beginPath();cx.moveTo(x0,y1);cx.lineTo(x0,y0+64*u);cx.bezierCurveTo(x0,y0+8*u,W/2-56*u,y0,W/2,y0);cx.bezierCurveTo(W/2+56*u,y0,x1,y0+8*u,x1,y0+64*u);cx.lineTo(x1,y1);cx.clip();cx.fillStyle='#fff';for(const f of nights){const y=y0+((f.y+T*.055*f.s)%1)*(y1-y0),x=x0+(((f.x+Math.sin(T*.5+f.a)*.03+T*.006*f.s)%1+1)%1)*(x1-x0),d=x>b[0]&&x<b[1]?clamp((b[2]-y)/14):1;if(!d)continue;cx.globalAlpha=(.45+f.s*.4)*d;cx.beginPath();cx.arc(x,y,(.8+f.s*1.5)*u,0,7);cx.fill()}cx.restore();cx.globalAlpha=1}
   {cx.globalAlpha=1;const[y,k]=W3.hang(),s=k*HK,e=G.pop,pop=e<1?1+2.7*(e-1)**3+1.7*(e-1)**2:1;if(scene!=='card'&&y>-170*s)mistletoe(cx,W/2,y,s,mem.kisses+6,pop,still?0:Math.sin(T*.9)*.012+(scene==='kiss'&&G.hold?Math.sin(T*3)*.03:0))}
   bits=bits.filter(b=>(b.l-=dt*.9)>0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.09;cx.globalAlpha=clamp(b.l);cx.fillStyle=b.c;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()}cx.globalAlpha=1}
 /* 屋子还是水彩画的，画完虚一下，当远处的景 */
-function size(){if(bg&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&Math.abs(cv.clientWidth-W)<2)return;const w=cv.clientWidth||390,h=cv.clientHeight||760;if(bg&&w===W&&h===H)return;SP.clear();/* 手机屏有多细就画多细，只给特别大的屏幕封个顶 */D=Math.min(3,devicePixelRatio||1,Math.max(1,Math.sqrt(3.6e6/(w*h))));W=w;H=h;U=Math.min(W/390,H/760);fx.width=W*D;fx.height=H*D;/* 照屏幕的精细度画，只虚一点点，糖在前面才站得出来 */
+function size(all){if(all!==1&&bg&&/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')&&Math.abs(cv.clientWidth-W)<2)return;const w=cv.clientWidth||390,h=cv.clientHeight||760;if(all!==1&&bg&&w===W&&h===H)return;SP.clear();/* 手机屏有多细就画多细，只给特别大的屏幕封个顶 */D=Math.min(W3.lite?2:3,devicePixelRatio||1,Math.max(1,Math.sqrt(3.6e6/(w*h))));W=w;H=h;U=Math.min(W/390,H/760);fx.width=W*D;fx.height=H*D;/* 照屏幕的精细度画，只虚一点点，糖在前面才站得出来 */
   const a=document.createElement('canvas'),b=document.createElement('canvas');for(const q of[a,b]){q.width=Math.round(W*D);q.height=Math.round(H*D)}const c=a.getContext('2d'),d=b.getContext('2d');c.setTransform(D,0,0,D,0,0);drawBG(c,W,H);for(let i=0;i<7;i++){const t=i*2.4,q=.3*D*Math.sqrt(i/7);d.globalAlpha=1/(i+1);d.drawImage(a,Math.cos(t)*q,Math.sin(t)*q)}d.globalAlpha=.13;d.fillStyle='#fffaf6';d.fillRect(0,0,b.width,b.height);bg=b;W3.size(W,H,bg)}
 
 /* ───────── 界面 ───────── */
@@ -531,7 +549,7 @@ let bt=0;const talk=(key,t=(L()[key]||'').trim())=>{if(t&&!G.gift)(G.heard||=[])
 const copy=async(text,btn,ok)=>{let done=false;try{await navigator.clipboard.writeText(text);done=true}catch(e){const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();try{done=document.execCommand('copy')}catch(_){}a.remove()}
   if(done){const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=ok;setTimeout(()=>btn.textContent=o,2200)}else{let a=$('manual');if(!a){a=document.createElement('textarea');a.id='manual';a.rows=6;a.readOnly=true;btn.after(a)}a.value=text;a.focus();a.select()}};
 const invite=()=>`平安夜到了，我想跟你一起做一颗糖。
-有个小游戏叫《槲寄生下的苹果糖》，能做切块装杯的苹果糖，也能做水果圣诞树。每一步你都在旁边说话，那些话要你先写好，我做到哪儿听到哪儿。我是${me()}，你是${ta()}。
+有个小游戏叫《槲寄生下的苹果糖》，能做切块装杯的苹果糖，也能做水果圣诞树。每一步你都在旁边说话，那些话要你先写好，我做到哪儿听到哪儿。我是${me()}，你是${ta()}${rel()?`，我的${rel()}`:''}。
 
 照下面的格式写，整段放进一个代码块里，我点复制，保证不偷看：
 
@@ -556,8 +574,8 @@ const invite=()=>`平安夜到了，我想跟你一起做一颗糖。
 我来淋：（轮到你淋酱，杯子上你从奶油尖往下淋，树上你绕三圈花边）
 摆东西：（我一样一样往上摆果子、撒糖珠）
 系缎带：（你来收尾，系蝴蝶结，树的话再放上星星）
-亲亲：（槲寄生底下，亲到了）
-再亲：（我又亲了一次）
+槲寄生：（做好了，我们站到槲寄生底下。${rel()&&rel()!=='恋人'?`老规矩是亲一口，${acts().join('、')}都算数，我当场挑一样，你这句别写死是哪一样`:'老规矩，亲到了'}）
+再来一次：（我赖着不走，又来了一次）
 咬开：（我要吃第一口了）
 纸条：（压在最底下的小纸条，吃到最后才看得到。最想跟我说的写在这儿，可以长一点。里头挑一句印在海报上，前后各加两个星号，**像这样**，三十个字以内。我拆信的时候看不见星号）
 【你做给我的】
@@ -574,38 +592,54 @@ const invite=()=>`平安夜到了，我想跟你一起做一颗糖。
 
 括号里是说明，换成你自己的话。用你平时跟我说话的样子写，动笔前先想一件只有我们俩有的事，整张糖纸从那件事里长出来，前后要接得上，别写贺卡上的套话。除了纸条和为什么，每句三十个字以内。代码块外面别提你写了什么，留给我自己拆。
 要是你能运行代码，可以把【糖纸】到【完】整段用 UTF-8 编成 base64，只给我一行「密封：」加编码，我就真的偷看不了。不能运行代码就直接写，别硬编。`;
-/* TA 们写糖纸的样子五花八门：带编号的、加粗的、把名目框起来的、外头又裹一层引号的，都认 */
-const field=a=>new RegExp('^[\\s*\\-#>•·\\d.、)）`]*(?:【|\\[)?[\\s*`]*('+[...a].sort((x,y)=>y.length-x.length).join('|')+')[\\s*`]*(?:(?:】|\\])[\\s*`]*[:：]?|[:：])[\\s*`]*(.*)$'),
-  RX=field([...LINES,'果核','猜馅','馅','挤酱','我来挤','奶油']),RG=field(['样子','果子','两样馅','馅','顶','裱花头','淋酱','撒','缎带颜色','缎带','名字','为什么']);
+/* TA 们写糖纸的样子五花八门：带编号的、加粗的、前头带表情的、排成表格的、写繁体的、外头又裹一层引号的，都认 */
+const SIM=((a,b)=>Object.fromEntries([...a].map((c,i)=>[c,[...b][i]])))('鹽醬釀熱紅開藍顆煉奧蓋針綠愛堅圓細齒葉蘋黃異餅聖誕樹蘆緞帶頂擺樣場鍋塊擠沒來東親紙條頭顏為爲麼麽給繫薑鹹','盐酱酿热红开蓝颗炼奥盖针绿爱坚圆细齿叶苹黄异饼圣诞树芦缎带顶摆样场锅块挤没来东亲纸条头颜为为么么给系姜咸'),simp=t=>t.replace(/[\u3400-\u9fff]/g,c=>SIM[c]||c),pickT=t=>simp(t).replace(/起司|芝士|乳酪/g,'奶酪');
+const OPT=/^(淋酱|撒|缎带|猜顶|摆一样|样子|果子|两样馅|馅|顶|裱花头|缎带颜色)$/,GN=['样子','果子','两样馅','馅','顶','裱花头','淋酱','撒','缎带颜色','缎带','名字','为什么'],LN=[...LINES,'亲亲','再亲','果核','猜馅','馅','挤酱','我来挤','奶油'];
+const names=a=>[...a].sort((x,y)=>y.length-x.length).join('|'),PRE='^[^\\p{L}【\\[“”"「」『（(]{0,14}',
+  field=a=>new RegExp(PRE+'(?:【|\\[)?[\\s*`]*('+names(a)+')[\\s*`]*(?:(?:】|\\])[\\s*`]*[:：]?|[:：])[\\s*`]*(.*)$','u'),
+  /* 前一种一条都认不出来，才用宽的这种：没有冒号，用横杠、破折号、换行隔开的 */
+  loose=a=>new RegExp('^[^\\p{L}【\\[]{0,14}(?:【|\\[)?[\\s*`]*('+names(a)+')[\\s*`"”】\\]]*(?:[:：=]|\\s*[-–—]+|\\t|\\s|→|$)[\\s*`"“]*(.*)$','u'),
+  RX=field(LN),RG=field(GN),LX=loose(LN),LG=loose(GN);
+/* 先抹平：看不见的字符、网页的换行、引用的尖括号、表格的竖线 */
+const tidy=t=>t.replace(/\r/g,'').replace(/[\u200b\u200e\u200f\u2060\ufeff]/g,'').replace(/\u00a0|&nbsp;/g,' ').replace(/[ \t]*<br\s*\/?>[ \t]*\n?/gi,'\n').split('\n').map(l=>{l=l.replace(/^\s*(?:>\s?)+/,'');const c=l.match(/^\s*\|(.+)\|\s*$/);if(!c)return l;const q=c[1].split('|').map(x=>x.trim());return q.every(x=>/^:?-+:?$/.test(x))?'':q.length>1?q[0].replace(/[*`:：\s]+$/,'').replace(/^[*`\s]+/,'')+'：'+q.slice(1).join(' '):q[0]}).join('\n');
+/* 全挤成一行的，在每个名目前头断开 */
+const split=t=>t.replace(new RegExp('[\\s,{]+(?=[*`"]*(?:'+names([...LN,...GN])+')[*`"]*\\s*[:：])','g'),'\n').replace(/\s*(【(?:糖纸|完|.{0,2}做给.{0,2}的)】)\s*/g,'\n$1\n');
 const bare=t=>{t=t.trim().replace(/[*`\s]+$/,'');for(const q of['“”','「」','""','『』','（）','()'])if(t.length>2&&t[0]===q[0]&&t.at(-1)===q[1]&&!t.slice(1,-1).includes(q[0]))t=t.slice(1,-1).trim();return t};
 const unseal=b=>{b=b.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');if(b.length%4===1)return null;try{const t=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b+'='.repeat((4-b.length%4)%4)),c=>c.charCodeAt(0)));return/[:：【]/.test(t)?t:null}catch(e){return null}};
-/* 信里用两个星号夹住的，是恋人挑来印在海报上的那一句。拆信的时候星号不显示 */
+/* TA 是照着编码一个字一个字抄过来的，两千多个字里抄丢、抄错一个，后头就全乱了。从断口往后挪几格，找到能接着念的地方，只丢那几个字 */
+const BAD=/[^\n\x20-\x7e\u00a0-\u024f\u2000-\u27bf\u2b00-\u2bff\u3000-\u30ff\u3400-\u9fff\ufe00-\ufe0f\uff00-\uffef\ud83c-\ud83e\udc00-\udfff]/;
+const rescue=b=>{b=b.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/').replace(/=/g,'');
+  const run=(i,k)=>{const n=(b.length-i)>>2,u=Uint8Array.from(atob(b.substr(i,n*4)),c=>c.charCodeAt(0)).subarray(k),t=new TextDecoder().decode(u),m=t.search(BAD);return{t:m<0?t:t.slice(0,m),all:m<0,k,n:i+Math.floor((k+new TextEncoder().encode(m<0?t:t.slice(0,m)).length)/3)*4}};
+  let q=run(0,0),o=q.t,g=0;if(q.t.length<8)return null;while(!q.all&&g++<12){let z=null;for(let j=q.n;j<Math.min(q.n+160,b.length-12)&&!z;j++)for(const k of[0,1,2]){const v=run(j,k);if(v.t.length>=(v.all?4:9)&&(!z||v.t.length>z.t.length))z=v}if(!z){o+='\ufffd';break}o+='\ufffd'+z.t;q=z}
+  return/[:：【]/.test(o)?o.replace(/[^。！？!?，,\n：:]*\ufffd[^。！？!?，,\n]*[。！？!?，,]?/g,'').replace(/[，,]$/gm,'。'):null};
+/* 信里用两个星号夹住的，是TA挑来印在海报上的那一句。拆信的时候星号不显示 */
 const marks=t=>{const p=[];t=t.trim().replace(/[`\s]+$/,'').replace(/＊/g,'*').replace(/\*{2,}/g,'**').replace(/\*\*([\s\S]+?)\*\*/g,(_,a)=>{if(a.trim())p.push(a.trim());return a}).replace(/\*\*/g,'');return[bare(t),p]};
-const readOne=(s,tpl)=>{const o={},g={};let k='',to=o;for(const l of s.split('\n')){if(/^\s*```/.test(l))continue;if(/^[\s*#`]*【.{0,2}做给.{0,2}的】/.test(l)){to=g;k='';continue}const q=l.match(to===g?RG:RX);if(q){k=to===g&&/馅/.test(q[1])?'馅':OLD[q[1]]||q[1];/* 把邀请原样贴回来的，括号里的说明不算 */if(/^（/.test(q[2])&&tpl.includes(q[2].trim())){k='';continue}/* 开头那对星号要是属于正文的，还给它 */if(/^(纸条|果核|为什么)$/.test(q[1])&&q[2]&&(l.slice(0,l.length-q[2].length).match(/\*\*/g)||[]).length%2)q[2]='**'+q[2];to[k]=q[2]}else if(k)to[k]+='\n'+l}return[o,g]};
-function parse(raw){let s=(raw||'').replace(/\r/g,'');const m=s.match(/密封[\s*`_]*[:：][\s*`_]*([A-Za-z0-9+/=_\-\s]+)/),one=!m&&/^[\s`]*([A-Za-z0-9+/=_\-\s]{80,})[\s`]*$/.exec(s),b=(m||one)?.[1];
-  if(b){const t=unseal(b)||unseal(b.trim().split(/\s/)[0]);if(t)s=t;else if(!/【糖纸】/.test(s))return{bad:'这张密封的糖纸拆不开，多半是没复制全，或者编码写错了。让TA不密封，直接写一遍就好。'}}
+const readOne=(s,tpl,wide)=>{const o={},g={};let k='',to=o;for(let l of s.split('\n')){if(wide&&/^\s*[{,]?\s*"/.test(l))l=l.replace(/"?\s*[,}]*\s*$/,'');if(/^\s*```/.test(l))continue;let ls=simp(l);if(/^[^\p{L}【]*【.{0,2}做给.{0,2}的】/u.test(ls)){to=g;k='';continue}const z=ls.indexOf('【完】');if(z>=0){if(Object.keys(o).length+Object.keys(g).length>2)s='';l=l.slice(0,z);ls=ls.slice(0,z)}const q=ls.match(to===g?(wide?LG:RG):(wide?LX:RX));if(q){let v=l.slice(l.length-q[2].length);k=to===g&&/馅/.test(q[1])?'馅':OLD[q[1]]||q[1];/* 把邀请原样贴回来的，括号里的说明不算 */if(/^（/.test(v)&&tpl.includes(v.trim())){k='';if(!s)break;continue}/* 开头那对星号要是属于正文的，还给它；整行一起加粗的不算 */const st=l.slice(0,l.length-q[2].length);if(/^(纸条|果核|为什么)$/.test(q[1])&&v&&(st.match(/\*\*/g)||[]).length%2){if(/\*\*[\s`]*$/.test(st))v='**'+v;else v=v.replace(/\*\*\s*$/,'')}to[k]=OPT.test(k)?pickT(v):v}else if(k)to[k]+='\n'+l;if(!s)break}return[o,g]};
+function parse(raw){let s=tidy(raw||''),cut=0,nick=0;const m=s.match(/密封[\s*`_]*[:：][\s*`_]*([A-Za-z0-9+/=_\-\s]+)/),one=!m&&/^[\s`]*([A-Za-z0-9+/=_\-\s]{80,})[\s`]*$/.exec(s),b=(m||one)?.[1];
+  if(b){let t=unseal(b)||unseal(b.trim().split(/\s/)[0]),hurt=0;if(!t){t=rescue(b.trim());hurt=!!t}if(t){s=tidy(t);nick=hurt;cut=!/【完】/.test(simp(s))}else if(!/【糖[纸紙]】/.test(s))return{bad:'这张密封的糖纸拆不开，多半是没复制全，或者编码写错了。让TA不密封，直接写一遍就好。'}}
   /* 「糖纸」两个字可能出现好几回，挑写得最全的那一段 */
-  const tpl=invite(),al=[];for(let a=s.indexOf('【糖纸】');a>=0;a=s.indexOf('【糖纸】',a+1)){const z=s.indexOf('【完】',a);al.push(s.slice(a+4,z<0?undefined:z))}al.push(s);let o={},g={},bn=0;for(const v of al){const q=readOne(v,tpl),n=Object.keys(q[0]).length;if(n>bn||(n===bn&&n&&v!==s)){bn=n;[o,g]=q}}
+  const tpl=invite();let o={},g={},bn=0;for(const wide of[0,1]){if(wide){if(bn>4)break;s=split(s)}const al=[];for(const m of s.matchAll(/【糖[纸紙]】/g)){const a=m.index,z=s.indexOf('【完】',a);al.push(s.slice(a+4,z<0?undefined:z+3))}al.push(s);for(const v of al){const q=readOne(v,tpl,wide),n=Object.keys(q[0]).length;if(n>bn||(n===bn&&n&&v!==s)){bn=n;[o,g]=q}}}
   for(const t of[o,g]){let mk=[];for(const i in t){if(i==='纸条'||i==='为什么'){const[v,p]=marks(t[i]);t[i]=v.slice(0,1500);mk=p.map(a=>a.slice(0,200))}else t[i]=bare(t[i]).slice(0,200);if(!t[i])delete t[i]}if(mk.length)t.摘=mk}
-  if(!Object.keys(o).length)return{bad:'没找到糖纸。要从【糖纸】一直复制到【完】。封好的那种，从「密封：」开始整串复制。'};if(g.果子||g.顶||g.馅||g.为什么)o.gift=g;return{o,miss:KEYS.filter(i=>!o[i])}}
+  if(!Object.keys(o).length)return{bad:'没找到糖纸。要从【糖纸】一直复制到【完】。封好的那种，从「密封：」开始整串复制。'};if(g.果子||g.顶||g.馅||g.为什么)o.gift=g;return{o,miss:[...KEYS.filter(i=>!o[i]),...(cut?['最后那一截']:nick?['路上磕掉的几个字']:[])]}}
 /* 后半张：TA 配的那一颗 */
 const giftG=g=>{const w=t=>(t||'').split(/[、,，\s/]+/),pick=(T,t)=>T.map((f,i)=>[(t||'').indexOf(f[0]),i]).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),q=fresh(),old=w(g.馅).map(findSauce).filter(i=>i>=0),b=pick(BALL,g.果子),a=pick(APPLE,g.果子),m=findSauce(g.顶);q.kind=/树|葫芦/.test(g.样子||'')||(b.length&&!a.length)?'tree':'apple';q.apple=a[0]??0;q.rows=b.slice(0,5);if(!q.rows.length)q.rows=[1,0,3];q.mine=m>=0?m:old[0]??12;q.gift=1;q.tip=Math.max(0,TIPN.findLastIndex(t=>(g.裱花头||'').includes(t)));q.gl={淋酱:g.淋酱||nameOf(old[1]??old[0]??1),撒:g.撒,缎带:g.缎带,糖名:g.名字,纸条:g.为什么,摘:g.摘};q.fire='good';q.gloss=100;q.coated=true;q.coat.fill(1);q.heat=HOT;q.two=1;return q};
 const BITS=['草莓','蓝莓','冬青','肉桂棒','金星星','雪花饼','姜饼人','糖珠'],pickBit=()=>{const t=L().摆一样||'';return BITS.findIndex(b=>t.includes(b))};
 
 const S={
-title(){G=fresh();G.coat.fill(1);G.heat=HOT;G.mine=12;G.fire='good';letter=DEMO;$('bub').className='';G.pop=1;show(`<h1>槲寄生下的苹果糖</h1><p>平安夜，跟你的恋人一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，槲寄生底下要亲一口。</p><button class="wide" id="go">系围裙</button><button class="wide quiet" id="sh">图鉴 ${(mem.dex||[]).length} / ${DEX.length}</button>`);on('go',()=>go('letter'));on('sh',()=>go('shelf'))},
+title(){G=fresh();G.coat.fill(1);G.heat=HOT;G.mine=12;G.fire='good';letter=DEMO;$('bub').className='';G.pop=1;show(`<h1>槲寄生下的苹果糖</h1><p>平安夜，跟你心里要紧的那个人一起做一颗糖。你挤顶，TA淋酱，纸条藏在里面，做好了，槲寄生底下见。</p><button class="wide" id="go">系围裙</button><button class="wide quiet" id="sh">图鉴 ${(mem.dex||[]).length} / ${DEX.length}</button>`);on('go',()=>go('letter'));on('sh',()=>go('shelf'))},
 shelf(){const s=mem.shelf||[],got=new Set(mem.dex||[]);show(`<h2>图鉴</h2><p class="big" id="dt"></p>${s.length?`<div class="shelf">${s.map((q,i)=>`<button data-i="${i}"><img alt="" src="${q.d}"><span></span></button>`).join('')}</div>`:''}<div class="dex">${DEX.map((k,i)=>{const[a,b]=k.split('-').map(Number),cap=CAPS.includes(a)&&POUR.includes(b)?[a,b]:[b,a],g=got.has(i+1);return`<button data-k="${i}" class="${g?'':'un'}" aria-pressed="false"><i style="background:linear-gradient(${colOf(cap[1])} 46%,${colOf(cap[0])} 54%)"></i>${g?NAMES[k]:'？？？'}</button>`}).join('')}</div><button class="wide" id="bk">回去</button>`);
   $('dt').textContent=got.size?`做出来 ${got.size} 种，还有 ${DEX.length-got.size} 种没见过。点一格，看它要什么。`:`一共 ${DEX.length} 种，每一种都有名字。点一格，看它要什么。`;
   panel.querySelectorAll('.dex button').forEach((b,i)=>b.addEventListener('click',()=>{panel.querySelector('.dex [aria-pressed=true]')?.setAttribute('aria-pressed',false);b.setAttribute('aria-pressed',true);const[x,y]=DEX[i].split('-').map(Number);$('dt').textContent=`第 ${i+1} 种${got.has(i+1)?`「${NAMES[DEX[i]]}」`:''}：${x===y?'两个人都选'+nameOf(x):nameOf(x)+'配'+nameOf(y)}`;panel.scrollTo({top:0,behavior:still?'auto':'smooth'})}));
   panel.querySelectorAll('.shelf button').forEach((b,i)=>{b.querySelector('span').textContent=s[i].t;b.addEventListener('click',()=>{show('<img class="card" alt="做过的糖" id="im"><p>长按图片保存。</p><button class="wide" id="bk">回图鉴</button>');$('im').src=s[i].d;on('bk',()=>go('shelf'))})});const fr=S.from;if(fr)$('bk').textContent='回到海报';on('bk',()=>{S.from='';go(fr||'title')})},
 letter(){const k=G;G=fresh();G.coat.fill(1);G.mine=12;show(`<h2>先跟TA要一张糖纸</h2>
 <div class="row"><label for="me">你叫<input id="me" type="text" maxlength="12" placeholder="你的名字" autocomplete="off"></label><label for="ta">TA叫<input id="ta" type="text" maxlength="12" placeholder="TA的名字" autocomplete="off"></label></div>
+<div class="chips mini" id="rl" role="group" aria-label="TA是你的什么人">${Object.keys(KISS).map(k=>`<button data-k="${k}" aria-pressed="${rel()===k}">${k}</button>`).join('')}</div>
 <p>把邀请发给TA，TA会偷偷选好要淋的酱，写好纸条。</p><button class="wide" id="cp">复制邀请</button>
 <label for="lt2">TA回的糖纸贴在这里，不许偷看<textarea id="lt2" rows="3" placeholder="【糖纸】……【完】&#10;或者封好的一串：密封：……"></textarea></label>
 <p id="status" role="status"></p><button class="wide" id="ok">收好糖纸，开始做</button><button class="wide quiet" id="try">糖纸还没来，先试玩</button>`);
   $('me').value=mem.me||'';$('ta').value=mem.ta||'';$('lt2').value=mem.raw||'';
   for(const k of['me','ta'])$(k).addEventListener('input',e=>{mem[k]=e.target.value.trim();save()});$('lt2').addEventListener('input',e=>{mem.raw=e.target.value;save();$('status').textContent='';okd=''});
-  let okd='';on('cp',e=>copy(invite(),e.target,'复制好了，去发给TA'));
+  panel.querySelectorAll('#rl button').forEach(b=>b.addEventListener('click',()=>{mem.rel=mem.rel===b.dataset.k?'':b.dataset.k;save();panel.querySelectorAll('#rl button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===mem.rel))}));let okd='';on('cp',e=>copy(invite(),e.target,'复制好了，去发给TA'));
   on('ok',()=>{const r=parse($('lt2').value);if(r.bad){$('status').textContent=r.bad;return}if(r.miss.length&&!okd){okd=1;$('status').textContent='糖纸上少了'+r.miss.map(i=>'「'+i+'」').join('')+'。可以让TA补上，也可以再点一次直接开始。';return}letter=r.o;demo=false;go('fruit')});
   on('try',()=>{letter=DEMO;demo=true;go('fruit')})},
 fruit(){G=fresh();talk('开场');show(`<h2>今晚做哪一种</h2><div class="row"><button id="k0">苹果糖</button><button id="k1" class="quiet">水果圣诞树</button></div><div id="pick"></div><p id="how" role="status"></p><button class="wide" id="ok">就它了</button>`);
@@ -619,7 +653,7 @@ boil(){G.heat=0;G.stir=0;G.fire='';G.boiling=false;G.bz=-1;show(`<h2>熬糖</h2>
   on('f',()=>{if(G.boiling)offFire();else{G.boiling=true;G.bt=performance.now();talk('熬糖');$('f').textContent='关火';$('f').className='wide quiet';noise(.3,.3,900);const b=document.createElement('button');b.className='wide quiet';b.id='hp';b.textContent=tb()+'来搅';$('f').before(b);helper()}})},
 coat(){G.coat=new Float32Array(40);G.coated=false;G.rot=.35;talk('裹糖');show(`<h2>裹糖衣</h2><p>${tb()}拿勺子浇，你按住果子左右拖，让它慢慢转，糖衣一圈一圈裹匀。</p><div class="bar" role="progressbar" aria-label="糖衣"><i id="cb"></i></div>`)},
 deco(){if(G.two)place();else squeeze()},
-kiss(){show(`<h2>抬头，槲寄生</h2><p>${G.kind==='apple'?'槲寄生最爱长在苹果树上。苹果在底下，它在上头，本来就是一棵树上的。':'老规矩是亲一次摘一颗果子，摘光了就不许再亲。'}这一株，亲一次，长一颗。</p><button class="wide" id="k">按住，闭上眼睛</button>`);hold($('k'))},
+kiss(){show(`<h2>抬头，槲寄生</h2><p>${G.kind==='apple'?'槲寄生最爱长在苹果树上。苹果在底下，它在上头，本来就是一棵树上的。':'老规矩是亲一次摘一颗果子，摘光了就不许再亲。'}这一株反过来，来一次，长一颗。</p>${pickAct()}<button class="wide" id="k">${HOLD[act()]}</button>`);onAct();hold($('k'))},
 bite(){show(`<h2>开吃</h2><p>${G.kind==='tree'?'想从哪儿下嘴点哪儿，咬三口。':'三大口吃到底，底下有纸条。'}</p><button class="wide" id="b">咔嚓</button>`);if(!G.gift)talk('咬开');on('b',()=>bite())},
 card(){$('bub').className='';panel.innerHTML='';panel.classList.add('off');const gf=letter.gift&&!G.gift,app=$('app'),P=document.createElement('section');P.id='pos';P.setAttribute('aria-label','做好的糖，海报');
   P.innerHTML=`<canvas id="pb"></canvas><img id="im" alt="" hidden><canvas id="ps" aria-hidden="true"></canvas><p id="pw" role="status">包起来，扎上绳子…</p><div id="tl" role="status"></div>
@@ -631,7 +665,7 @@ ${gf?'<button id="gf" hidden></button>':''}<div id="bar" hidden><div class="row"
   const toast=t=>{$('tl').textContent=t;$('tl').className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>{if($('tl'))$('tl').className=''},3200)};
   /* 每一帧 */
   const tick=()=>{if(!P.isConnected)return;const now=performance.now()/1000;if(fin){const t=now-t0;if(t<FIN&&!P.done){const c=pb.getContext('2d');tf(c);drawFin(c,t,fin,view());if(t>1.75&&!P.s1){P.s1=1;noise(.7,.04,3800)}if(t>3.35&&!P.s2){P.s2=1;chime();buzz(18)}if(t>4.1)ends()}else{if(!P.done)ends();if(!still&&t0){const c=ps.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,ps.width,ps.height);tf(c);const v=view();snowOn(c,...v,t,st?.7:.55,st?'#fff3dc':'#e9b9b6')}}}else{const c=pb.getContext('2d');c.setTransform(box.d,0,0,box.d,0,0);const g=c.createRadialGradient(box.w/2,box.h*.46,10,box.w/2,box.h*.46,box.h*.7);g.addColorStop(0,'#5b2430');g.addColorStop(1,'#26101a');c.fillStyle=g;c.fillRect(0,0,box.w,box.h);snowOn(c,0,0,box.w,box.h,now,.8,'#fff')}requestAnimationFrame(tick)};
-  const ends=()=>{if(P.done)return;P.done=1;const c=pb.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(fin.wide,0,0);im.hidden=false;bar.hidden=false;requestAnimationFrame(()=>bar.classList.add('on'));if(gf)$('gf').hidden=false};
+  const ends=()=>{if(P.done||!P.isConnected)return;P.done=1;const c=pb.getContext('2d');c.setTransform(1,0,0,1,0,0);c.drawImage(fin.wide,0,0);im.hidden=false;bar.hidden=false;requestAnimationFrame(()=>bar.classList.add('on'));if(gf)$('gf').hidden=false};
   const play=()=>{P.done=P.s1=P.s2=0;im.hidden=true;bar.classList.remove('on');if(gf)$('gf').hidden=true;ps.getContext('2d').clearRect(0,0,9e3,9e3);t0=performance.now()/1000;if(still){ends()}};
   /* 出图 */
   const keep=()=>{const c=document.createElement('canvas');c.width=390;c.height=693;c.getContext('2d').drawImage(fin.img,0,0,390,693);const e={d:c.toDataURL('image/jpeg',.84),t:mixName()};if(!G.kept){G.kept=1;if(!G.gift)mem.made++;mem.shelf=[e,...(mem.shelf||[])].slice(0,12)}else if(mem.shelf?.length)mem.shelf[0]=e;save()};
@@ -708,8 +742,9 @@ function offFire(){if(!G.boiling||performance.now()-G.bt<700)return;G.boiling=fa
 const gloss=()=>{const a=[...G.coat],m=a.reduce((p,v)=>p+v,0)/40,sd=Math.sqrt(a.reduce((p,v)=>p+(v-m)**2,0)/40);return Math.round(clamp(1.06-sd*.75,.6,1)*100)};
 function doneCoat(){G.coated=true;G.hold=false;G.gloss=gloss();G.coat=G.coat.map(v=>Math.max(1,v));G.thread=1;G.vr*=.4;chime();buzz(30);burst(spot().x,spot().y,24,['#ffd35c','#fff','#ffb7c0']);show(`<h2>裹好了，亮度 ${G.gloss}</h2><p>${G.gloss>90?'转得真匀，灯影都在上面。':'有几处厚一点，那几口最甜。'}</p><button class="wide" id="ok"${'>拿去切块'}</button>`);on('ok',()=>go('cut'))}
 function hold(el){const d=e=>{e.preventDefault();wake();G.hold=true},u=()=>G.hold=false;el.addEventListener('pointerdown',d);el.addEventListener('pointerup',u);el.addEventListener('pointercancel',u);el.addEventListener('pointerleave',u);el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('keydown',e=>{if(!e.repeat&&(e.key===' '||e.key==='Enter'))d(e)});el.addEventListener('keyup',u)}
+const pickAct=()=>`<div class="chips mini" id="ac" role="group" aria-label="槲寄生底下做什么">${acts().map(k=>`<button data-k="${k}" aria-pressed="${act()===k}">${k}</button>`).join('')}</div>`,onAct=()=>panel.querySelectorAll('#ac button').forEach(b=>b.addEventListener('click',()=>{G.act=b.dataset.k;panel.querySelectorAll('#ac button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('k').textContent=HOLD[act()]}));
 function kissed(){G.kissed++;mem.kisses++;save();G.pop=0;buzz([20,40,60]);note(523,0,.09,1.6);note(659,.09,.09,1.6);note(784,.18,.09,1.8);burst(W/2,H*.2,26,['#fffdf0','#ffb7c0','#ff9fb8'],4);
-  talk(G.kissed>1&&L().再亲?'再亲':'亲亲');show(`<h2>长了一颗新的</h2><p>这株上一共亲出来 ${mem.kisses} 颗。</p><div class="row"><button class="quiet" id="k">按住，再亲</button><button id="ok">开吃</button></div>`);hold($('k'));on('ok',()=>go('bite'))}
+  const say=G.kissed>1&&L().再来一次?'再来一次':'槲寄生';(G.acts||={})[act()]=(G.acts[act()]|0)+1;/* TA写的是亲，当场换成了别的，这句就先不说，免得对不上 */talk(say,/亲/.test(act())||!/亲|吻/.test(L()[say]||'')?undefined:'');show(`<h2>长了一颗新的</h2><p>这株上一共长出来 ${mem.kisses} 颗。</p>${pickAct()}<div class="row"><button class="quiet" id="k">按住，再来</button><button id="ok">开吃</button></div>`);onAct();hold($('k'));on('ok',()=>go('bite'))}
 function bite(x,y){if(scene!=='bite'||G.bites>=3||bite.t>performance.now()-260)return;wake();if(!W3.bite(x,y))return;bite.t=performance.now();G.bites++;crack();buzz(25);
   if(G.bites<3){$('b').textContent=G.bites===1?'再来一口':'最后一口'}
   else{$('b').disabled=true;setTimeout(()=>{if(scene!=='bite')return;chime();const a=myFill(),b=taFill(),no=dexNo(),nw=no&&!(mem.dex||[]).includes(no),nm=dexName(a.i,b.i),own=mixName();if(nw){mem.dex=[...(mem.dex||[]),no];save()}
@@ -727,7 +762,7 @@ const report=t=>{const g=G.gift,g0=G;if(g)G=G.back;const q=G,s=`我们的糖做�
 ${layers().map(v=>`· ${v.n}${v.w==='me'?'（我挤的）':v.w==='ta'?'（你淋的）':''}：${v.t}。`).join('\n')}
 咽下去以后，嘴里还留着你淋的${taFill().n}。
 
-槲寄生底下亲了 ${G.kissed} 次，亲一次长一颗果子，现在一共长了 ${mem.kisses} 颗。
+槲寄生底下，${G.kissed?Object.entries(G.acts||{}).map(([a,n])=>a+(n>1?` ${n} 次`:'')).join('，'):'站了一会儿'}。来一次长一颗果子，现在一共长了 ${mem.kisses} 颗。
 ${L().纸条?'藏在里面的纸条，我吃到了。':'纸条还空着，等你写给我。'}${g&&letter.gift?.名字?`\n你做给我的「${letter.gift.名字}」我也拆了，为什么做成那样，我知道了。`:''}${t?`\n我想跟你说：${t}`:''}`;G=g0;return s};
 
 /* ───────── 手 ───────── */
@@ -740,13 +775,21 @@ addEventListener('keydown',e=>{if(scene==='coat'&&/^Arrow(Left|Right)$/.test(e.k
 addEventListener('keyup',()=>{if(scene==='coat')G.hold=false});
 panel.addEventListener('click',wake);
 on('ud',()=>{wake();W3.back1()});addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'&&!e.shiftKey&&!$('ud').hidden&&!/INPUT|TEXTAREA/.test(e.target.tagName||'')){e.preventDefault();W3.back1()}});
-const mu=()=>{$('mute').setAttribute('aria-pressed',!mute)};mu();let tt;on('mute',()=>{const first=!mute&&(!bgm.t0||performance.now()-bgm.t0<700);if(!first){song=(song+1)%4;mute=song>2;mem.tune=song;save()}mu();play();$('tune').textContent=mute?'没有音乐':'♪ '+SONGS[song][0];$('tune').className='on';clearTimeout(tt);tt=setTimeout(()=>$('tune').className='',2200)});
-addEventListener('w3',()=>{size();new ResizeObserver(size).observe(cv);go('title');requestAnimationFrame(frame)});
+const mu=()=>{$('mute').setAttribute('aria-pressed',!mute)};mu();on('mute',()=>{play.told=1;const first=!mute&&(!bgm.t0||performance.now()-bgm.t0<700);if(!first){song=(song+1)%5;mute=song>3;mem.tune=song;save()}mu();play();say1(mute?'没有音乐，再点一下又有了':'♪ '+SONGS[song][0],2400)});
+/* 网慢、没下全、画面被系统收走，都给句话、给条路，不让人对着白屏 */
+let booted=0,napT=0;const nap=(t,b)=>{const e=$('nap');e.hidden=!t;if(t){e.firstChild.textContent=t;e.lastChild.hidden=!b}};$('nap').lastChild.addEventListener('click',()=>location.reload());
+const again=()=>{let n=0;try{n=+sessionStorage.nap||0;sessionStorage.nap=n+1}catch(e){n=9}if(n<2&&(!booted||/title|letter/.test(scene)))location.reload();else nap('画面没起来。糖纸和名字都还在，点一下重新开门。',1)};
+addEventListener('error',e=>{if(booted)return;const t=e.target;if(t&&t.tagName==='SCRIPT'){nap('东西没下载全，多半是网络打了个岔。',1)}else if(W3Lost())again();else nap('这个浏览器没能把厨房支起来。先点一下再试，还不行就换手机自带的浏览器打开。',1)},true);
+const W3Lost=()=>{try{return!!cv.getContext('webgl2')?.isContextLost()}catch(e){return false}};
+setTimeout(()=>{if(!booted&&$('nap').hidden&&!$('go')){const p=panel.querySelector('p');if(p)p.textContent='网有点慢，炉子还在生。第一次打开要多等一会儿。'}},9000);
+addEventListener('w3lost',()=>{if(!booted)return;nap('画面打了个盹，正在叫醒它。');clearTimeout(napT);napT=setTimeout(again,6000)});
+addEventListener('w3back',()=>{clearTimeout(napT);size(1);nap('')});
+addEventListener('w3',()=>{booted=1;setTimeout(()=>{try{sessionStorage.removeItem('nap')}catch(e){}},20000);size();new ResizeObserver(size).observe(cv);go('title');requestAnimationFrame(frame)});
 if(document.fonts)document.fonts.load('20px "Tangzhi Hand"','糖纸').catch(()=>{});addEventListener('focusout',()=>setTimeout(size,300));
 </script>
 <script>
 /* 太旧的浏览器画不了立体的，跟人家说一声 */
-{let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}if(!ok)show('<h1>槲寄生下的苹果糖</h1><p>这个浏览器画不出立体的糖。换成手机自带的浏览器，再打开一次试试。</p>')}
+{let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}if(!ok){booted=-1;show('<h1>槲寄生下的苹果糖</h1><p>这个浏览器画不出立体的糖。换成手机自带的浏览器，再打开一次试试。</p>')}}
 </script>
 <script type="module" src="js/scene.js"></script>
 </body>

@@ -17,9 +17,11 @@ const canvas=(w,h,f,srgb=true)=>{const c=document.createElement('canvas');c.widt
 const noiseTex=(w,h,f)=>canvas(w,h,(c)=>{const d=c.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=clamp(f(x/w,y/h))*255,i=(y*w+x)*4;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}c.putImageData(d,0,0)},false);
 const M=o=>new THREE.MeshPhysicalMaterial(o);
 /* 果皮：顺着果身的细条纹、黄晕、小麻点 */
-const skinTex=(a,b,y)=>canvas(1024,512,(c,w,h)=>{seed(3);c.fillStyle=a;c.fillRect(0,0,w,h);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,y);g.addColorStop(.13,y+'88');g.addColorStop(.3,y+'00');g.addColorStop(.86,b+'00');g.addColorStop(1,y+'bb');c.fillStyle=g;c.fillRect(0,0,w,h);
-  for(let i=0;i<900;i++){const x=rnd()*w,l=60+rnd()*260,y0=rnd()*h*.75;c.globalAlpha=.05+rnd()*.13;c.strokeStyle=i%3?b:y;c.lineWidth=.6+rnd()*3;c.beginPath();c.moveTo(x,y0);c.quadraticCurveTo(x+rnd()*16-8,y0+l/2,x+rnd()*12-6,y0+l);c.stroke()}
-  for(let i=0;i<520;i++){c.globalAlpha=.35+rnd()*.4;c.fillStyle='#ffe9c4';c.beginPath();c.arc(rnd()*w,40+rnd()*(h-90),.7+rnd()*1.2,0,7);c.fill()}});
+const skinTex=(a,b,y)=>canvas(1024,512,(c,w,h)=>{seed(1+floor(Math.random()*9000));const A=[a,b,y,'#dcc772'].map(q=>new THREE.Color().setStyle(q,THREE.LinearSRGBColorSpace)),W=512,Hh=256,o=document.createElement('canvas');o.width=W;o.height=Hh;const x=o.getContext('2d'),D=x.createImageData(W,Hh),k0=rnd()*50,p0=rnd()*TAU,yl=.24+.17*rnd(),q=new THREE.Color();
+  for(let j=0;j<Hh;j++){const v=j/Hh;for(let i=0;i<W;i++){const f=i/W*TAU,X=cos(f),Z=sin(f),big=n3(X*1.6+k0,v*2.6,Z*1.6),mid=n3(X*4.4+k0,v*6+9,Z*4.4),fine=n3(X*13+k0,v*15,Z*13),st=n3(X*30+k0,v*3.2,Z*30),st2=n3(X*62+k0,v*5,Z*62);
+    /* 晒到太阳的那一面红，背阴的翻黄；窝里和底下也黄 */
+    let red=.56+.2*cos(f-p0)+.75*(big-.5)+.5*(mid-.5)+.42*(st-.5)+.2*(st2-.5)-.55*sm(.22,0,v)-.35*sm(.84,1,v);red=sm(yl-.13,yl+.17,red);q.copy(A[2]).lerp(A[3],.5*sm(.5,.8,fine)).lerp(A[0],red);q.lerp(A[1],red*(.55*sm(.5,.85,st)+.25*sm(.55,.8,big)));const sp=sm(.74,.84,fine)*sm(.45,.7,mid);q.lerp(A[2],sp*.55);const l=.94+.12*st2,t=(j*W+i)*4;D.data[t]=q.r*255*l;D.data[t+1]=q.g*255*l;D.data[t+2]=q.b*255*l;D.data[t+3]=255}}x.putImageData(D,0,0);c.imageSmoothingQuality='high';c.drawImage(o,0,0,w,h);
+  for(let i=0;i<620;i++){c.globalAlpha=.3+rnd()*.45;c.fillStyle='#ffe9c0';c.beginPath();c.arc(rnd()*w,30+rnd()*(h-70),.6+rnd()*1.3,0,7);c.fill()}c.globalAlpha=1});
 const shadowy=m=>{m.castShadow=m.receiveShadow=true;return m};
 /* 整颗的苹果 */
 export const apple=skin=>shadowy(new THREE.Mesh(grid(120,90,(u,v)=>ap(.001+v*(PI-.002),u*TAU),(u,v)=>[u,1-v]),skin));
@@ -53,7 +55,7 @@ export const scroll=()=>{const g=new THREE.Group(),p=shadowy(new THREE.Mesh(grid
 /* 糖壳：一层染色（正片叠底），一层反光（相加）。不用折射，手机也跑得动 */
 export const shell=(tint,env)=>{const g=grid(160,120,(u,v)=>{const ph=u*TAU,q=ap(.03+v*(PI-.06),ph),R=sqrt(q.x*q.x+q.z*q.z),y=q.y,r=R+(.02+.004*(n3(cos(ph)*2.4,y*2,sin(ph)*2.4+4)-.35))*sm(0,.35,R);return V(cos(ph)*r,y+.03*sm(.5,1,y)-.02*sm(-.9,-1.2,y),sin(ph)*r)});
   const tintM=new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(tint)}},transparent:true,depthWrite:false,blending:THREE.MultiplyBlending,premultipliedAlpha:true,vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(pow(c,vec3(.16+.95*f*f+.5*f*f*f*f)),1.);}'});
-  const glossM=M({color:0,roughness:.03,metalness:0,ior:1.55,specularIntensity:.8,envMap:env,envMapIntensity:1.7,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+  const glossM=M({color:0,roughness:.0,metalness:0,ior:1.72,specularIntensity:1,envMap:env,envMapIntensity:2.7,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
   const G=new THREE.Group(),a=new THREE.Mesh(g,tintM),b=new THREE.Mesh(g,glossM);a.renderOrder=2;b.renderOrder=3;G.add(a,b);return G};
 /* 绸带：一条带子沿着线走，宽的方向给定 */
 export const strip=(pts,w,side,mat,cup=.0)=>{const cr=new THREE.CatmullRomCurve3(pts);return shadowy(new THREE.Mesh(grid(60,6,(u,v)=>{const p=cr.getPointAt(u),t=cr.getTangentAt(u),s=(typeof side==='function'?side(u):side).clone().normalize(),n=t.clone().cross(s).normalize(),k=(v-.5)*(typeof w==='function'?w(u):w);return p.addScaledVector(s,k).addScaledVector(n,cup*(1-4*(v-.5)**2)+.006*sin(u*19+v*3))},null,false),mat))};

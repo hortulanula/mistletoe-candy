@@ -21,7 +21,7 @@ export const rope=()=>{const n=NS*NR,P=new Float32Array(n*3),Q=new Float32Array(
   const ring=(c,t,up,r,l,join)=>{if(m>=NR)return;const sd=V().crossVectors(t,up).normalize(),u2=V().crossVectors(sd,t).normalize(),T=TIP[O.tip];for(let i=0;i<NS;i++){const f=i/NS*TAU,q=T.f(f,l),k=1+.02*(K.n3(cos(f)*3+l*7,l*5,sin(f)*3)-.5);px[i]=q[0]*k*T.r;py[i]=q[1]*k*T.r}
     for(let i=0;i<NS;i++){const e=(i+1)%NS,w=(i+NS-1)%NS,x=py[e]-py[w],y=px[w]-px[e],q=hypot(x,y)||1,a=(m*NS+i)*3;for(let j=0;j<3;j++){const A=sd.getComponent(j),B=u2.getComponent(j);P[a+j]=c.getComponent(j)+(A*px[i]+B*py[i])*r;Q[a+j]=(A*x+B*y)/q;CO[a+j]=col[j]}AG[(m*NS+i)*2]=gl;AG[(m*NS+i)*2+1]=1+gt;
       /* 软的：底下空着就往下塌，一直贴到东西上；碰到玻璃就停 */
-      if(O.under&&r>.02){if(Q[a+1]<-.1){const g=P[a+1]-O.under(P[a],P[a+2])+.04;if(g>0)P[a+1]-=min(g,.42)*min(1,(-Q[a+1]-.1)*2)}const w=O.wall(P[a+1]),q=hypot(P[a],P[a+2]);if(q>w){P[a]*=w/q;P[a+2]*=w/q}}}
+      if(O.under&&r>.02){if(Q[a+1]<-.1){const g=P[a+1]-O.under(P[a],P[a+2])+.04;if(g>0)P[a+1]-=min(g,.42)*min(1,(-Q[a+1]-.1)*2)}const w=O.wall(P[a+1]),q=hypot(P[a],P[a+2]);const x=q-w+.035;if(x>0){const e=Math.exp(-x/.035),R=(w-.035*e)/q,nx=P[a]/q,nz=P[a+2]/q;P[a]*=R;P[a+2]*=R;Q[a]=Q[a]*e+nx*(1-e);Q[a+1]*=e;Q[a+2]=Q[a+2]*e+nz*(1-e);const l=hypot(Q[a],Q[a+1],Q[a+2])||1;Q[a]/=l;Q[a+1]/=l;Q[a+2]/=l}}}
     if(join)for(let i=0;i<NS;i++){const a=(m-1)*NS+i,b=(m-1)*NS+(i+1)%NS;ix[ni++]=a;ix[ni++]=a+NS;ix[ni++]=b;ix[ni++]=b;ix[ni++]=a+NS;ix[ni++]=b+NS}m++};
   const O={mesh,vol,get n(){return m},get full(){return m>NR-30},fresh:true,tip:0,
   begin(){st=null},
@@ -54,4 +54,4 @@ export const mound=(y0,R=1.06)=>{const N=54,T=new Float32Array(N*N).fill(y0),d=2
   /* 圆心该多高：脚下几处取个平均，软的，会陷下去一点 */
   sit(x,z,r){let a=0;for(const[u,v]of[[0,0],[.55,0],[-.55,0],[0,.55],[0,-.55]])a+=M.y(x+u*r,z+v*r);return a/5+r*.6},clear(){if(B0){T.set(B0);U.set(B1)}else{T.fill(y0);U.fill(y0)}q.length=0}};return M};
 /* 自己盘一座：外圈贴着杯口，越往上越收 */
-export const SWIRL={turns:3.3,at:(t,h=1)=>{const a=t*SWIRL.turns/h**.75*TAU+.9,R=.6*(1-t)**.78;return[cos(a)*R,sin(a)*R,.225-.075*t]}};
+export const SWIRL={turns:6.2,at:(t,h=1)=>{const a=t*SWIRL.turns/h**.75*TAU+.9,u=max(0,(t-.44)/.56),R=t<.24?.1+.72*(t/.24)**.7:.82*(1-u)**1.12;return[cos(a)*R,sin(a)*R,.235-.085*u]}};

@@ -6,7 +6,7 @@
 
 **点开就玩：https://hortulanula.github.io/mistletoe-candy/**
 
-![封面](docs/cover.jpg)
+![五杯不一样的奶油顶、十二种酱，和八步怎么玩](docs/intro.jpg)
 
 *By Lucian. A little 3D Christmas Eve game to play with your partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. Source available for noncommercial use, please credit Lucian.*
 

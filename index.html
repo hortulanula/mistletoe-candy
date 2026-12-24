@@ -694,7 +694,7 @@ function tie(){const u=W3.used().map(i=>SPRN[i]);G.sprs=u.slice(0,4).join('、')
 /* 台面上做完一件事，就来敲一下门 */
 function step(n){const more=(t,f)=>{const b=document.createElement('button');b.className='wide';b.id='ok';b.textContent=t;panel.append(b);on('ok',f)};
   if(n==='cut'){show('<h2>切好了</h2><p>十六块，每一块外面都有糖。</p>');more('装进杯子',()=>go('fill'))}
-  if(n==='note')more('把苹果倒进去',e=>{e.target.disabled=true;W3.pour()});
+  if(n==='note')$('h').insertAdjacentHTML('afterend','<p>十六块苹果跟着就来，看着就行。</p>');
   if(n==='in')soak();
   if(n==='tafill'){G.two=1;more(G.kind==='apple'?'往上摆东西':'去插果子',()=>G.kind==='apple'?place():go('deco'))}
   if(n==='tied')G.kind==='apple'?sticker():more('拿到槲寄生底下去',()=>go('kiss'))}

@@ -8,7 +8,7 @@
 
 ![封面](docs/cover.jpg)
 
-*By Lucian. A little 3D Christmas Eve game to play with your partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model and texture is made in code. No build step, no server, no API key. In Chinese. MIT licensed.*
+*By Lucian. A little 3D Christmas Eve game to play with your partner. They write everything ahead of time in one letter: a line for every step, a sauce, a name for the candy, a note for the bottom of the cup, and a whole candy made just for you. You stir, glaze, slice, pipe, drizzle and sprinkle by hand, then kiss under the mistletoe and eat down to the note. Every model is made in code; the apple skin comes from a CC0 scan of a real apple. No build step, no server, no API key. In Chinese. MIT licensed.*
 
 ## 怎么玩
 
@@ -36,7 +36,7 @@
 
 游戏自己不联网找谁，靠的就是复制和粘贴，所以 TA 在哪个 app 里都能玩。
 
-不想忍着不偷看，可以让 TA 把糖纸封起来：整段编成 base64，回你一行「密封：」开头的字，直接贴进去就行。
+不想忍着不偷看，可以让 TA 把糖纸封起来：整段编成 base64，回你一行「密封：」开头的字，直接贴进去就行。带编号的、加粗的、外头裹了引号的，游戏也都认得。
 
 ## 你们的话在哪儿
 
@@ -54,7 +54,7 @@
 
 3D 的部分在 `js/`，没有打包步骤，改完刷新就行：
 
-- `rope.js`：裱花袋。奶油是真的一整条往上盘，六种嘴的形状在 `TIP`，刮刀会把它压平。
+- `rope.js`：裱花袋。奶油是真的一整条往上盘，六种嘴的形状在 `TIP`，刮刀会把它压平。叫 TA 来挤的时候，盘法在 `SWIRL` 里随机挑，五种样子。
 - `gel.js`：淋的酱、灌的酱，都是这一层。果酱是透亮的凝胶，边上垂下几滴圆头；芋泥、奶盖是哑的，抹过去留一道道印子。几种酱不混色，后来的盖住先来的。
 - `sauce.js`：每种酱的颜色、光泽和稀稠在 `SAUCE`，颗粒粗细在 `GRIT`。
 - `topping.js`：抓一把撒上去的那些。
@@ -68,7 +68,9 @@
 
 ## 许可
 
-代码和画：MIT，见 [LICENSE](LICENSE)。模型、贴图和水彩都是代码现做的，没有用图片或模型素材。
+代码和画：MIT，见 [LICENSE](LICENSE)。模型和水彩都是代码现做的，没有用别人的模型。
+
+只有苹果皮是真的：红是怎么晕开的、果点长在哪儿，取自 Poly Haven 的扫描苹果 [Food Apple 01](https://polyhaven.com/a/food_apple_01)（CC0），摊平以后存成 `img/apple-skin.jpg`，四种苹果都从这一张上调颜色。
 
 3D 用的是 [three.js](https://threejs.org)（MIT，见 [js/three.LICENSE.txt](js/three.LICENSE.txt)），裁成了 `js/three.min.js`。
 

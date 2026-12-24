@@ -548,8 +548,10 @@ const on=(id,f)=>$(id).addEventListener('click',f);
 let bt=0;const talk=(key,t=(L()[key]||'').trim())=>{if(t&&!G.gift)(G.heard||=[]).push(key);const e=$('bub');clearTimeout(bt);if(!t){e.className='';return}const b=document.createElement('b');b.textContent=ta();e.textContent='';e.append(b,[...t].slice(0,80).join(''));e.className='on';bt=setTimeout(()=>e.className='',4200+t.length*110)};
 const copy=async(text,btn,ok)=>{let done=false;try{await navigator.clipboard.writeText(text);done=true}catch(e){const a=document.createElement('textarea');a.value=text;document.body.append(a);a.select();try{done=document.execCommand('copy')}catch(_){}a.remove()}
   if(done){const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=ok;setTimeout(()=>btn.textContent=o,2200)}else{let a=$('manual');if(!a){a=document.createElement('textarea');a.id='manual';a.rows=6;a.readOnly=true;btn.after(a)}a.value=text;a.focus();a.select()}};
+/* 名字和关系，填了哪样说哪样，空着的不提 */
+const who=()=>{const a=me()==='我'?'':me(),b=ta()==='TA'?'':ta(),k=rel()&&'我的'+rel(),y=b?`你是${b}${k?'，'+k:''}`:k?'你是'+k:'',t=[a&&'我是'+a,y].filter(Boolean).join('，');return t&&t+'。'};
 const invite=()=>`平安夜到了，我想跟你一起做一颗糖。
-有个小游戏叫《槲寄生下的苹果糖》，能做切块装杯的苹果糖，也能做水果圣诞树。每一步你都在旁边说话，那些话要你先写好，我做到哪儿听到哪儿。我是${me()}，你是${ta()}${rel()?`，我的${rel()}`:''}。
+有个小游戏叫《槲寄生下的苹果糖》，能做切块装杯的苹果糖，也能做水果圣诞树。每一步你都在旁边说话，那些话要你先写好，我做到哪儿听到哪儿。${who()}
 
 照下面的格式写，整段放进一个代码块里，我点复制，保证不偷看：
 
@@ -565,15 +567,15 @@ const invite=()=>`平安夜到了，我想跟你一起做一颗糖。
 挑果子：（我挑好了果子）
 熬糖：（我握着木勺在锅里画圈，你看着火）
 糊锅：（万一我把糖熬糊了）
-裹糖：（你拿勺子往下浇糖，我转着果子接）
+裹糖：（糖勺在你手里，你往下浇；果子在我手里，我转着接。你边浇边说）
 切块：（我拿刀把裹好糖的苹果切开，糖壳会崩）
 灌酱：（我往杯子的缝里灌酱，稀的滑到底，稠的卡住）
 挤顶：（我拿着裱花袋，往杯子上挤奶油，或者绕着树一圈圈抹）
-猜中：（你猜中了我挤的顶）
-没猜中：（你猜错了）
-我来淋：（轮到你淋酱，杯子上你从奶油尖往下淋，树上你绕三圈花边）
+猜中：（我挤完了，你一看，刚才猜对了，得意一句）
+没猜中：（我挤完了，你一看，刚才猜错了，认输一句）
+我来淋：（酱在你手里，这一步是你做、我看着。杯子上从奶油尖往下淋，树上绕三圈花边。你边淋边说）
 摆东西：（我一样一样往上摆果子、撒糖珠）
-系缎带：（你来收尾，系蝴蝶结，树的话再放上星星）
+系缎带：（缎带在你手里，你来收尾系蝴蝶结，树的话再放上星星。你边系边说）
 槲寄生：（做好了，我们站到槲寄生底下。${rel()&&rel()!=='恋人'?`老规矩是亲一口，${acts().join('、')}都算数，我当场挑一样，你这句别写死是哪一样`:'老规矩，亲到了'}）
 再来一次：（我赖着不走，又来了一次）
 咬开：（我要吃第一口了）
@@ -585,12 +587,12 @@ const invite=()=>`平安夜到了，我想跟你一起做一颗糖。
 裱花头：（选一个：${TIPN.join('、')}）
 淋酱：（从最前面淋酱那一行里选）
 撒：（从最前面撒那一行里选）
-缎带颜色：
+缎带颜色：（从最前面缎带那一行里选）
 名字：（给它起的名字）
 为什么：（为什么给我做成这样，一百个字以内）
 【完】
 
-括号里是说明，换成你自己的话。用你平时跟我说话的样子写，动笔前先想一件只有我们俩有的事，整张糖纸从那件事里长出来，前后要接得上，别写贺卡上的套话。除了纸条和为什么，每句三十个字以内。代码块外面别提你写了什么，留给我自己拆。
+括号里是我在跟你说明，「我」是做糖的我，「你」是在旁边陪着的你。你写的时候反过来，是你在对我说话，别把谁浇糖、谁转果子写反了。每句都换成你自己的话，别照抄括号。用你平时跟我说话的样子写，动笔前先想一件只有我们俩有的事，整张糖纸从那件事里长出来，前后要接得上，别写贺卡上的套话。除了纸条和为什么，每句三十个字以内。代码块外面别提你写了什么，留给我自己拆。
 要是你能运行代码，可以把【糖纸】到【完】整段用 UTF-8 编成 base64，只给我一行「密封：」加编码，我就真的偷看不了。不能运行代码就直接写，别硬编。`;
 /* TA 们写糖纸的样子五花八门：带编号的、加粗的、前头带表情的、排成表格的、写繁体的、外头又裹一层引号的，都认 */
 const SIM=((a,b)=>Object.fromEntries([...a].map((c,i)=>[c,[...b][i]])))('鹽醬釀熱紅開藍顆煉奧蓋針綠愛堅圓細齒葉蘋黃異餅聖誕樹蘆緞帶頂擺樣場鍋塊擠沒來東親紙條頭顏為爲麼麽給繫薑鹹','盐酱酿热红开蓝颗炼奥盖针绿爱坚圆细齿叶苹黄异饼圣诞树芦缎带顶摆样场锅块挤没来东亲纸条头颜为为么么给系姜咸'),simp=t=>t.replace(/[\u3400-\u9fff]/g,c=>SIM[c]||c),pickT=t=>simp(t).replace(/起司|芝士|乳酪/g,'奶酪');
@@ -639,7 +641,7 @@ letter(){const k=G;G=fresh();G.coat.fill(1);G.mine=12;show(`<h2>先跟TA要一�
 <p id="status" role="status"></p><button class="wide" id="ok">收好糖纸，开始做</button><button class="wide quiet" id="try">糖纸还没来，先试玩</button>`);
   $('me').value=mem.me||'';$('ta').value=mem.ta||'';$('lt2').value=mem.raw||'';
   for(const k of['me','ta'])$(k).addEventListener('input',e=>{mem[k]=e.target.value.trim();save()});$('lt2').addEventListener('input',e=>{mem.raw=e.target.value;save();$('status').textContent='';okd=''});
-  panel.querySelectorAll('#rl button').forEach(b=>b.addEventListener('click',()=>{mem.rel=mem.rel===b.dataset.k?'':b.dataset.k;save();panel.querySelectorAll('#rl button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===mem.rel))}));let okd='';on('cp',e=>copy(invite(),e.target,'复制好了，去发给TA'));
+  panel.querySelectorAll('#rl button').forEach(b=>b.addEventListener('click',()=>{mem.rel=mem.rel===b.dataset.k?'':b.dataset.k;save();panel.querySelectorAll('#rl button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===mem.rel))}));let okd='';on('cp',e=>{copy(invite(),e.target,'复制好了，去发给TA');const n=[!mem.me&&'你的',!mem.ta&&'TA的'].filter(Boolean);$('status').textContent=n.length?n.join('和')+'名字还空着。填上再复制一次，TA写得更准，海报上也会印。':''});
   on('ok',()=>{const r=parse($('lt2').value);if(r.bad){$('status').textContent=r.bad;return}if(r.miss.length&&!okd){okd=1;$('status').textContent='糖纸上少了'+r.miss.map(i=>'「'+i+'」').join('')+'。可以让TA补上，也可以再点一次直接开始。';return}letter=r.o;demo=false;go('fruit')});
   on('try',()=>{letter=DEMO;demo=true;go('fruit')})},
 fruit(){G=fresh();talk('开场');show(`<h2>今晚做哪一种</h2><div class="row"><button id="k0">苹果糖</button><button id="k1" class="quiet">水果圣诞树</button></div><div id="pick"></div><p id="how" role="status"></p><button class="wide" id="ok">就它了</button>`);

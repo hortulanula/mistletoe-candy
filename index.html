@@ -191,7 +191,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
 
 /* ───────── 声音：八音盒的曲子和小动静 ───────── */
 /* 曲子是 music/ 里的四个文件，用 <audio> 放：苹果手机开着静音键，现场合成的声音会整个没掉，文件不会 */
-let ac,song=mem.tune??0,mute=song>3;const MUS=['silent-night','we-wish-you','jingle-bells','deck-the-halls'],bgm=new Audio();bgm.loop=true;bgm.preload='auto';bgm.volume=.8;bgm.t0=0;
+let ac,song=mem.tune??0,mute=song>3;const MUS=['deck-the-halls','silent-night','we-wish-you','jingle-bells'],bgm=new Audio();bgm.loop=true;bgm.preload='auto';bgm.volume=.8;bgm.t0=0;
 /* 放不出来就把按钮收掉，不摆一个没用的 */
 const noBgm=()=>{$('mute').style.display='none'};bgm.addEventListener('error',noBgm);/* 网慢的时候让主程序先走，屋子搭好了再下音乐 */addEventListener('w3',()=>{if(!mute&&!bgm.getAttribute('src'))bgm.src=`music/${MUS[song]}.mp3`});
 const play=()=>{if(mute){bgm.pause();return}const f=`music/${MUS[song]}.mp3`;if(!bgm.src.endsWith(f))bgm.src=f;if(!bgm.t0)bgm.t0=performance.now();bgm.play()?.then(()=>{if(!play.told){play.told=1;/* 头一回响起来，告诉人家能换 */say1('♪ '+SONGS[song][0]+'，点音符能换歌',5200)}}).catch(e=>{if(e.name==='NotSupportedError')noBgm();else if(e.name==='NotAllowedError')bgm.t0=0})};
@@ -208,10 +208,10 @@ const chime=()=>[784,988,1319,1568].forEach((f,i)=>note(f,i*.08,.09,1.4));
 const crack=()=>{noise(.09,1.1,3200);setTimeout(()=>noise(.05,.7,5200),50)};
 /* 平安夜，1818 年的老曲子 */
 /* 八音盒。[歌名, 一拍几秒, 一小节几拍, 弱起几拍, 旋律, 每小节的和弦]。旋律：音名+八度+拍数，都是没有版权的老曲子 */
-const SONGS=[['平安夜',.78,3,0,'D5:1.5 E5:.5 D5:1 B4:3 D5:1.5 E5:.5 D5:1 B4:3 A5:2 A5:1 F5:3 G5:2 G5:1 D5:3 E5:2 E5:1 G5:1.5 F5:.5 E5:1 D5:1.5 E5:.5 D5:1 B4:3 E5:2 E5:1 G5:1.5 F5:.5 E5:1 D5:1.5 E5:.5 D5:1 B4:3 A5:2 A5:1 C6:1.5 A5:.5 F5:1 G5:3 B5:3 G5:1 D5:1 B4:1 D5:1.5 C5:.5 A4:1 G4:6','G G G G D D G G C C G G C C G G D D G G G D G G'],
+const SONGS=[['Deck the Halls',.34,2,0,'D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 A5:.5 B5:.5 C6:.5 A5:.5 B5:1.5 A5:.5 G5:1 F5:1 G5:2 D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 A5:.5 B5:.5 C6:.5 A5:.5 B5:1.5 A5:.5 G5:1 F5:1 G5:2 A5:1.5 B5:.5 C6:1 A5:1 B5:1.5 C6:.5 D6:1 A5:1 B5:.5 c6:.5 D6:1 E6:.5 F6:.5 G6:1 F6:1 E6:1 D6:2 D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 E6:.5 E6:.5 E6:.5 E6:.5 D6:1.5 C6:.5 B5:1 A5:1 G5:2','G G G G D G D G G G G G D G D G D D G D G A A D G G G G C G D G',1],
+['平安夜',.78,3,0,'D5:1.5 E5:.5 D5:1 B4:3 D5:1.5 E5:.5 D5:1 B4:3 A5:2 A5:1 F5:3 G5:2 G5:1 D5:3 E5:2 E5:1 G5:1.5 F5:.5 E5:1 D5:1.5 E5:.5 D5:1 B4:3 E5:2 E5:1 G5:1.5 F5:.5 E5:1 D5:1.5 E5:.5 D5:1 B4:3 A5:2 A5:1 C6:1.5 A5:.5 F5:1 G5:3 B5:3 G5:1 D5:1 B4:1 D5:1.5 C5:.5 A4:1 G4:6','G G G G D D G G C C G G C C G G D D G G G D G G'],
 ['We Wish You a Merry Christmas',.62,3,1,'D5:1 G5:1 G5:.5 A5:.5 G5:.5 F5:.5 E5:1 E5:1 E5:1 A5:1 A5:.5 B5:.5 A5:.5 G5:.5 F5:1 D5:1 D5:1 B5:1 B5:.5 C6:.5 B5:.5 A5:.5 G5:1 E5:1 D5:.5 D5:.5 E5:1 A5:1 F5:1 G5:2 D5:1 G5:1 G5:1 G5:1 F5:2 F5:1 G5:1 F5:1 E5:1 D5:2 A5:1 B5:1 A5:1 G5:1 D6:1 D5:1 D5:.5 D5:.5 E5:1 A5:1 F5:1 G5:2','G C A D B e C G G D A D G D C G'],
-['Jingle Bells',.56,4,0,'B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 B5:1 A5:1 A5:1 B5:1 A5:2 D6:2 B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 D6:1 D6:1 C6:1 A5:1 G5:4','G G G G C G A D G G G G C G D G'],
-['Deck the Halls',.34,2,0,'D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 A5:.5 B5:.5 C6:.5 A5:.5 B5:1.5 A5:.5 G5:1 F5:1 G5:2 D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 A5:.5 B5:.5 C6:.5 A5:.5 B5:1.5 A5:.5 G5:1 F5:1 G5:2 A5:1.5 B5:.5 C6:1 A5:1 B5:1.5 C6:.5 D6:1 A5:1 B5:.5 c6:.5 D6:1 E6:.5 F6:.5 G6:1 F6:1 E6:1 D6:2 D6:1.5 C6:.5 B5:1 A5:1 G5:1 A5:1 B5:1 G5:1 E6:.5 E6:.5 E6:.5 E6:.5 D6:1.5 C6:.5 B5:1 A5:1 G5:2','G G G G D G D G G G G G D G D G D D G D G A A D G G G G C G D G',1]];
+['Jingle Bells',.56,4,0,'B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 B5:1 A5:1 A5:1 B5:1 A5:2 D6:2 B5:1 B5:1 B5:2 B5:1 B5:1 B5:2 B5:1 D6:1 G5:1.5 A5:.5 B5:4 C6:1 C6:1 C6:1.5 C6:.5 C6:1 B5:1 B5:1 B5:.5 B5:.5 D6:1 D6:1 C6:1 A5:1 G5:4','G G G G C G A D G G G G C G D G']];
 /* G 大调：F 都是升 F，小写的 c 是升 C */
 const SEMI={c:1,C:0,D:2,E:4,F:6,G:7,A:9,B:11},hz=(n,o)=>440*2**((SEMI[n]+(o-4)*12-9)/12);
 const CHORD={G:[196,293.66,392],C:[261.63,329.63,392],D:[146.83,293.66,369.99],A:[220,277.18,329.63],B:[246.94,311.13,369.99],e:[164.81,246.94,392]};

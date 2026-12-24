@@ -2,6 +2,8 @@
 
 作者：Lucian
 
+> 代码给看，也给玩，**不许拿去卖**。自己玩、自己改，随意。发出去给别人（截图、录屏、改过的版本、放成网页），写一句「作者 Lucian」。
+
 平安夜，跟你心里要紧的那个人一起做一杯苹果糖，或者一棵水果圣诞树。恋人、朋友、家人都行。你挤顶，TA 淋酱，纸条压在最底下，做好了，槲寄生底下见。
 
 **点开就玩：https://hortulanula.github.io/mistletoe-candy/**
@@ -87,6 +89,6 @@
 
 3D 用的是 [three.js](https://threejs.org)（MIT，见 [js/three.LICENSE.txt](js/three.LICENSE.txt)），裁成了 `js/three.min.js`。
 
-音乐是八音盒版的《平安夜》、*We Wish You a Merry Christmas*、*Jingle Bells* 和带雪橇铃的 *Deck the Halls*，都是没有版权的老曲子，用代码合成，存成了 `music/` 里的四个文件，没有用别人的录音。一进来是《平安夜》，点右上角的小音符换歌，点到最后是没有音乐。
+音乐是带雪橇铃的 *Deck the Halls*，和八音盒版的《平安夜》、*We Wish You a Merry Christmas*、*Jingle Bells*，都是没有版权的老曲子，用代码合成，存成了 `music/` 里的四个文件，没有用别人的录音。一进来是 *Deck the Halls*，点右上角的小音符换歌，点到最后是没有音乐。
 
 字体改自[小赖字体](https://github.com/lxgw/kose-font)（作者 LXGW，源自 Nozomi Seto 的瀬戸フォント），裁掉了用不到的字，按要求改了名。字体照旧是 SIL Open Font License 1.1，见 [font/OFL.txt](font/OFL.txt)。
